@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base href="../">
+<title>Model B · &quot;Shadow-Price Economics&quot; in strict form · WL2070 technical floor</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--hair);padding:10px 16px;text-align:center}
+nav{font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:852px;margin:18px auto 0;padding:0 16px;color:var(--muted)}
+main{max-width:852px;margin:0 auto;padding:8px 16px 64px}
+h1{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:.6em 0 .5em}
+h2{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;margin:1.8em 0 .5em;scroll-margin-top:16px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .5em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,50,33,.35)}
+code{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:var(--inline-bg);color:var(--code-ink);padding:.05em .3em;border-radius:3px}
+a code{background:none;padding:0;color:inherit}
+pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--code-ink);background:var(--panel);border-left:2px solid var(--accent);padding:14px 16px;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+</head>
+<body>
+<div class="note">Temporary test address · not indexed · the permanent floor will be at wealthleap2070.io/floor/</div>
+<nav><a href="index.html">WL2070 · Technical floor</a> / model-b</nav>
+<main>
+<h1>Model B · "Shadow-Price Economics" in strict form</h1>
+<p>This room holds the core block of Approach B in English, followed by short derivations and the numbers that were recomputed. The block is written in a compact, code-like form so that an LLM reads it without ambiguity. Where the article and the block differ, follow the block and name the difference.</p>
+<p>The article states the thesis and the four axes in prose. The formulas with β, γ and the filter live here and in the cartridge.</p>
+<h2>The core block</h2>
+<pre># WL2070 · core of Approach B · "The economics of non-relaxable boundaries"
+thesis: wealth after AGI = a transferable right to a non-relaxable constraint
+scope:  the window of the AGI portal, ~2 generations, 2026→2070.
+        Outside the window a weak link is a discount; inside it, a zero
+
+mechanism:
+  world ≈ max U(x) subject to c_i(x) ≤ K_i
+    x decisions · U the world's yearly surplus in money · c_i(x) use of resource i · K_i its capacity
+  λ_i = ∂U*/∂K_i ≥ 0     # shadow price of capacity; U* is the maximum of U at given K
+  λ_i &gt; 0 only while the constraint is active (c_i = K_i); active does not yet mean λ_i &gt; 0
+  λ is for a small shift of one K_i; with two bottlenecks (min), widening one may give zero
+  reproducible:   AGI pushes K_i out; λ_i → 0 — by premise P1, not from K_i → ∞ alone
+  non-relaxable:  ∂K_i/∂AGI = 0     # AGI here is a number: the level of productive capability
+  that is not enough: λ_i grows where the net benefit of the marginal unit grows
+    (demand − substitutes − costs), all else being equal; a bypass or a revoked right changes
+    the effective capacity
+  result: AGI kills the rent of production and amplifies the rent of constraints under
+    growing pressure
+
+axes (axes of non-relaxable constraints; a parallel scheme: one axis is enough for selection):
+  long ago   time: the past cannot be produced, ageing cannot be sped up
+  here       coordinate: there is no second point with the same view, water, neighbourhood;
+             a flow-node, not square metres
+  passage    throughput of a node. The limit is a selection condition: take a node whose limit
+             cannot be moved within the window: set by physics (strait, pass) or by law
+             (slot, quota, permit)
+  the real   authenticity: belonging to a single line of history; a copy is not that object
+
+ladder:
+  value            = a positive shadow price of a non-relaxable constraint
+  wealth           = a legally protected share in it: W = Value(Title(η·K))
+  lineage wealth   = a protected share that is handed on through generations
+  Title: the right to a share η ∈ [0,1] of capacity K · Value: its money valuation ·
+    in the article: Title(K)
+  rent ≈ λ·η·K per year — a flow, not W; it reaches the holder only with a named payer
+    and a named document
+
+filter (completeness of the form at the horizon date; a series scheme; each factor ∈ [0,1]):
+  Φ = O·J·L·D·T ≤ min{O, J, L, D, T}     # the strong does not pull up the weak
+  O non-producibility ("scarcity"): grows with support on the axes; checked by audit and
+    provenance
+  J legal protection · L exit ("liquidity") · D durability of desire ("taste") ·
+    T transferability
+  a zero in any one is zero passage: name the form, the result and the date. Φ is a score of
+    completeness, not a probability; do not multiply it by money
+  compute Φ for each form (a right, a product line, an asset): a zero in one does not zero
+    the position. Splitting a share is not T = 0 if the parts can be handed on and the right
+    of the whole share (a veto) is not lost
+  a sleeping right: J = 0 today with a live claim is not yet zero at the horizon
+    (Klimt: 1938→2006)
+
+share (the bar of a game is the share, not growth, until the player names another):
+  s = W/Y   # W the family's capital in a named perimeter, in money (titles by Value)
+            # the player sets the perimeter before the count; a transfer inside it is not
+            #   a loss, but name who pays
+            # Y the world pie: all the world's wealth, a stock, same currency, same date
+  g — mean logarithmic growth over the horizon, %/year: g_a of asset a, g_Y of the pie,
+    g_F of flow F
+  an asset passes on share if g_a ≥ g_Y;  g_a ≈ β·g_Y + γ·g_F − loss ± ε   (approximation)
+  near the threshold (difference ≲ ε) the sign is open — give branches. The family's share is
+    s on two dates; the contribution of a position is counted with its flows; a top-up from
+    outside keeps the family's share but does not make the asset itself a success
+  g_a counts the capital in the asset together with income kept inside the perimeter;
+    β, γ are its elasticities to Y and to F; F is an index of demand for passage, not the
+    volume let through (that is ≤ K)
+  the share is a bar, not a condition of income: an asset that failed on share fell behind
+    the pie, and its income still comes in
+  the share condition is the whole inequality, with γ and loss (not P6), and not a factor of Φ;
+    whether rent is alive is read from λ
+  loss = μ + κ + δ, %/year: μ partial losses from law · κ costs and ageing ·
+    δ the family's withdrawals
+  the input is logarithmic growth: do not subtract σ²/2; given an arithmetic drift,
+    subtract σ²/2
+  total failure belongs to Φ, not to loss: one threat goes in one place (Φ / μ / γ)
+  condition:  γ·g_F ≥ (1 − β)·g_Y + loss.
+    Static scarcity (β ≈ 0, γ ≈ 0) with g_Y &gt; 0 loses share
+  roads:  upper tier  β ≥ 1 + loss/g_Y  (γ·g_F ≈ 0, g_Y &gt; 0)  ·
+          flows       γ·g_F ≥ g_Y + loss  (β·g_Y ≈ 0);
+          if g_Y ≤ 0, do not divide by g_Y: take the condition as a whole
+  with both β and γ present, take the condition as a whole; a small γ &gt; 0 is not "under no
+    flow": name the g_F required
+  "passage" beats scarcity only conditionally: when γ·g_F − loss of the chokepoint
+    exceeds β·g_Y − loss of the scarcity (each has its own road). A high g_F is not enough:
+    γ is needed
+  A gemstone stores. A chokepoint earns.
+
+premises (dials; when you deviate, name the one you turn):
+  P1 the supply of the reproducible removes its scarcity (demand saturates): λ → 0
+  P2 the new regime can do everything the old one could
+  P3 a counterfeit history is detectable in the limit
+  P4 the failure channels of the filter are ~independent; the ceiling min holds under
+     any dependence
+  P5 unpackaged capital does not reach the grandchildren
+  P6 demand for passage outruns the pie: g_F &gt; g_Y
+  P7 tempo: by 2050 the reproducible is practically free; the plateau of change comes no
+     earlier than mid-century, plus a generation for adaptation</pre>
+<h2>Derivations</h2>
+<p><strong>The share condition is an identity.</strong> s = W/Y, so ln(s₁/s₀) = ln(W₁/W₀) − ln(Y₁/Y₀). The share is kept when W grew by the same factor as Y. With mean logarithmic rates, s(t)/s₀ = e^{(g_a − g_Y)·t}.</p>
+<p><strong>From the split of growth to the condition.</strong> With g_a ≈ β·g_Y + γ·g_F − loss, the requirement g_a ≥ g_Y gives γ·g_F ≥ (1 − β)·g_Y + loss. Setting γ·g_F ≈ 0 gives the upper-tier road β ≥ 1 + loss/g_Y. Setting β ≈ 0 gives the flow road γ·g_F ≥ g_Y + loss.</p>
+<p><strong>Why the arrow needs P1.</strong> In "max x subject to x ≤ K", U*(K) = K and the shadow price is 1 for any K. In "max ln x subject to x ≤ K", U*(K) = ln K and the price is 1/K, which goes to zero. The price falls with capacity only when the benefit of one more unit falls, that is, when demand saturates.</p>
+<p><strong>Φ never exceeds its weakest factor.</strong> Each factor is in [0, 1], so the product is at most any single factor. Checked numerically on 200,000 random sets of four factors, with no exception. The equality of the product with the true passage share needs independent channels; the ceiling does not.</p>
+<h2>Numbers recomputed</h2>
+<ul><li>Growth of the world over 45 years with yearly compounding: 1.03⁴⁵ = 3.78; 1.06⁴⁵ = 13.77; 1.10⁴⁵ = 72.9. The share bar for $20 million: $75.6 million; $275 million; $1.46 billion. What is left of the share if only purchasing power was kept: 26.4%; 7.3%; 1.37%.</li><li>The same with continuous rates: e^1.35 = 3.86; e^2.7 = 14.9; e^4.5 = 90.0.</li><li>A chokepoint with γ = 0.1 and flow growth 10%: 0.1 · 10% = 1% against world growth of 5%. The flow is fast and the share still falls.</li><li>A record sapphire, +30% in ten years: ln(1.3)/10 = 2.6% a year.</li></ul>
+<h2>What stays open</h2>
+<p>The model has no numbers of its own: the factors, the rates and the form of the transition are parameters for a count and for a game. The two approaches are not merged into one list (see <a href="positions-b.html"><code>positions-b</code></a>, B-14).</p>
+<footer>WL2070 technical floor · edition 2026.1 (draft) · contact@wealthleap2070.io · <a href="../index.html">wealthleap2070.io</a></footer>
+</main>
+</body>
+</html>
