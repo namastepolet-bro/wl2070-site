@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полигон · подход Б · сравнение · WL2070</title>
+<style>
+:root{ --bg:#faf8f3; --ink:#19130d; --muted:#73695a; --accent:#8f3221; --hair:#ece4d5; }
+html,body{ margin:0; height:100%; background:var(--bg); color:var(--ink); }
+.bar{ display:flex; align-items:center; gap:18px; height:34px; padding:0 16px; border-bottom:1px solid var(--hair);
+  font-family:'IBM Plex Mono',monospace,monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.bar b{ color:var(--accent); }
+.bar label{ margin-left:auto; cursor:pointer; }
+.bar a{ color:var(--muted); }
+.cols{ display:grid; grid-template-columns:1fr 1fr; height:calc(100% - 35px); }
+.cols > div{ display:flex; flex-direction:column; min-width:0; }
+.cols > div + div{ border-left:2px solid var(--accent); }
+.cap{ font-family:monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); padding:4px 12px; border-bottom:1px solid var(--hair); }
+iframe{ flex:1; width:100%; border:0; }
+@media(max-width:700px){ .cols{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; } .cols > div + div{ border-left:0; border-top:2px solid var(--accent); } }
+</style>
+</head>
+<body>
+<div class="bar">полигон · <b>подход Б</b> · сравнение
+  <label><input type="checkbox" id="sync" checked> общая прокрутка</label>
+  <a href="../b1/">версия 1</a><a href="../b2/">версия 2</a></div>
+<div class="cols">
+  <div><div class="cap">версия 1</div><iframe id="f1" src="../b1/"></iframe></div>
+  <div><div class="cap">версия 2</div><iframe id="f2" src="../b2/"></iframe></div>
+</div>
+<script>
+(function(){
+  var f=[document.getElementById('f1'),document.getElementById('f2')], lock=false, sync=document.getElementById('sync');
+  function hook(a,b){
+    try{
+      var w=a.contentWindow;
+      w.addEventListener('scroll',function(){
+        if(!sync.checked||lock)return;
+        var wb=b.contentWindow, ea=w.document.getElementById('team-b'), eb=wb.document.getElementById('team-b');
+        var off=(ea&&eb)?(eb.offsetTop-ea.offsetTop):0;
+        lock=true; wb.scrollTo(0,w.scrollY+off);
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ lock=false; }); });
+      },{passive:true});
+    }catch(e){}
+  }
+  var n=0;
+  function ready(){ if(++n<2)return;
+    setTimeout(function(){
+      f.forEach(function(x){ try{ var w=x.contentWindow, el=w.document.getElementById('team-b'); if(el) w.scrollTo({top:el.offsetTop-70,behavior:'instant'}); }catch(e){} });
+      setTimeout(function(){ hook(f[0],f[1]); hook(f[1],f[0]); }, 300);
+    }, 700);
+  }
+  f.forEach(function(x){ x.addEventListener('load',ready); });
+})();
+</script>
+</body>
+</html>
