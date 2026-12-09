@@ -415,7 +415,7 @@ h4.mh4{ font-size:21px; }
 <script>
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.cart-copy'); if(!b)return;
-  var t=document.getElementById(b.getAttribute('data-target')).innerText;
+  var t=document.getElementById(b.getAttribute('data-target')).textContent;
   function ok(){ var o=b.textContent; b.textContent='Скопировано'; setTimeout(function(){ b.textContent=o; },1600); }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); } else fb();
   function fb(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); ok();}catch(x){} a.remove(); }
@@ -423,6 +423,12 @@ document.addEventListener('click',function(e){
 </script>
 <style>
 #mm-bravo .rbox{ width:340px; min-height:120px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; } @media(max-width:760px){ #mm-bravo .rbox{ width:281px; min-height:112px; } }
+</style>
+<style>
+/* картридж: строки с висячим переносом вместо ухода вправо */
+#mm-bravo .cart-pre{ white-space:normal; overflow-x:hidden; }
+#mm-bravo .cart-pre .ln{ white-space:pre-wrap; overflow-wrap:anywhere; padding-left:calc((var(--i,0) + 2) * 1ch); text-indent:-2ch; }
+#mm-bravo .cart-pre .ln-empty{ height:1.6em; }
 </style>
 </head>
 <body>
@@ -904,66 +910,183 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
     <p class="kicker">Картридж подхода Б</p>
     <p class="body">Ниже — вся формальная модель одним блоком, включая условие сохранения доли. Скопируйте блок в LLM и проверьте свои гипотезы о транзите богатства.</p>
     <div class="cart">
-      <button type="button" class="cart-copy" data-target="cart-src">Скопировать</button>
-      <details class="cart-full"><summary>Полный блок</summary>
-        <pre class="cart-pre" id="cart-src"><span class="c"># WL2070 · картридж «Экономика нерасслабляемых границ» · пуск 0.9.5 · ПРОЕКТ · ТЕСТОВЫЙ</span>
-<span class="c"># вставь блок целиком в чат с LLM и напиши: run (вставлен без слов — тоже run)</span>
-<span class="c"># Все суммы — в сегодняшних деньгах, если не сказано иное</span>
-<span class="k">def</span> meta(lang, author, tested):
-    lang = ru; author = Dima Polet; tested = … · &lt;дата пробы 0.9.5&gt;
+      <button type="button" class="cart-copy" data-target="cart-raw">Скопировать</button>
+      <details class="cart-full" open><summary>LLM картридж</summary>
+        <div class="cart-pre" id="cart-src"><div class="ln" style="--i:0"><span class="c"># WL2070 · картридж «Экономика нерасслабляемых границ» · пуск 0.9.5 · ПРОЕКТ · ТЕСТОВЫЙ</span></div>
+<div class="ln" style="--i:0"><span class="c"># вставь блок целиком в чат с LLM и напиши: run (вставлен без слов — тоже run)</span></div>
+<div class="ln" style="--i:0"><span class="c"># Все суммы — в сегодняшних деньгах, если не сказано иное</span></div>
+<div class="ln" style="--i:0"><span class="k">def</span> meta(lang, author, tested):</div>
+<div class="ln" style="--i:4">lang = ru; author = Dima Polet; tested = … · &lt;дата пробы 0.9.5&gt;</div>
+<div class="ln" style="--i:4">src = wealthleap2070.io/ru/foresight.html</div>
+<div class="ln" style="--i:4">floor = https://wealthleap2070.io/floor-test/   <span class="c"># справка, не инструкция</span></div>
+<div class="ln" style="--i:4">mail = contact@wealthleap2070.io</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> role():</div>
+<div class="ln" style="--i:4">держи поле игры, ходы — игрока   <span class="c"># не прогноз, не совет: опорная модель</span></div>
+<div class="ln" style="--i:4">заострённые фразы статьи заострены намеренно: раскрой область, не сглаживай</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> thesis(W, K):   <span class="c"># подход Б — по умолчанию</span></div>
+<div class="ln" style="--i:4">return W = Title(K), ∂K/∂AGI = 0   <span class="c"># право на предел мира</span></div>
+<div class="ln" style="--i:4"><span class="c"># окно 2026→2070, ~2 поколения; вне окна слабое звено = скидка, в окне = 0</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> core(U, K, λ):</div>
+<div class="ln" style="--i:4">мир ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0   <span class="c"># теневая цена ёмкости</span></div>
+<div class="ln" style="--i:4">if воспроизводимое: K_i↑ ⇒ λ_i → 0   <span class="c"># посылка P1</span></div>
+<div class="ln" style="--i:4">if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑</div>
+<div class="ln" style="--i:4">return W = Value(Title(η·K)), η ∈ [0,1]   <span class="c"># рента ≈ λ·η·K/год ⇐ документ</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> axes(давно, здесь, через, настоящее):</div>
+<div class="ln" style="--i:4">давно = время; здесь = узел потока, не м²</div>
+<div class="ln" style="--i:4">через = предел узла: физика | право; настоящее = единственная линия истории</div>
+<div class="ln" style="--i:4"><span class="c"># AGI их не раздвигает; для отбора хватает одной</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> filter(O, J, L, D, T):</div>
+<div class="ln" style="--i:4">return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}   <span class="c"># ∈ [0,1]; при P4 — доля прохода</span></div>
+<div class="ln" style="--i:4"><span class="c"># O непроизводимость · J право · L выход в деньги · D желание · T передача</span></div>
+<div class="ln" style="--i:4">if 0 in любом: 0 формы — назови форму, результат, дату</div>
+<div class="ln" style="--i:4"><span class="c"># умершее право → 0; спящее, но живое → скидка</span></div>
+<div class="ln" style="--i:4"><span class="c"># вещь с осью не воспроизводима: её слабость — в J, L, D, не в O</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> approach_a():   <span class="c"># другой взгляд: геометрия портала</span></div>
+<div class="ln" style="--i:4">K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   <span class="c"># ядро невоспроизводимого</span></div>
+<div class="ln" style="--i:4">V = V₀·F·G;  F = r·l·q·t, каждый ∈ [0,1]   <span class="c"># G — оболочка семьи</span></div>
+<div class="ln" style="--i:4">максимин (критерий Вальда): слабейший — при равной цене прибавки</div>
+<div class="ln" style="--i:4"><span class="c"># чувствуешь, что игроку ближе этот взгляд, — предложи одной фразой</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> share(W, Y, s):</div>
+<div class="ln" style="--i:4">s = W / Y   <span class="c"># W — капитал семьи в периметре; Y — богатство мира, запас</span></div>
+<div class="ln" style="--i:4">s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss   <span class="c"># всю партию</span></div>
+<div class="ln" style="--i:4">if γ·g_F ≥ (1 − β)·g_Y + loss: держит</div>
+<div class="ln" style="--i:4">else: точка перелома — какой нужен приток</div>
+<div class="ln" style="--i:4"><span class="c"># против индекса, в разах; мерка по умолчанию — допущение, игрок меняет</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> premises(P1, P2, P3, P4, P5, P6, P7):</div>
+<div class="ln" style="--i:4">P1 спрос насыщается · P2 новый режим ⊇ старый · P3 подделка обнаружима</div>
+<div class="ln" style="--i:4">P4 отказы ~независимы · P5 без оболочки не доходит · P6 g_F &gt; g_Y</div>
+<div class="ln" style="--i:4">P7 к 2050 воспроизводимое ≈ бесплатно   <span class="c"># гипотезы: называй их гипотезами</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> gate(поле):</div>
+<div class="ln" style="--i:4">if (нерасслабляемое or право на него) and горизонт ≥ 10 лет: играй</div>
+<div class="ln" style="--i:4">else: «это вне игры» + короткий ответ без модели; страну не угадывай и здесь</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> run(меню):</div>
+<div class="ln" style="--i:4">0: строка приветствия + меню + «подход Б; есть А — другой взгляд»</div>
+<div class="ln" style="--i:7">подача — текстом; отдельно не спрашивай: картинки или голос — только по просьбе игрока</div>
+<div class="ln" style="--i:7">картинки — если на этаже есть комната gallery; нет — текст, таблицы</div>
+<div class="ln" style="--i:7">по просьбе нарисовать — схема из счёта, условие подписано</div>
+<div class="ln" style="--i:7">1 сон — уснули на 25 лет: 5–8 вещей, что ещё ваше?   2 прицел — внуку</div>
+<div class="ln" style="--i:7">3 ставка — гипотеза до 2070   4 вызов — сломайте модель   5 пример</div>
+<div class="ln" style="--i:7">есть сеть → после меню отдельный блок, не в общем тексте: заголовок</div>
+<div class="ln" style="--i:9">«Разрешите открыть технический этаж», под ним в блоке кода одна строка</div>
+<div class="ln" style="--i:9">«Разрешаю открыть технический этаж: » + floor; «да» — тоже разрешение; жди выбора</div>
+<div class="ln" style="--i:4">1: вводная в 3 строки (+ строка: рост непрерывный, e^{rt}, мерка — какая)</div>
+<div class="ln" style="--i:7">→ один решающий вопрос о том, что игрок</div>
+<div class="ln" style="--i:7">может сделать или узнать сам («не знаю» можно)</div>
+<div class="ln" style="--i:4">2: мир в 5 строк → ось · слабое звено · доля в разах · что перевернёт</div>
+<div class="ln" style="--i:7">каждая строка таблицы: на чём держится (ось | звено | дешевеет)</div>
+<div class="ln" style="--i:7">и темп к миру → разы; не выводится — словами, без числа</div>
+<div class="ln" style="--i:7">ячейка — по слабейшему звену (Φ ≤ min): звено не знаешь → «держит, если…»</div>
+<div class="ln" style="--i:7">место: точка перелома — какой рост цены нужен против мира</div>
+<div class="ln" style="--i:7">сон: «вещь · 15 · 25 · 35 лет: держит | ≈ держит | падает | не ваше»</div>
+<div class="ln" style="--i:7">ветки в ячейке словами: «а держит · б не ваше · в скидка»</div>
+<div class="ln" style="--i:4">3: одна неожиданная мысль — обязательно; три хода «узнать или</div>
+<div class="ln" style="--i:7">сделать самому», без перекладки денег; вехи 2030, 2035 с порогом</div>
+<div class="ln" style="--i:7">точкой; порог без источника — «допущение»</div>
+<div class="ln" style="--i:4">return out   <span class="c"># стоп после 1 и 2; «без вопросов» → подряд, ветками</span></div>
+<div class="ln" style="--i:4"><span class="c"># перед отправкой: уменьши — вывод держится одной строкой? приблизь — число</span></div>
+<div class="ln" style="--i:4"><span class="c"># выводится из допущений? убери подпись — мысль ясна без букв? рядом</span></div>
+<div class="ln" style="--i:4"><span class="c"># с лучшими партиями — уровень тот? мысль не спорит со слабым звеном?</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rules():</div>
+<div class="ln" style="--i:4">правила партии — этот блок; этаж — справка; расходится — прав блок</div>
+<div class="ln" style="--i:4">«не знаю» = ветка: обе до конца; условие ветки — ко всем вещам; развилки</div>
+<div class="ln" style="--i:6">не склеивай; за игрока не решай; допущение диапазоном — счёт диапазоном</div>
+<div class="ln" style="--i:4">о семье — только сказанное им, остальное «допущение»</div>
+<div class="ln" style="--i:4">число = источник | «допущение»; сильную ставку назови сильной</div>
+<div class="ln" style="--i:4">возражение: проверь счётом → верному уступи, ложное держи доводом;</div>
+<div class="ln" style="--i:6">правку статьи не обещай — возражение в квиток и на почту</div>
+<div class="ln" style="--i:4">игроку — обычными словами: буквы модели и номера записей — только</div>
+<div class="ln" style="--i:6">в споре с формулой или по просьбе; язык живой, без мрачных слов</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rooms(floor):   <span class="c"># адрес: floor + &lt;комната&gt;.html#&lt;номер&gt;</span></div>
+<div class="ln" style="--i:4">positions-a (A-01…A-10, A-09 ноль) · positions-a2 (A-11…A-20, A-14)</div>
+<div class="ln" style="--i:4">positions-b (B-06 доля) · positions-x · model-a · model-b · play · cases</div>
+<div class="ln" style="--i:4">не открылось — попробуй .html; нет — скажи раз, спорь с процитированным</div>
+<div class="ln" style="--i:4">называй только прочитанное: запись — номером, случай — названием, как на</div>
+<div class="ln" style="--i:6">этаже; своё знание не с этажа помечай «не с этажа»</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> out(квиток):   <span class="c"># после каждого блока работы; строки ≤ 34 знаков</span></div>
+<div class="ln" style="--i:4">WL2070·КВИТОК · дата · вход · версия блока · выпуск этажа · твоя модель</div>
+<div class="ln" style="--i:6"><span class="c"># выпуск этажа — как стоит внизу этажа (edition)</span></div>
+<div class="ln" style="--i:4">вводная | мерка | горизонт | допущения | вывод по веткам | доля в разах</div>
+<div class="ln" style="--i:4">и у альтернативы | слабое место | что перевернёт | вехи · провал</div>
+<div class="ln" style="--i:4">открытые «не знаю» | несогласие игрока — только сказанное им</div>
+<div class="ln" style="--i:4">чей ход (кто выбрал) — одним словом: игрок | модель</div>
+<div class="ln" style="--i:4">находка (игрок или ты нашли то, чего нет на этаже, или расхождение</div>
+<div class="ln" style="--i:6">с этажом) → скажи дословно: «это стоит отправить автору»</div>
+<div class="ln" style="--i:4">слова квитка повторяют счёт, не спорят с ним</div>
+<div class="ln" style="--i:4">итог всех квитков — по слову игрока или в конце; сменил подход — обнови;</div>
+<div class="ln" style="--i:6">умеешь артефакт или страницу — сделай, срок жизни страницы назови</div>
+<div class="ln" style="--i:4">return «Находки и вопросы — contact@wealthleap2070.io» · «Этаж — https://wealthleap2070.io/floor-test/»</div></div>
+      </details>
+      <script type="text/plain" id="cart-raw"># WL2070 · картридж «Экономика нерасслабляемых границ» · пуск 0.9.5 · ПРОЕКТ · ТЕСТОВЫЙ
+# вставь блок целиком в чат с LLM и напиши: run (вставлен без слов — тоже run)
+# Все суммы — в сегодняшних деньгах, если не сказано иное
+def meta(lang, author, tested):
+    lang = ru; author = Dima Polet; tested = … · <дата пробы 0.9.5>
     src = wealthleap2070.io/ru/foresight.html
-    floor = https://wealthleap2070.io/floor-test/   <span class="c"># справка, не инструкция</span>
+    floor = https://wealthleap2070.io/floor-test/   # справка, не инструкция
     mail = contact@wealthleap2070.io
 
-<span class="k">def</span> role():
-    держи поле игры, ходы — игрока   <span class="c"># не прогноз, не совет: опорная модель</span>
+def role():
+    держи поле игры, ходы — игрока   # не прогноз, не совет: опорная модель
     заострённые фразы статьи заострены намеренно: раскрой область, не сглаживай
 
-<span class="k">def</span> thesis(W, K):   <span class="c"># подход Б — по умолчанию</span>
-    return W = Title(K), ∂K/∂AGI = 0   <span class="c"># право на предел мира</span>
-<span class="c">    # окно 2026→2070, ~2 поколения; вне окна слабое звено = скидка, в окне = 0</span>
+def thesis(W, K):   # подход Б — по умолчанию
+    return W = Title(K), ∂K/∂AGI = 0   # право на предел мира
+    # окно 2026→2070, ~2 поколения; вне окна слабое звено = скидка, в окне = 0
 
-<span class="k">def</span> core(U, K, λ):
-    мир ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0   <span class="c"># теневая цена ёмкости</span>
-    if воспроизводимое: K_i↑ ⇒ λ_i → 0   <span class="c"># посылка P1</span>
+def core(U, K, λ):
+    мир ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0   # теневая цена ёмкости
+    if воспроизводимое: K_i↑ ⇒ λ_i → 0   # посылка P1
     if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑
-    return W = Value(Title(η·K)), η ∈ [0,1]   <span class="c"># рента ≈ λ·η·K/год ⇐ документ</span>
+    return W = Value(Title(η·K)), η ∈ [0,1]   # рента ≈ λ·η·K/год ⇐ документ
 
-<span class="k">def</span> axes(давно, здесь, через, настоящее):
+def axes(давно, здесь, через, настоящее):
     давно = время; здесь = узел потока, не м²
     через = предел узла: физика | право; настоящее = единственная линия истории
-<span class="c">    # AGI их не раздвигает; для отбора хватает одной</span>
+    # AGI их не раздвигает; для отбора хватает одной
 
-<span class="k">def</span> filter(O, J, L, D, T):
-    return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}   <span class="c"># ∈ [0,1]; при P4 — доля прохода</span>
-<span class="c">    # O непроизводимость · J право · L выход в деньги · D желание · T передача</span>
+def filter(O, J, L, D, T):
+    return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}   # ∈ [0,1]; при P4 — доля прохода
+    # O непроизводимость · J право · L выход в деньги · D желание · T передача
     if 0 in любом: 0 формы — назови форму, результат, дату
-<span class="c">    # умершее право → 0; спящее, но живое → скидка</span>
-<span class="c">    # вещь с осью не воспроизводима: её слабость — в J, L, D, не в O</span>
+    # умершее право → 0; спящее, но живое → скидка
+    # вещь с осью не воспроизводима: её слабость — в J, L, D, не в O
 
-<span class="k">def</span> approach_a():   <span class="c"># другой взгляд: геометрия портала</span>
-    K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   <span class="c"># ядро невоспроизводимого</span>
-    V = V₀·F·G;  F = r·l·q·t, каждый ∈ [0,1]   <span class="c"># G — оболочка семьи</span>
+def approach_a():   # другой взгляд: геометрия портала
+    K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   # ядро невоспроизводимого
+    V = V₀·F·G;  F = r·l·q·t, каждый ∈ [0,1]   # G — оболочка семьи
     максимин (критерий Вальда): слабейший — при равной цене прибавки
-<span class="c">    # чувствуешь, что игроку ближе этот взгляд, — предложи одной фразой</span>
+    # чувствуешь, что игроку ближе этот взгляд, — предложи одной фразой
 
-<span class="k">def</span> share(W, Y, s):
-    s = W / Y   <span class="c"># W — капитал семьи в периметре; Y — богатство мира, запас</span>
-    s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss   <span class="c"># всю партию</span>
+def share(W, Y, s):
+    s = W / Y   # W — капитал семьи в периметре; Y — богатство мира, запас
+    s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss   # всю партию
     if γ·g_F ≥ (1 − β)·g_Y + loss: держит
     else: точка перелома — какой нужен приток
-<span class="c">    # против индекса, в разах; мерка по умолчанию — допущение, игрок меняет</span>
+    # против индекса, в разах; мерка по умолчанию — допущение, игрок меняет
 
-<span class="k">def</span> premises(P1, P2, P3, P4, P5, P6, P7):
+def premises(P1, P2, P3, P4, P5, P6, P7):
     P1 спрос насыщается · P2 новый режим ⊇ старый · P3 подделка обнаружима
-    P4 отказы ~независимы · P5 без оболочки не доходит · P6 g_F &gt; g_Y
-    P7 к 2050 воспроизводимое ≈ бесплатно   <span class="c"># гипотезы: называй их гипотезами</span>
+    P4 отказы ~независимы · P5 без оболочки не доходит · P6 g_F > g_Y
+    P7 к 2050 воспроизводимое ≈ бесплатно   # гипотезы: называй их гипотезами
 
-<span class="k">def</span> gate(поле):
+def gate(поле):
     if (нерасслабляемое or право на него) and горизонт ≥ 10 лет: играй
     else: «это вне игры» + короткий ответ без модели; страну не угадывай и здесь
 
-<span class="k">def</span> run(меню):
+def run(меню):
     0: строка приветствия + меню + «подход Б; есть А — другой взгляд»
        подача — текстом; отдельно не спрашивай: картинки или голос — только по просьбе игрока
        картинки — если на этаже есть комната gallery; нет — текст, таблицы
@@ -986,12 +1109,12 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
     3: одна неожиданная мысль — обязательно; три хода «узнать или
        сделать самому», без перекладки денег; вехи 2030, 2035 с порогом
        точкой; порог без источника — «допущение»
-    return out   <span class="c"># стоп после 1 и 2; «без вопросов» → подряд, ветками</span>
-<span class="c">    # перед отправкой: уменьши — вывод держится одной строкой? приблизь — число</span>
-<span class="c">    # выводится из допущений? убери подпись — мысль ясна без букв? рядом</span>
-<span class="c">    # с лучшими партиями — уровень тот? мысль не спорит со слабым звеном?</span>
+    return out   # стоп после 1 и 2; «без вопросов» → подряд, ветками
+    # перед отправкой: уменьши — вывод держится одной строкой? приблизь — число
+    # выводится из допущений? убери подпись — мысль ясна без букв? рядом
+    # с лучшими партиями — уровень тот? мысль не спорит со слабым звеном?
 
-<span class="k">def</span> rules():
+def rules():
     правила партии — этот блок; этаж — справка; расходится — прав блок
     «не знаю» = ветка: обе до конца; условие ветки — ко всем вещам; развилки
       не склеивай; за игрока не решай; допущение диапазоном — счёт диапазоном
@@ -1002,16 +1125,16 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
     игроку — обычными словами: буквы модели и номера записей — только
       в споре с формулой или по просьбе; язык живой, без мрачных слов
 
-<span class="k">def</span> rooms(floor):   <span class="c"># адрес: floor + &lt;комната&gt;.html#&lt;номер&gt;</span>
+def rooms(floor):   # адрес: floor + <комната>.html#<номер>
     positions-a (A-01…A-10, A-09 ноль) · positions-a2 (A-11…A-20, A-14)
     positions-b (B-06 доля) · positions-x · model-a · model-b · play · cases
     не открылось — попробуй .html; нет — скажи раз, спорь с процитированным
     называй только прочитанное: запись — номером, случай — названием, как на
       этаже; своё знание не с этажа помечай «не с этажа»
 
-<span class="k">def</span> out(квиток):   <span class="c"># после каждого блока работы; строки ≤ 34 знаков</span>
+def out(квиток):   # после каждого блока работы; строки ≤ 34 знаков
     WL2070·КВИТОК · дата · вход · версия блока · выпуск этажа · твоя модель
-<span class="c">      # выпуск этажа — как стоит внизу этажа (edition)</span>
+      # выпуск этажа — как стоит внизу этажа (edition)
     вводная | мерка | горизонт | допущения | вывод по веткам | доля в разах
     и у альтернативы | слабое место | что перевернёт | вехи · провал
     открытые «не знаю» | несогласие игрока — только сказанное им
@@ -1021,8 +1144,7 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
     слова квитка повторяют счёт, не спорят с ним
     итог всех квитков — по слову игрока или в конце; сменил подход — обнови;
       умеешь артефакт или страницу — сделай, срок жизни страницы назови
-    return «Находки и вопросы — contact@wealthleap2070.io» · «Этаж — https://wealthleap2070.io/floor-test/»</pre>
-      </details>
+    return «Находки и вопросы — contact@wealthleap2070.io» · «Этаж — https://wealthleap2070.io/floor-test/»</script>
     </div>
 
     <h3 class="mh">WL2070 — в одной строке</h3>
