@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полигон · подход Б · картридж · WL2070</title>
+<style>
+html,body{margin:0;background:#faf8f3;color:#19130d;font-family:Georgia,serif}
+.bar{position:sticky;top:0;z-index:5;background:#faf8f3;border-bottom:1px solid #ece4d5;padding:8px 16px;font:11px/1.6 monospace;letter-spacing:.14em;text-transform:uppercase;color:#73695a;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.bar b{color:#8f3221}
+
+h2{font:600 13px/1 monospace;letter-spacing:.16em;text-transform:uppercase;color:#8f3221;margin:34px 16px 6px}
+h2 span{color:#73695a;font-weight:400;letter-spacing:.06em;text-transform:none;font-family:Georgia,serif;font-size:15px;margin-left:10px}
+.wrap{margin:0 16px;border:1px solid #ece4d5;overflow:hidden}
+iframe{display:block;border:0;width:100%;height:600px;pointer-events:none}
+.sep{margin:44px 16px 0;font:11px monospace;letter-spacing:.16em;text-transform:uppercase;color:#73695a;border-top:1px solid #d2c6b0;padding-top:10px}
+@media(max-width:700px){.wrap{margin:0;border-left:0;border-right:0}}
+</style></head><body>
+<div class="bar">полигон · <b>подход Б</b> · картридж
+<a href="../b1/" style="color:#73695a">версия 1 (рабочая)</a></div>
+<h2>1 <span>обычная плашка статьи, как «Тинктура · A1»: ярлык «Картридж подхода Б» в шапке, внутри приглашение и кнопка, ниже код</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-k1/"></iframe></div>
+<h2>2 <span>тонированный лист, как «Вся модель — в трёх формулах»: сверху ярлык, приглашение и кнопка, ниже код</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-p1/"></iframe></div>
+<h2>3 <span>без рамки: врезка отбита тонкими линиями статьи сверху и снизу, приглашение и код на одной красной черте слева</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-s1/"></iframe></div>
+<div class="sep">на грани — отсеяны мной</div>
+<h2>4 <span>как 1, но ярлык статьи над плашкой, а в шапке плашки «LLM картридж» и кнопка — кнопок в шапках статьи нет</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-k2/"></iframe></div>
+<h2>5 <span>как 2, но полоса без боковых краёв — такого элемента в статье нет</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-p2/"></iframe></div>
+<h2>6 <span>как 3, но первая фраза приглашения поднята в заголовок — ваша строка разбита на две</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../c-s2/"></iframe></div>
+<script>
+function go(f){try{var d=f.contentDocument,w=f.contentWindow;var it=d.evaluate("//p[contains(.,'растущим потокам')]",d,null,9,null).singleNodeValue;
+ if(it){var top=it.getBoundingClientRect().bottom+w.scrollY-40;var dis=(function(){var x=d.evaluate("//div[contains(@class,'spec')][.//b[contains(.,'СЖАТО')]]",d,null,9,null).singleNodeValue;return x?{getBoundingClientRect:function(){var r=x.getBoundingClientRect();return {top:r.bottom+30}}}:null})();var end=dis?dis.getBoundingClientRect().top+w.scrollY-10:top+600;
+ var hdr=d.querySelector('.top');var hh=hdr?hdr.offsetHeight:0;w.scrollTo(0,top-hh);f.style.height=(end-top+hh)+'px';}}catch(e){}}
+var fr=[].slice.call(document.querySelectorAll('iframe'));
+fr.forEach(function(f){f.addEventListener('load',function(){var d=f.contentDocument;function g(){go(f)}setTimeout(g,600);setTimeout(g,1800);try{d.fonts.ready.then(function(){setTimeout(g,100)})}catch(e){}})});
+</script></body></html>
