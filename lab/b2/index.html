@@ -384,6 +384,33 @@ h4.mh4{ font-size:21px; }
   #mm-bravo .b-hero2{ font-size:21px; }
   #mm-bravo .cart-pre{ font-size:11px; }
 }
+/* ===== a2 · финальный блок ===== */
+#mm-bravo .rf{ font-family:'IBM Plex Mono','DejaVu Sans Mono',Menlo,Consolas,monospace; font-weight:600; color:var(--ink); font-variant-ligatures:none; }
+#mm-bravo .rf sub{ font-size:.66em; font-weight:600; vertical-align:-.28em; line-height:0; letter-spacing:-.01em; color:var(--ink-soft); margin-left:.06em; }
+#mm-bravo .rf .ar{ display:inline-block; overflow:hidden; line-height:1; -webkit-text-fill-color:transparent; color:transparent; background:var(--ink);
+  -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; }
+#mm-bravo .rf .ar::selection{ background:transparent; }
+#mm-bravo .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 10H27M21 4L27 10L21 16'/%3E%3C/svg%3E"); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.8H24M2.5 13.2H24M19.5 2.5L27.3 10L19.5 17.5'/%3E%3C/svg%3E"); background:var(--accent); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22V3M3 8.5L8 3L13 8.5'/%3E%3C/svg%3E"); width:.5em; height:.75em; vertical-align:0; margin-left:.08em; }
+
+#mm-bravo .rbox{ position:relative; width:fit-content; max-width:100%; border:1px solid var(--seam); border-radius:3px; margin:40px auto 28px; padding:30px 40px 24px; text-align:center; }
+#mm-bravo .rtag{ position:absolute; top:-.75em; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+#mm-bravo .rtag b{ color:var(--accent); font-weight:600; }
+#mm-bravo .rf{ display:inline-grid; grid-template-columns:auto auto auto; column-gap:.6em; row-gap:.42em; align-items:baseline; text-align:left; font-size:20px; line-height:1.4; }
+#mm-bravo .rf .l{ justify-self:end; }
+#mm-bravo .chord{ text-align:center; font-family:'Cormorant',serif; font-weight:600; color:var(--ink); margin:1.5em 0 1.3em; }
+#mm-bravo .chord p{ margin:0; }
+#mm-bravo .chord .eq{ color:var(--accent); }
+#mm-bravo .chord .h1{ font-size:32px; line-height:1.12; }
+#mm-bravo .chord .h2{ font-size:25px; line-height:1.2; color:var(--ink-soft); margin-top:.2em; text-wrap:balance; }
+@media(max-width:760px){
+  #mm-bravo .rf{ font-size:18.5px; column-gap:.5em; }
+  #mm-bravo .rbox{ padding:28px 22px 22px; }
+  #mm-bravo .chord .h1{ font-size:28px; }
+  #mm-bravo .chord .h2{ font-size:22px; }
+}
 </style>
 <script>
 document.addEventListener('click',function(e){
@@ -1003,10 +1030,9 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
       <p>Предел времени.<br>Предел места.<br>Предел прохода.<br>Предел подлинности.<br>Предел закона.<br>Предел памяти рода.</p>
     </div>
 
-    <div class="spec result"><div class="stag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="core"><div class="b-rf"><div>AGI↑ ⇒ λ<sub>reproducible</sub> → 0</div><div>⇒ W → Title(K)</div></div></div></div>
+    <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">λ<sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
     <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
-    <p class="result-hero b-hero1">Богатство = право на границу.</p>
-    <p class="result-hero b-hero2">Родовое богатство = право на границу, пережившее смену мира.</p>
+    <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2">Родовое богатство <span class="eq">=</span> право на границу, пережившее смену мира.</p></div>
 
   </div>
 
