@@ -16,12 +16,17 @@ iframe{display:block;border:0;width:100%;height:600px;pointer-events:none}
 </style></head><body>
 <div class="bar">полигон · <b>подход Б</b> · размер формулы
 <a href="../b1/" style="color:#73695a">версия 1 (рабочая)</a></div>
-<h2>20 px <span>вариант 2 как есть (на телефоне 18,5)</span></h2>
+<h2>20 px <span>вариант 2 как есть</span></h2>
 <div class="wrap"><iframe scrolling="no" src="../f2/"></iframe></div>
-<h2>18 px <span>формула 18 px (на телефоне 17)</span></h2>
+<h2>18 px <span>вариант 2, рамка того же размера, формула 18</span></h2>
 <div class="wrap"><iframe scrolling="no" src="../f2a/"></iframe></div>
-<h2>16 px <span>формула 16 px, как «Вся модель — в трёх формулах» подхода А (на телефоне 15,5)</span></h2>
+<h2>16 px <span>вариант 2, рамка того же размера, формула 16</span></h2>
 <div class="wrap"><iframe scrolling="no" src="../f2b/"></iframe></div>
+<div class="sep">формула в обычной плашке статьи</div>
+<h2>16 px <span>обычная плашка статьи (как все выше): ярлык слева, формула от левого края, как «Вся модель — в трёх формулах»</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../f2e/"></iframe></div>
+<h2>18 px <span>то же, формула 18</span></h2>
+<div class="wrap"><iframe scrolling="no" src="../f2f/"></iframe></div>
 <script>
 function go(f){try{var d=f.contentDocument,w=f.contentWindow;var it=d.evaluate("//p[contains(.,'Предел памяти рода')]",d,null,9,null).singleNodeValue;
  if(it){var top=it.getBoundingClientRect().bottom+w.scrollY+10;var dis=d.querySelector('.disclaimer');var end=dis?dis.getBoundingClientRect().top+w.scrollY-10:top+600;
