@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полигон · подход Б · варианты финала · WL2070</title>
+<style>
+html,body{margin:0;background:#faf8f3;color:#19130d;font-family:Georgia,serif}
+.bar{position:sticky;top:0;z-index:5;background:#faf8f3;border-bottom:1px solid #ece4d5;padding:8px 16px;font:11px/1.6 monospace;letter-spacing:.14em;text-transform:uppercase;color:#73695a;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.bar b{color:#8f3221}.bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid #d2c6b0;border-radius:99px;padding:3px 12px;cursor:pointer;color:#33291e}
+.bar button.on{border-color:#8f3221;color:#8f3221}
+h2{font:600 13px/1 monospace;letter-spacing:.16em;text-transform:uppercase;color:#8f3221;margin:34px 16px 6px}
+h2 span{color:#73695a;font-weight:400;letter-spacing:.06em;text-transform:none;font-family:Georgia,serif;font-size:15px;margin-left:10px}
+.wrap{margin:0 16px;border:1px solid #ece4d5;background:#fff;overflow:auto}
+iframe{display:block;border:0;width:100%;height:760px;margin:0 auto}
+body.mob iframe{width:390px;height:820px}
+.sep{margin:44px 16px 0;font:11px monospace;letter-spacing:.16em;text-transform:uppercase;color:#73695a;border-top:1px solid #d2c6b0;padding-top:10px}
+</style></head><body>
+<div class="bar">полигон · <b>подход Б</b> · варианты финала
+<button id="d" class="on">компьютер</button><button id="m">телефон</button>
+<a href="../b1/" style="color:#73695a">версия 1 (рабочая)</a></div>
+<h2>1 <span>формула шрифтом заголовков, прямая и плотная, ⇒ столбиком; рамка на бумаге; финал 36 красный / 28 чёрный</span></h2>
+<div class="wrap"><iframe src="../f1/"></iframe></div>
+<h2>2 <span>формула жирным моноширинным в тонкой рамке по размеру формулы, ярлык врезан в рамку; красные только ⇒ и «=»; финал чёрный 32 / 25</span></h2>
+<div class="wrap"><iframe src="../f2/"></iframe></div>
+<h2>3 <span>формула жирным моноширинным в маленькой плашке, над ней ярлык; красная только первая финальная строка; 34 / 26</span></h2>
+<div class="wrap"><iframe src="../f3/"></iframe></div>
+<h2>4 <span>штатная рамка во всю ширину; формула жирным моноширинным, ⇒ столбиком красные; финал 32 красный / 25 чёрный</span></h2>
+<div class="wrap"><iframe src="../f4/"></iframe></div>
+<div class="sep">на грани — отсеяны мной</div>
+<h2>5 <span>как 1, но рамка открытая: красная черта сверху, ярлык по центру, красные ⇒</span></h2>
+<div class="wrap"><iframe src="../f5/"></iframe></div>
+<h2>6 <span>как 4, но рамка сжата по формуле, ярлык по центру; вторая финальная строка в две строки</span></h2>
+<div class="wrap"><iframe src="../f6/"></iframe></div>
+<h2>7 <span>красная формула-плашка без рамки (из раннего варианта), финал чёрный</span></h2>
+<div class="wrap"><iframe src="../f7/"></iframe></div>
+<h2>8 <span>как 1, но рамка тонированная и все стрелки красные — пестрит</span></h2>
+<div class="wrap"><iframe src="../f8/"></iframe></div>
+<script>
+function go(f){try{var d=f.contentDocument,w=f.contentWindow;var it=d.evaluate("//p[contains(.,'Предел памяти рода')]",d,null,9,null).singleNodeValue;
+ if(it){var y=it.getBoundingClientRect().bottom+w.scrollY-150;w.scrollTo(0,y);}}catch(e){}}
+var fr=[].slice.call(document.querySelectorAll('iframe'));
+fr.forEach(function(f){f.addEventListener('load',function(){setTimeout(function(){go(f)},600)})});
+function mode(m){document.body.classList.toggle('mob',m);document.getElementById('m').classList.toggle('on',m);document.getElementById('d').classList.toggle('on',!m);setTimeout(function(){fr.forEach(go)},500)}
+document.getElementById('m').onclick=function(){mode(true)};document.getElementById('d').onclick=function(){mode(false)};
+</script></body></html>
