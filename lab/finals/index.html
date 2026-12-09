@@ -38,7 +38,7 @@ body.mob iframe{width:390px;height:820px}
 function go(f){try{var d=f.contentDocument,w=f.contentWindow;var it=d.evaluate("//p[contains(.,'Предел памяти рода')]",d,null,9,null).singleNodeValue;
  if(it){var y=it.getBoundingClientRect().bottom+w.scrollY-150;w.scrollTo(0,y);}}catch(e){}}
 var fr=[].slice.call(document.querySelectorAll('iframe'));
-fr.forEach(function(f){f.addEventListener('load',function(){setTimeout(function(){go(f)},600)})});
+fr.forEach(function(f){f.addEventListener('load',function(){var d=f.contentDocument;function g(){go(f)}setTimeout(g,600);setTimeout(g,1800);try{d.fonts.ready.then(function(){setTimeout(g,100)})}catch(e){}})});
 function mode(m){document.body.classList.toggle('mob',m);document.getElementById('m').classList.toggle('on',m);document.getElementById('d').classList.toggle('on',!m);setTimeout(function(){fr.forEach(go)},500)}
 document.getElementById('m').onclick=function(){mode(true)};document.getElementById('d').onclick=function(){mode(false)};
 </script></body></html>
