@@ -504,7 +504,7 @@ document.addEventListener('click',function(e){
 /* 4. четыре правила «Если…» на красной черте: каждое правило — отдельный кусок; на узком экране строки правила ближе друг к другу, между правилами промежуток, деление на ровные части без одинокого слова; на компьютере — четыре строки, как было */
 .cond .c-r{ display:block; }
 @media(max-width:760px){
-  .cond:has(.c-r){ line-height:1.42; }
+  .cond:has(.c-r){ line-height:1.42; padding-left:13px; }   /* на телефоне текст чуть ближе к красной черте (было 22): условие четвёртого правила встаёт в одну строку */
   .cond .c-r{ text-wrap:balance; }
   .cond .c-r + .c-r{ margin-top:.62em; }
   .cond .c-h{ display:inline-block; text-wrap:balance; }   /* условие — строка, следствие — строка */
