@@ -432,39 +432,24 @@ document.addEventListener('click',function(e){
 </style>
 <style id="b-design">
 /* подход Б · зона Б1–Б3. Всё набрано родными классами статьи в родном виде:
-   .spec (.stag, .in, .core: .f, .op, .glo) · pre.code · code.inl · p.kicker · h3.mh · p.body.
-   Свои правила — только там, где родного нет: стык двух тел в плашке, посадка нижнего индекса, перенос строк в легенде, деление тезиса и подписи на строки.
-   Кегли, цвета, отступы между блоками не тронуты; из полей изменено два, оба на стыке двух тел плашки: верхнее у .core после .in и нижнее у подписи .glo. */
+   .spec (.stag, .core: .f, .op, .glo) · pre.code · code.inl · p.kicker · h3.mh · p.body.
+   Свои правила — только там, где родного нет: посадка нижнего индекса, деление тезиса и подписи на строки.
+   Кегли, цвета, поля, отступы не тронуты. */
 /* нижний индекс тегом: шрифтом самой формулы, прописными цифрами, строку не раздвигает */
 #b-zone .spec .core .f sub{ font-size:.66em; vertical-align:-.28em; line-height:0; font-variant-numeric:lining-nums; }
 #b-zone code.inl sub{ font-size:.72em; vertical-align:-.26em; line-height:0; }
-/* в плашке два родных тела подряд: тезис (.in) и формула (.core). Их поля на стыке не складываются:
-   над формулой остаются родные 26 px, как под шапкой плашки «ТУРНИКЕТЫ» (18 снизу у .in + 8 сверху у .core) */
-#b-zone .spec .in + .core{ padding-top:8px; }
-/* подпись — последняя строка плашки: её собственное нижнее поле не прибавляется к нижнему полю .core, плашка не провисает */
-#b-zone .spec .in + .core .glo{ margin-bottom:0; }
-/* тезис и подпись в плашке: если не помещаются в строку, делятся на ровные строки */
-#b-zone .spec .in p, #b-zone .spec .core .glo{ text-wrap:balance; }
-/* слово с дефисом не рвётся по дефису; в тезисе плашки так же держится пара «на нерасслабляемое» */
+/* тезис над плашкой и подпись в плашке: если не помещаются в строку, делятся на ровные строки */
+#b-zone > h3:first-child + p.body, #b-zone .spec .core .glo{ text-wrap:balance; }
+/* слово с дефисом не рвётся по дефису */
 #b-zone .b-nb{ white-space:nowrap; }
-/* на самых узких телефонах пара в тезисе отпускается: иначе последней строкой остаётся одно слово */
-@media(max-width:365px){ #b-zone .spec .in .b-nb{ white-space:normal; } }
-/* три определения в pre.code — легенда «имя = толкование». Строка переносится сама и только когда не помещается, части ровные.
-   Узкий экран: продолжение с отступом в два знака, как длинные пункты в pre.code подхода А.
-   Широкая колонка: знак «=» в столбик, продолжение под началом толкования, как в легендах подхода А.
-   Пока строки переносятся, определения чуть отбиты друг от друга, чтобы читались тремя, а не семью строками */
-#b-zone pre.b-def{ white-space:pre-wrap; }
-#b-zone pre.b-def .r{ display:block; padding-left:2ch; text-indent:-2ch; text-wrap:balance; }
-@media(max-width:856px){
-  #b-zone pre.b-def .r + .r{ margin-top:.45em; }
-}
-@media(min-width:550px){
-  #b-zone pre.b-def .r{ padding-left:20ch; text-indent:-20ch; }
-  #b-zone pre.b-def .t{ display:inline-block; min-width:17ch; text-indent:0; }
-}
+/* три определения — на левой черте (.cond статьи), по снимку автора: имя жирным, толкование обычным, размер и шаг строки как у абзаца */
+#b-zone .cond.b-triad{ margin:19px 0 22px; padding:3px 0 3px 22px; font-size:18.5px; line-height:1.7; color:var(--ink-soft); }
+#b-zone .cond.b-triad p{ font-size:inherit; line-height:inherit; margin:0; text-wrap:pretty; }
+#b-zone .cond.b-triad p + p{ margin-top:.3em; }
+#b-zone .cond.b-triad strong{ color:var(--ink); font-weight:600; }
 /* техническое: доли пикселя, чтобы всё ниже зоны легло на ту же пиксельную сетку, что в эталоне (глазом не видно) */
-#b-zone > p.body:last-child{ padding-bottom:0.6875px; }
-@media(max-width:760px){ #b-zone > p.body:last-child{ padding-bottom:0.25px; } }
+#b-zone > p.body:last-child{ padding-bottom:0.75px; }
+@media(max-width:760px){ #b-zone > p.body:last-child{ padding-bottom:0.5px; } }
 </style>
 </head>
 <body>
@@ -912,7 +897,8 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
 
     <div id="b-zone">
     <h3 class="mh">Б1 · Исходный тезис</h3>
-    <aside class="spec"><div class="stag"><b>РЕЗУЛЬТАТ</b> · предельная форма</div><div class="in"><p>Богатство после AGI = передаваемое право <span class="b-nb">на нерасслабляемое</span> ограничение.</p></div><div class="core"><p class="f">W<sub>2070</sub> <span class="op">=</span> Title(K)</p><p class="glo">где K — ограничение, которое AGI не может расширить, а его теневая цена λ — источник стоимости.</p></div></aside>
+    <p class="body">Богатство после AGI = передаваемое право на нерасслабляемое ограничение.</p>
+    <aside class="spec"><div class="stag"><b>РЕЗУЛЬТАТ</b> · предельная форма</div><div class="core"><p class="f">W<sub>2070</sub> <span class="op">=</span> Title(K)</p><p class="glo">где K — ограничение, которое AGI не может расширить, а его теневая цена λ — источник стоимости.</p></div></aside>
     <p class="body">Всё остальное — частные случаи.</p>
 
     <h3 class="mh">Б2 · Главный сдвиг: не активы, а ограничения</h3>
@@ -922,9 +908,7 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
 воспроизводимое: Kᵢ → ∞  ⇒  λᵢ → 0
 нерасслабляемое: ∂Kᵢ / ∂AGI = 0</pre>
     <p class="body"><strong>AGI убивает ренту производства и усиливает ренту ограничения.</strong> Это сильнее, чем «всё воспроизводимое дешевеет, а редкое дорожает». Потому что «редкое дорожает» не всегда верно. Редкое может умереть, если право, ликвидность, вкус или провенанс — ноль. Настоящий инвариант — не «редкость» сама по себе:</p>
-    <pre class="code b-def"><span class="r"><span class="t">ценность</span> = положительная теневая цена нерасслабляемого ограничения
-</span><span class="r"><span class="t">богатство</span> = юридически защищённая доля в этом ограничении
-</span><span class="r"><span class="t">родовое богатство</span> = защищённая и передаваемая через поколения доля в этом ограничении</span></pre>
+    <div class="cond b-triad"><p><strong>ценность</strong> = положительная теневая цена нерасслабляемого ограничения</p><p><strong>богатство</strong> = юридически защищённая доля в этом ограничении</p><p><strong>родовое богатство</strong> = защищённая и передаваемая через поколения доля в этом ограничении</p></div>
     <p class="body">Формула «давно · здесь · через · настоящее» теперь читается не как поэзия и не как список активов, а как базис нерасслабляемых ограничений — четыре <code class="inl">K = const</code>:</p>
 
     <p class="kicker">1. Давно</p>
