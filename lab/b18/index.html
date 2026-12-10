@@ -478,11 +478,13 @@ document.addEventListener('click',function(e){
 #t-zone .chord{ margin-top:40px; }
 /* вторая финальная строка идёт во всю ширину, без деления на равные строки */
 #t-zone .chord .h2{ text-wrap:wrap; }
+/* вторая строка на телефоне делится по запятой: «…право на границу,» / «пережившее смену мира.»; где строка помещается целиком — одна строка, как было */
+@media(min-width:318px){ #t-zone .chord .h2 .c-p{ display:inline-block; } }
 @media(max-width:760px){
   #t-zone .chord{ margin-top:30px; }
   /* финальные строки на телефоне: первая в одну строку на любом экране, не крупнее самых крупных строк статьи */
   #t-zone .chord .h1{ font-size:clamp(22px,7.1vw,27px); }
-  #t-zone .chord .h2{ font-size:clamp(18px,5.7vw,22px); }
+  #t-zone .chord .h2{ font-size:clamp(17px,5.4vw,22px); }   /* было clamp(18px,5.7vw,22px): чуть меньше, чтобы первая половина строки вставала целиком и на самом узком телефоне */
   /* рамка формулы на телефоне шире: линия видна по обе стороны ярлыка */
   #t-zone .rbox{ width:min(318px,100%); }
 }
@@ -1241,7 +1243,7 @@ def out(квиток):   # после каждого блока работы; с
     <div id="t-zone">
     <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r"><span class="ar ar-lam">λ</span><sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
     <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
-    <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2">Родовое богатство <span class="eq">=</span> право на границу, пережившее смену мира.</p></div>
+    <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2"><span class="c-p">Родовое богатство <span class="eq">=</span> право на границу,</span> <span class="c-p">пережившее смену мира.</span></p></div>
     </div><!-- /t-zone -->
 
   </div>
