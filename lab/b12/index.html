@@ -460,31 +460,20 @@ document.addEventListener('click',function(e){
 @media(max-width:760px){ #b-zone > p.body:last-child{ padding-bottom:0.15625px; } }
 </style>
 <style id="t-design">
-/* хвост без темы пределов: абзац → рамка формулы → две финальные строки */
-/* конечная формула — тем же шрифтом и начертанием, что начальная W2070 = Title(K) в стартовой плашке */
-#t-zone .rf{ font-family:'Cormorant',serif; font-weight:700; font-size:27px; line-height:1.22; letter-spacing:.01em; column-gap:.42em; row-gap:.16em; font-variant-numeric:lining-nums; }
-#t-zone .rf sub{ font-size:.62em; font-weight:700; color:inherit; vertical-align:-.26em; line-height:0; letter-spacing:0; margin-left:.03em; }
-/* стрелки и буква λ рисованные: их нет в шрифтах страницы, иначе каждое устройство рисует их своим шрифтом */
-#t-zone .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10H27.5M21.5 4.4L27.5 10L21.5 15.6'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
-#t-zone .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7.2H24.5M2 12.8H24.5M20 3L27.6 10L20 17'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
-#t-zone .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22.5V2.6M3.2 7.6L8 2.6L12.8 7.6'/%3E%3C/svg%3E"); width:.42em; height:.64em; vertical-align:0; margin-left:.05em; }
-#t-zone .rf .ar-lam{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.3' d='M4.2 4.6C6.6 2.6 9.3 3.4 10.5 6.6L18.6 27.4'/%3E%3Cpath stroke-width='1.7' d='M11.9 11.2L3.2 27.6'/%3E%3C/svg%3E"); width:.5em; height:.7em; vertical-align:0; }
-/* рамка держит формулу с ровными полями */
-#t-zone .rbox{ width:fit-content; min-width:340px; min-height:0; padding:30px 44px 26px; }
-/* на широкой колонке последнее слово абзаца не остаётся одно на строке; на телефоне перенос обычный */
-@media(min-width:761px){ #t-zone .t-nb{ white-space:nowrap; } }
-/* после картриджа — пауза как перед новой частью раздела */
-#t-zone > p.body:first-child{ margin-top:41px; }
+/* хвост: после картриджа рамка формулы, абзац, две финальные строки */
+/* рамка формулы чуть дальше от картриджа */
+#t-zone .rbox{ margin-top:48px; }
 /* пауза перед двумя финальными строками */
 #t-zone .chord{ margin-top:40px; }
 /* вторая финальная строка идёт во всю ширину, без деления на равные строки */
 #t-zone .chord .h2{ text-wrap:wrap; }
 @media(max-width:760px){
-  #t-zone .rf{ font-size:22px; }
-  #t-zone .rbox{ min-width:0; width:min(318px,100%); padding:28px 14px 22px; }
   #t-zone .chord{ margin-top:30px; }
+  /* финальные строки на телефоне: первая в одну строку на любом экране, не крупнее самых крупных строк статьи */
   #t-zone .chord .h1{ font-size:clamp(22px,7.1vw,27px); }
   #t-zone .chord .h2{ font-size:clamp(18px,5.7vw,22px); }
+  /* рамка формулы на телефоне шире: линия видна по обе стороны ярлыка */
+  #t-zone .rbox{ width:min(318px,100%); }
 }
 </style>
 </head>
@@ -1207,8 +1196,8 @@ def out(квиток):   # после каждого блока работы; с
     </div>
 
     <div id="t-zone">
-    <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая <span class="t-nb">плотность богатства.</span></p>
-    <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r"><span class="ar ar-lam">λ</span><sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
+    <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">λ<sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
+    <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
     <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2">Родовое богатство <span class="eq">=</span> право на границу, пережившее смену мира.</p></div>
     </div><!-- /t-zone -->
 
