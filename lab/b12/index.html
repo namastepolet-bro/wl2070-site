@@ -487,6 +487,14 @@ document.addEventListener('click',function(e){
   #t-zone .rbox{ width:min(318px,100%); }
 }
 </style>
+<style id="a-design">
+/* шлифовка статьи выше раздела Б, принято автором 10.12.2026; как откатить — файл 124г в картотеке */
+/* 1. крупные строки-тезисы чуть меньше (было clamp(27px,5.4vw,35px)); если не помещаются в строку, делятся по предложениям */
+.pull{ font-size:clamp(25px,4.9vw,32px); }
+.pull .a-s{ display:inline-block; }
+/* 2. заглавие статьи чуть меньше (было clamp(42px,7vw,60px)); заголовок над оглавлением уменьшен в самой разметке (было clamp(34px,6vw,44px)) */
+.hero h1{ font-size:clamp(39px,6.5vw,55px); }
+</style>
 </head>
 <body>
 <div class="lab-bar">полигон · <b>подход Б</b> · версия 12</div>
@@ -679,7 +687,7 @@ document.addEventListener('click',function(e){
 
   <div class="hr-double"></div>
 
-  <h2 class="lh" id="wl2070" style="font-size:clamp(34px,6vw,44px); margin-top:.2em;"><span class="code">M·0 ТЕЛО</span>WL2070</h2>
+  <h2 class="lh" id="wl2070" style="font-size:clamp(31px,5.5vw,40px); margin-top:.2em;"><span class="code">M·0 ТЕЛО</span>WL2070</h2>
 
   <ol class="toc">
     <li><a onclick="navTo('s1')" style="cursor:pointer"><span class="num">1</span><span class="dot">·</span><strong>Очевидный вопрос: почему 2070?</strong></a></li>
@@ -812,7 +820,7 @@ document.addEventListener('click',function(e){
   <p class="body"><strong>Формула всей сборки:</strong></p>
   <p class="pull ink">Портал пропускает форму.</p>
   <div class="litany center">Не событие.<br>Не красивую идею.<br>Не набор активов.<br>Не каталог редкостей.<br>Не семейную легенду.<br>Не юридическую оболочку саму по себе.</div>
-  <p class="pull">И не всякую форму. Только полную.</p>
+  <p class="pull"><span class="a-s">И не всякую форму.</span> <span class="a-s">Только полную.</span></p>
   <div class="ledger">
     <div class="r"><span class="t">Груз без оболочки</span><span class="ldr"></span><span class="z">ноль</span></div>
     <div class="r"><span class="t">Оболочка без права</span><span class="ldr"></span><span class="z">ноль</span></div>
