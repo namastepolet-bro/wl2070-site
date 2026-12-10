@@ -519,6 +519,12 @@ document.addEventListener('click',function(e){
   .cond .c-g{ white-space:nowrap; }
 }
 </style>
+<style id="f-design">
+/* третий пункт под заглавием — вход на технический этаж; настоящая ссылка, вид как у соседнего пункта; принято автором 10.12.2026 */
+.tags a.t{ color:inherit; border-bottom:none; }
+/* на самом узком телефоне три пункта стоят в одну строку: промежутки чуть меньше */
+@media(max-width:345px){ .tags{ gap:12px; } }
+</style>
 </head>
 <body>
 <div class="lab-bar">полигон · <b>подход Б</b> · версия 12</div>
@@ -537,7 +543,7 @@ document.addEventListener('click',function(e){
     <p class="eyebrow">wealthleap2070.io</p>
     <h1>Форсайт богатства до 2070</h1>
     <p class="sub">Карта транзита богатства через сингулярный портал</p>
-    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span></div>
+    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span><a class="t" href="../../floor-test/">tech.floor</a></div>
   </header>
 
   <hr class="seam">
