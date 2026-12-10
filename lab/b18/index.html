@@ -507,7 +507,14 @@ document.addEventListener('click',function(e){
   .cond:has(.c-r){ line-height:1.42; padding-left:13px; }   /* на телефоне текст чуть ближе к красной черте (было 22): условие четвёртого правила встаёт в одну строку */
   .cond .c-r{ text-wrap:balance; }
   .cond .c-r + .c-r{ margin-top:.62em; }
-  .cond .c-h{ display:inline-block; text-wrap:balance; }   /* условие — строка, следствие — строка */
+}
+/* условие — строка, следствие — строка: только там, где условие помещается в строку; на самых узких экранах правило делится на ровные строки целиком */
+@media(min-width:358px) and (max-width:760px){
+  .cond .c-h{ display:inline-block; text-wrap:balance; }
+}
+/* старые браузеры, которые не умеют делить на ровные строки: последние два слова правила держатся вместе, одинокого слова в конце нет */
+@supports not (text-wrap:balance){
+  .cond .c-g{ white-space:nowrap; }
 }
 </style>
 </head>
@@ -774,7 +781,7 @@ document.addEventListener('click',function(e){
   <p class="body">В разделе выше описаны опорные русла транзита через портал.<br>Дополним их фильтром из четырёх множителей-турникетов:</p>
   <div class="spec"><div class="stag"><b>ТУРНИКЕТЫ</b> · фильтр полноты</div><div class="core"><p class="f"><span class="fit-phrase">Редкость <span class="op">×</span> Право <span class="op">×</span> Ликвидность <span class="op">×</span> Вкус</span></p><p class="glo"><b>Ноль в любом множителе — ноль на выходе.</b></p></div></div>
   <p class="body">Редкость должна быть аудируемой — её нельзя нарисовать синтетикой. Защищённой правом — её можно отстоять в суде или протоколе. Ликвидной — есть рынок выхода без потери половины стоимости. Вкусоустойчивой — переживает смены моды и поколений. Если хотя бы одно из четырёх условий не держится, невоспроизводимость сама по себе не спасёт.</p>
-  <aside class="cond"><span class="c-r"><span class="c-h">Если редкость нельзя проверить,</span> <span class="c-h">её нарисуют.</span></span><span class="c-r"><span class="c-h">Если право не защищает,</span> <span class="c-h">её отнимут.</span></span><span class="c-r"><span class="c-h">Если нет ликвидности,</span> <span class="c-h">наследники получат не капитал, а алтарь без выхода.</span></span><span class="c-r"><span class="c-h">Если вкус не переживает поколения,</span> <span class="c-h">статусная премия сгниёт.</span></span></aside>
+  <aside class="cond"><span class="c-r"><span class="c-h">Если редкость нельзя проверить,</span> <span class="c-h"><span class="c-g">её нарисуют.</span></span></span><span class="c-r"><span class="c-h">Если право не защищает,</span> <span class="c-h"><span class="c-g">её отнимут.</span></span></span><span class="c-r"><span class="c-h">Если нет ликвидности,</span> <span class="c-h">наследники получат не капитал, <span class="c-g">а алтарь</span> <span class="c-g">без выхода.</span></span></span><span class="c-r"><span class="c-h">Если вкус не переживает поколения,</span> <span class="c-h">статусная <span class="c-g">премия сгниёт.</span></span></span></aside>
   <p style="font-family:'Cormorant',serif;font-weight:700;font-size:clamp(22px,4.4vw,27px);color:var(--ink);letter-spacing:.01em;margin:1.2em 0 .4em;">Эксперимент:</p>
   <p class="body">Два шага. Первый — собираем чемодан из позиций, проходящих турникеты. Второй — заковываем в оболочку на два поколения. Набросок заведомо неполон, местами провокативен — так задумано. Прогоните его через фильтр и мат.модель форсайта, соберите свой список и обсудите с теми, кому доверяете.</p>
 
