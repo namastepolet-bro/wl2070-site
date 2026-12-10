@@ -528,7 +528,9 @@ document.addEventListener('click',function(e){
 <style id="n-design">
 /* проба сносок на технический этаж, вид 2: надстрочная пометка, как звёздочка сноски в статье */
 sup.fl2{ font-family:'IBM Plex Mono',monospace; font-size:.58em; letter-spacing:.04em; margin-left:.12em; line-height:0; }
-sup.fl2 a{ color:var(--accent); border-bottom:none; white-space:nowrap; }
+/* цвет спокойный, как у подписей: акцентный здесь бросался бы в глаза как важное (слово автора 10.12) */
+sup.fl2 a{ color:var(--muted); border-bottom:none; white-space:nowrap; }
+sup.fl2 a:hover{ color:var(--accent); }
 </style>
 </head>
 <body>
