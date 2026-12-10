@@ -461,8 +461,9 @@ document.addEventListener('click',function(e){
 </style>
 <style id="t-design">
 /* хвост: после картриджа рамка формулы, абзац, две финальные строки */
-/* рамка формулы чуть дальше от картриджа */
-#t-zone .rbox{ margin-top:48px; }
+/* после картриджа — короткая линия-отсечка, та же, что в подходе А стоит перед «Сухим остатком» */
+#t-zone .divider-narrow{ margin:38px auto 0; }
+#t-zone .rbox{ margin-top:44px; }
 /* пауза перед двумя финальными строками */
 #t-zone .chord{ margin-top:40px; }
 /* вторая финальная строка идёт во всю ширину, без деления на равные строки */
@@ -1196,6 +1197,7 @@ def out(квиток):   # после каждого блока работы; с
     </div>
 
     <div id="t-zone">
+    <hr class="divider-narrow">
     <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">λ<sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
     <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
     <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2">Родовое богатство <span class="eq">=</span> право на границу, пережившее смену мира.</p></div>
