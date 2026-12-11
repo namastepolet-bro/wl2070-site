@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base href="../">
+<title>Positions · Approach A &quot;Portal Geometry&quot; · part 2 · WL2070 technical floor</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--hair);padding:10px 16px;text-align:center}
+nav{font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:852px;margin:18px auto 0;padding:0 16px;color:var(--muted)}
+main{max-width:852px;margin:0 auto;padding:8px 16px 64px}
+h1{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:.6em 0 .5em}
+h2{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;margin:1.8em 0 .5em;scroll-margin-top:16px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .5em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,50,33,.35)}
+code{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:var(--inline-bg);color:var(--code-ink);padding:.05em .3em;border-radius:3px}
+a code{background:none;padding:0;color:inherit}
+pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--code-ink);background:var(--panel);border-left:2px solid var(--accent);padding:14px 16px;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+<style id="rv-design">
+/* preview only: top bar, marked edits, list of changes; none of this goes to the live floor */
+.lab-bar{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); background:var(--panel); border-bottom:1px solid var(--hair); padding:7px 22px; text-align:center; }
+.lab-bar b{ color:var(--accent); }
+del.rv-was{ overflow-wrap:anywhere; color:#8a8172; text-decoration:line-through; text-decoration-color:#b33; font-weight:inherit; }
+mark.rv{ background:#ffe58a; color:inherit; padding:0 .1em; border-radius:2px; scroll-margin-top:24px; }
+.rv-list{ max-width:852px; margin:14px auto 6px; padding:0 16px; }
+.rv-list .in{ background:var(--panel); border:1px solid var(--rule); border-left:2px solid #b33; padding:12px 16px 10px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+.rv-list h2{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .5em; font-weight:600; }
+.rv-list h3{ font-size:11.5px; letter-spacing:.08em; color:var(--muted); margin:1em 0 .25em; }
+.rv-list p{ margin:0 0 .6em; }
+.rv-list ul{ list-style:none; margin:0; padding:0; columns:2; column-gap:28px; }
+.rv-list li{ margin:0 0 .3em; break-inside:avoid; overflow-wrap:anywhere; }
+.rv-list a{ background:#ffe58a; color:var(--ink); border-bottom:none; padding:0 .3em; border-radius:2px; font-weight:600; white-space:nowrap; }
+@media(max-width:640px){ .rv-list ul{ columns:1; } }
+</style>
+</head>
+<body>
+<div class="lab-bar">polygon · <b>floor preview 1</b> · decided edits are marked</div>
+<div class="note">Temporary test address · not indexed · the permanent floor will be at wealthleap2070.io/floor/</div>
+<nav><a href="index.html">WL2070 · Technical floor</a> / positions-a2</nav>
+<main>
+<h1>Positions · Approach A "Portal Geometry" · part 2</h1>
+<p>Entries A-11 to A-20 of twenty; A-01 to A-10 are in <a href="positions-a.html"><code>positions-a</code></a>. Each entry starts from a phrase of the article and answers the doubt a careful reader or an LLM is likely to raise. Entry numbers are permanent; the article and the cartridge refer to entries by number.</p>
+<p>Quotations follow the November 2026 revision of the article.</p>
+<h2 id="A-11">A-11 · Authenticity and legal protection can move in opposite directions</h2>
+<p><strong>The article says.</strong> The <del class="rv-was">multipliers</del> <mark class="rv" id="f15">factors</mark> r (scarcity) and l (legal protection) stand in F as independent.</p>
+<p><strong>The doubt.</strong> "They are not independent. A stone's origin in a sanctioned country confirms authenticity and damages title."</p>
+<p><strong>Position.</strong> Accepted as a refinement of the independence premise.</p>
+<p><strong>Why.</strong> The objection is correct: the more honest the link to the best mine, the higher the legal risk can be. Independence of the channels is therefore a premise, not a law. The main conclusion does not depend on it: the result is not above the weakest <del class="rv-was">multiplier</del> <mark class="rv" id="f16">factor</mark> under any dependence between them.</p>
+<p><strong>Holds when.</strong> With dependent channels the exact value of F is not given by the product; its upper bound is.</p>
+<p><strong>Would change the position.</strong> Nothing: the refinement is already accepted.</p>
+<h2 id="A-12">A-12 · "A positive cone in the tensor product"</h2>
+<p><strong>The article says.</strong> "In algebraic terms: the survival space is not a linear subspace but a positive cone in the tensor product of four factor spaces."</p>
+<p><strong>The doubt.</strong> "Decorative algebra. With a scale from 0 to 1 this set is not a cone."</p>
+<p><strong>Position.</strong> Kept as an image; the exact form is given here.</p>
+<p><strong>Why.</strong> The exact set of survivors: all four <del class="rv-was">multipliers</del> <mark class="rv" id="f17">factors</mark> strictly above zero, that is, (0, 1]⁴. The tensor product is invoked for one property: a zero in one factor zeroes everything, 0 ⊗ w = 0, while in a direct sum a zero in one term leaves the others untouched. A cone is closed under multiplication by any positive number. The scale cuts it off at one, so "cone" is an image and not a definition.</p>
+<p><strong>Also asked.</strong> "If each factor is a single number, each factor space is a line, and the tensor product of four lines is again a line." True, and that is the point: the one coordinate of that line is the product f₁·f₂·f₃·f₄. The image needs only this property: the factors multiply, they do not add. The four factor spaces are richer than lines only if a condition is described by several numbers.</p>
+<p><strong>Holds when.</strong> The phrase follows the words "in algebraic terms" and carries no conclusion.</p>
+<p><strong>Would change the position.</strong> A wording of the same length that is exact and keeps the idea "they multiply, they do not add".</p>
+<h2 id="A-13">A-13 · G = 0: unpackaged capital</h2>
+<p><strong>The article says.</strong> "G = 0: no shell (unpackaged capital)."</p>
+<p><strong>The doubt.</strong> "Capital without a trust or a charter reaches grandchildren too."</p>
+<p><strong>Position.</strong> Kept as a premise.</p>
+<p><strong>Why.</strong> Over two generations, capital without a shell almost never reaches the grandchildren: "from clogs to clogs in three generations" and its relatives in five cultures. The article reads this as an engineering problem, not as fate. A shell is more than documents: it has people in roles and instruments of verification.</p>
+<p><strong>Also asked.</strong> "Is something counted twice? V₀ already contains today's scarcity and legal protection, and the shell overlaps with legal protection." V₀ is today's level of value. The <del class="rv-was">multipliers</del> <mark class="rv" id="f18">factors</mark> are the shares of it that pass the transition, not a second measure of scarcity or of law (A-07). Legal protection l concerns the asset: its title and the jurisdiction that defends it. The shell G concerns the holder: the charter, people in roles, custody and a route out across generations. Where the two overlap, as with a trust that also holds title, a risk is counted once: in l if it threatens the title, in G if it threatens the family's ability to hold and pass on.</p>
+<p><strong>Holds when.</strong> Zero here is the end of the scale, not a claim about every family.</p>
+<p><strong>Would change the position.</strong> Data showing that families with no shell of any kind keep their wealth through two generations as often as families with one.</p>
+<h2 id="A-14">A-14 · <del class="rv-was">Minimax and Wald's criterion</del> <mark class="rv" id="f19">Maximin (Wald's criterion)</mark></h2>
+<p><strong>The article says.</strong> "<del class="rv-was">Minimax</del> <mark class="rv" id="f20">Maximin</mark> is the strategy optimal under uncertainty (Wald's criterion). Which makes sense: we do not know which <del class="rv-was">multiplier</del> <mark class="rv" id="f21">factor</mark> will zero out — so we protect the weakest. This follows directly from the formula. (3) max min{ fᵢ(a) }"</p>
+<p><strong>The doubt.</strong> "max min is maximin, not minimax. 'Optimal' is not proved. And is this not von Neumann's theorem?"</p>
+<p><strong>Position.</strong> Kept, with one correction: the reference is Wald's criterion. An earlier version cited von Neumann's theorem; that theorem is about the value of a two-player game and was the wrong reference.</p>
+<p><strong>Why.</strong> F is <del class="rv-was">a product of multipliers</del> <mark class="rv" id="f22">a product of factors</mark> between 0 and 1. An equal gain helps most where the <del class="rv-was">multiplier</del> <mark class="rv" id="f23">factor</mark> is weakest: adding Δ to fⱼ raises F by Δ·F/fⱼ. In the set (0.2, 0.9, 0.9, 0.9), adding 0.1 to the weak one gives +50%; to a strong one, +11%. An equal blow hurts most at the weakest. "Optimal" means optimal by Wald's criterion: choose what is best in the worst case. Minimax and maximin are the same rule seen from two sides; Wald called his criterion minimax risk. <mark class="rv" id="f24">With a product, the same increment goes furthest at the weakest factor.</mark></p>
+<p><strong>Also asked.</strong> "So the weakest <del class="rv-was">multiplier</del> <mark class="rv" id="f25">factor</mark> is always the best place to invest?" Only if a unit of gain costs the same everywhere. When raising the weakest <del class="rv-was">multiplier</del> <mark class="rv" id="f26">factor</mark> is dearer, compare the gain per unit of cost. The worst-case rule says where the floor is; the price says how fast it pays to raise it.</p>
+<p><strong>Holds when.</strong> Inside one form. It is not a rule for choosing between assets: (0.6, 0.6, 0.6, 0.6) has the higher minimum and F = 0.13; (0.5, 1, 1, 1) has F = 0.5. Assets are compared by F·G.</p>
+<p><strong>Would change the position.</strong> Known probabilities for each failure. Then expected value replaces the worst case.</p>
+<h2 id="A-15">A-15 · Not a metaphor, but the mathematics of phase transitions</h2>
+<p><strong>The article says.</strong> "But this is not a metaphor: it is the mathematics of phase transitions. … The AGI portal is a phase transition of the economy. The order parameter is the reproducibility function ρ(t)…"</p>
+<p><strong>The doubt.</strong> "An economy is not physics. This is an analogy presented as a law. And the listed features belong to different orders of transition."</p>
+<p><strong>Position.</strong> The wording was corrected from "it is physics" to "the mathematics of phase transitions". The statement itself is a hypothesis.</p>
+<p><strong>Why.</strong> There is a mathematics of systems that reorganize abruptly under a smooth change of conditions. It describes water at the boiling point, ecosystems, climate and markets (Scheffer et al., Nature, 2009). The article assumes that the transition to strong AI belongs to this family and reads events in that language. The remark about orders is correct: a jump in the order parameter marks a first-order transition; a critical point and universality mark a second-order one. The list describes the family as a whole.</p>
+<p><strong>Holds when.</strong> The model does not prove this. Neither the form of ρ(t) nor the order of the transition is specified.</p>
+<p><strong>Would change the position.</strong> Data showing that the share of the reproducible grows smoothly, with no threshold, across the whole window.</p>
+<h2 id="A-16">A-16 · "The kernel of the adjoint operator"</h2>
+<p><strong>The article says.</strong> "The answer — four invariants — are generators of the invariant subspace. They are orthogonal to the image of the production function. In linear algebra, this would be the kernel of the adjoint operator."</p>
+<p><strong>The doubt.</strong> "Orthogonality and an adjoint operator need a linear operator and an inner product. The model has neither: the kernel is defined as a set."</p>
+<p><strong>Position.</strong> The author's text is kept. It is an analogy and is presented as one: "would be".</p>
+<p><strong>Why.</strong> The phrase stands in the free commentary and speaks of a likeness in structure: directions in which production is powerless "not out of weakness, but by the geometry of the space". The article draws no formal conclusion from it. An attempt to rewrite the paragraph more strictly came out worse than the original: it equated the kernel of the non-reproducible with the kernel of an operator, which the author does not claim.</p>
+<p><strong>Holds when.</strong> Read as an image. The formal definition of the kernel is in A-01.</p>
+<p><strong>Would change the position.</strong> Any conclusion of the model resting on this phrase.</p>
+<h2 id="A-17">A-17 · "Like energy in thermodynamics"</h2>
+<p><strong>The article says.</strong> "The four invariants are protected quantities that are conserved through the transition. Like energy in thermodynamics."</p>
+<p><strong>The doubt.</strong> "In a phase transition energy does change: there is latent heat."</p>
+<p><strong>Position.</strong> Kept; the objection is mistaken.</p>
+<p><strong>Why.</strong> Energy is conserved in every phase transition. Latent heat moves it; it does not destroy it. The analogy is exact: the phase changes, the conserved quantity remains.</p>
+<p><strong>Holds when.</strong> Always.</p>
+<p><strong>Would change the position.</strong> Nothing: this is a question of physics with a single answer.</p>
+<h2 id="A-18">A-18 · "Mathematics knows exactly one central question"</h2>
+<p><strong>The article says.</strong> "Mathematics knows exactly one central question: what remains unchanged when everything changes?"</p>
+<p><strong>The doubt.</strong> "As a statement about mathematics this is false."</p>
+<p><strong>Position.</strong> Kept as rhetoric of a free commentary.</p>
+<p><strong>Why.</strong> The section is titled "Commentary". The phrase does not describe all of mathematics. It names the recurring question about invariants and then shows it in three examples: group theory, topology, category theory. No formal statement of the model rests on it.</p>
+<p><strong>Holds when.</strong> Read as the author's thesis, not as a reference fact.</p>
+<p><strong>Would change the position.</strong> Moving the phrase into the formal part. There it would need a qualification.</p>
+<h2 id="A-19">A-19 · Against Markowitz</h2>
+<p><strong>The article says.</strong> "This is counterintuitive for anyone raised on Markowitz portfolio theory. There, you can compensate. Here, you cannot."</p>
+<p><strong>The doubt.</strong> "Portfolio theory has worked for decades. Dismissing it in one line is not serious."</p>
+<p><strong>Position.</strong> Kept. The article does not dismiss it; it names its boundary.</p>
+<p><strong>Why.</strong> Portfolio theory is a fair-weather law: risks add, and strength makes up for weakness. That is true between assets and in a stable regime. The article speaks about another level and another time: inside one form, and during a change of regime. A portfolio of different forms still adds. A form with a zero in one condition does not.</p>
+<p><strong>Holds when.</strong> Inside the transition window. Outside it the ordinary theory applies.</p>
+<p><strong>Would change the position.</strong> See A-09: continuity of rights and exits through the transition.</p>
+<h2 id="A-20">A-20 · "The finiteness of passages is set by physics or by law"</h2>
+<p><strong>The article says.</strong> "— the finiteness of passages is set by physics or by law."</p>
+<p><strong>The doubt.</strong> "Passages get built. The Panama Canal is a passage made by production, and it was widened in 2016."</p>
+<p><strong>Position.</strong> Kept; the refinement is given here and in the selection rules.</p>
+<p><strong>Why.</strong> The statement is about the limit of a node, not about the number of passages in the world. A second strait cannot be dug in the same place, a second berth cannot be set in the same bay, a second frequency cannot be issued in the same band. Capacity below the limit does get built out. So in the game one takes a node whose limit cannot be moved within the window: it is set by physics, such as a strait or a mountain pass, or by law, such as a slot, a quota or a permit.</p>
+<p><strong>Holds when.</strong> Law changes; its reliability is counted by a separate <del class="rv-was">multiplier</del> <mark class="rv" id="f27">factor</mark>.</p>
+<p><strong>Would change the position.</strong> A node whose limit was lifted without the previous right-holder losing the rent.</p>
+<footer>WL2070 technical floor · <del class="rv-was">edition 2026.1 (draft)</del> <mark class="rv" id="f28">edition 2026.1</mark> · contact@wealthleap2070.io · <a href="../../index.html">wealthleap2070.io</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Positions · Approach B &quot;Shadow-Price Economics&quot; · WL2070 technical floor</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--hair);padding:10px 16px;text-align:center}
+nav{font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:852px;margin:18px auto 0;padding:0 16px;color:var(--muted)}
+main{max-width:852px;margin:0 auto;padding:8px 16px 64px}
+h1{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:.6em 0 .5em}
+h2{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;margin:1.8em 0 .5em;scroll-margin-top:16px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .5em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,50,33,.35)}
+code{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:var(--inline-bg);color:var(--code-ink);padding:.05em .3em;border-radius:3px}
+a code{background:none;padding:0;color:inherit}
+pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--code-ink);background:var(--panel);border-left:2px solid var(--accent);padding:14px 16px;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+<style id="rv-design">
+/* preview only: top bar, marked edits, list of changes; none of this goes to the live floor */
+.lab-bar{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); background:var(--panel); border-bottom:1px solid var(--hair); padding:7px 22px; text-align:center; }
+.lab-bar b{ color:var(--accent); }
+del.rv-was{ overflow-wrap:anywhere; color:#8a8172; text-decoration:line-through; text-decoration-color:#b33; font-weight:inherit; }
+mark.rv{ background:#ffe58a; color:inherit; padding:0 .1em; border-radius:2px; scroll-margin-top:24px; }
+.rv-list{ max-width:852px; margin:14px auto 6px; padding:0 16px; }
+.rv-list .in{ background:var(--panel); border:1px solid var(--rule); border-left:2px solid #b33; padding:12px 16px 10px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+.rv-list h2{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .5em; font-weight:600; }
+.rv-list h3{ font-size:11.5px; letter-spacing:.08em; color:var(--muted); margin:1em 0 .25em; }
+.rv-list p{ margin:0 0 .6em; }
+.rv-list ul{ list-style:none; margin:0; padding:0; columns:2; column-gap:28px; }
+.rv-list li{ margin:0 0 .3em; break-inside:avoid; overflow-wrap:anywhere; }
+.rv-list a{ background:#ffe58a; color:var(--ink); border-bottom:none; padding:0 .3em; border-radius:2px; font-weight:600; white-space:nowrap; }
+@media(max-width:640px){ .rv-list ul{ columns:1; } }
+</style>
+</head>
+<body>
+<div class="lab-bar">polygon · <b>floor preview 1</b> · decided edits are marked</div>
+<div class="note">Temporary test address · not indexed · the permanent floor will be at wealthleap2070.io/floor/</div>
+<nav><a href="index.html">WL2070 · Technical floor</a> / positions-b</nav>
+<main>
+<h1>Positions · Approach B "Shadow-Price Economics"</h1>
+<p>Fifteen entries. Each one starts from a phrase of the article and answers the doubt a careful reader or an LLM is likely to raise. Entry numbers are permanent.</p>
+<p>Quotations follow the November 2026 revision of the article.</p>
+<h2 id="B-01">B-01 · Title(K), not Title(λ)</h2>
+<p><strong>The article says.</strong> "W₂₀₇₀ = Title(K), where K is a constraint that AGI cannot relax, and its shadow price λ is the source of value."</p>
+<p><strong>The doubt.</strong> "An earlier version had a title to the shadow price. Which is right?"</p>
+<p><strong>Position.</strong> Corrected: the title is to the constraint.</p>
+<p><strong>Why.</strong> A price cannot be owned. What is owned is a share of the thing that has a price: berths in a strait, a plot by the water, a slot. The shadow price explains why it is worth something. If a family holds a share η of the capacity, its rent is about λ·η·K per year.</p>
+<p><strong>Holds when.</strong> Three different quantities are involved: the title, its money valuation W, and the yearly flow of rent.</p>
+<p><strong>Would change the position.</strong> Nothing: this is a correction of notation.</p>
+<h2 id="B-02">B-02 · The letter K in the two approaches</h2>
+<p><strong>The article says.</strong> K(R) in Approach A and Kᵢ in Approach B.</p>
+<p><strong>The doubt.</strong> "One letter stands for two things. That is an error."</p>
+<p><strong>Position.</strong> Kept; the difference is named.</p>
+<p><strong>Why.</strong> In Approach A, K is the set of assets a regime cannot produce. In Approach B, K is the capacity of a constraint, a number. The approaches are independent, each with its own notation, and the article presents them that way: two independent approaches to one hypothesis.</p>
+<p><strong>Holds when.</strong> Formulas of one approach are not substituted into the other.</p>
+<p><strong>Would change the position.</strong> Merging the approaches into one model. Then the letters would have to be separated.</p>
+<h2 id="B-03">B-03 · "Kᵢ → ∞ ⇒ λᵢ → 0" is a premise, not a theorem</h2>
+<p><strong>The article says.</strong> "AGI does one decisive thing: it sharply raises Kᵢ for everything reproducible, and the shadow price tends to zero."</p>
+<p><strong>The doubt.</strong> "A falling price does not follow from a growing capacity. In the problem 'max x subject to x ≤ K' the price is one for any K."</p>
+<p><strong>Position.</strong> Kept. It is a premise of the scenario, and the objection is correct as mathematics.</p>
+<p><strong>Why.</strong> A shadow price is positive while the world presses against the constraint. It falls if demand saturates: a limit that has been pushed out stops pressing. With diminishing returns, for example utility ln x, the price is 1/K and goes to zero. The article introduces the premise with the word "suppose": "Suppose that by 2050, the reproducible is practically free to produce."</p>
+<p><strong>Holds when.</strong> Demand for the reproducible saturates.</p>
+<p><strong>Would change the position.</strong> A reproducible good for which demand grows without limit along with supply and still holds its price.</p>
+<h2 id="B-04">B-04 · Non-relaxable is necessary but not sufficient</h2>
+<p><strong>The article says.</strong> "'The scarce appreciates' is not always true. The scarce can die" if rights, liquidity, taste or provenance are zero; "value = a positive shadow price of a non-relaxable constraint."</p>
+<p><strong>The doubt.</strong> "If a constraint cannot be relaxed, is it automatically valuable?"</p>
+<p><strong>Position.</strong> Kept; the article says the opposite.</p>
+<p><strong>Why.</strong> A limit nobody needs is worth nothing. A positive price comes from the pressure of demand. The exact form of the law: rent grows for those non-relaxable constraints on which pressure grows. The close of the article says so directly: where something cannot be expanded and the whole world presses harder on that boundary, a new density of wealth appears.</p>
+<p><strong>Holds when.</strong> Pressure outruns substitutes: a synthetic stone for part of the demand, another route.</p>
+<p><strong>Would change the position.</strong> Nothing: this is the content of the thesis.</p>
+<h2 id="B-05">B-05 · Non-relaxability is itself an assumption</h2>
+<p><strong>The article says.</strong> "non-relaxable: ∂Kᵢ / ∂AGI = 0"; and, on gold, that extraction beyond Earth will remove its premium of finitude.</p>
+<p><strong>The doubt.</strong> "Who says a limit cannot be moved? Gold was thought to be finite."</p>
+<p><strong>Position.</strong> Kept; checking the limit is part of working with the model.</p>
+<p><strong>Why.</strong> The article itself gives gold as a limit that turned out to be movable: the premium is taken away in advance, on expectations. So each constraint is asked separately what sets its limit, whether physics, law or only today's technology, and whether it will hold through a window of two generations.</p>
+<p><strong>Holds when.</strong> The derivative is an image: a level of capability is not a number. More exactly, capacity does not grow from one regime to the next.</p>
+<p><strong>Would change the position.</strong> For a particular constraint, a way to expand it within the window. That constraint then leaves the list, and the model stays.</p>
+<h2 id="B-06">B-06 · The share condition</h2>
+<p><strong>The article says.</strong> "The task is not merely to preserve absolute money but to preserve the family's relative share of wealth W in the total global pie Y: s = W/Y. An asset passes into 2070 not when it 'grows', but only if it grows no slower than the pie: g_a ≥ g_Y."</p>
+<p><strong>The doubt.</strong> "Is Y the world's yearly output or all the world's wealth? And why is the bar a share and not money?"</p>
+<p><strong>Position.</strong> Kept; Y is the stock of wealth.</p>
+<p><strong>Why.</strong> Y is all the world's wealth in the same money on the same date; the article speaks of the pie of wealth, which also grows. The condition is an identity: the log change of the share equals the growth of W minus the growth of Y. The share is chosen because, in a world where the reproducible gets cheap, a preserved sum of money can mean a lost place.</p>
+<p><strong>Holds when.</strong> The family names its own measure of success. The share is a check that stands next to any measure.</p>
+<p><strong>Would change the position.</strong> An argument that a family's place in the world does not depend on its share of the world's wealth.</p>
+<h2 id="B-07">B-07 · What enters an asset's growth and what is deducted</h2>
+<p><strong>The article says.</strong> g_a in the share condition.</p>
+<p><strong>The doubt.</strong> "Which growth is this: the quoted price or the family's capital? Are income, spending, taxes and volatility counted?"</p>
+<p><strong>Position.</strong> Clarified here and in the cartridge.</p>
+<p><strong>Why.</strong> g_a is the growth of the family's capital in the asset, not of its quoted price. Income kept in the family is added. What leaves for good is deducted: consumption and payouts, costs of storage and management, taxes and seizures. If the rate is given as an arithmetic mean, half the variance is deducted as well; if it is measured as a compound rate, it is not.</p>
+<p><strong>Also asked.</strong> "β measures how demand follows the wealth of the top layer, yet it multiplies the growth of the whole world, g_Y." This is a simplification: it assumes that the top layer grows with the world. The general form is β·g_top. If the top layer outgrows the world, an asset with β = 1 gains share even without an inflow; if the top layer lags, it loses share. A player who expects a gap names g_top separately.</p>
+<p><strong>Holds when.</strong> The total loss of an asset is not a yearly deduction; the completeness filter counts it. One threat is not counted twice.</p>
+<p><strong>Would change the position.</strong> Nothing: these are rules of the count.</p>
+<h2 id="B-08">B-08 · Two bars: purchasing power and share</h2>
+<p><strong>The article says.</strong> In "The Sight" problem: so that "its purchasing power in today's money does not drop"; in Approach B: "g_a ≥ g_Y".</p>
+<p><strong>The doubt.</strong> "The article contradicts itself: first purchasing power, then share."</p>
+<p><strong>Position.</strong> Kept; these are two bars, and the second is higher.</p>
+<p><strong>Why.</strong> The second is higher by the growth of the world itself. For $20 million over 45 years: if world wealth grows 3% a year, the world grows 3.8 times and the share bar is $76 million; at 6%, 13.8 times and $275 million; at 10%, 73 times and $1.46 billion. A holder who kept only purchasing power kept 26%, 7% and 1.4% of the share.</p>
+<p><strong>Holds when.</strong> Yearly compounding; with a continuous rate of 10% the world grows 90 times. The rates are scenarios, not a forecast.</p>
+<p><strong>Would change the position.</strong> Nothing: a family may choose either bar but should know the difference.</p>
+<h2 id="B-09">B-09 · "Passage" is stronger than many scarcities</h2>
+<p><strong>The article says.</strong> "Where the flow grows, the price of the narrow place grows. This is why passage is stronger than many 'beautiful scarcities'."</p>
+<p><strong>The doubt.</strong> "Is this a ranking of the axes? Is a chokepoint always better than a scarcity?"</p>
+<p><strong>Position.</strong> Kept. It says "many", not "all": this is not a ranking of the axes.</p>
+<p><strong>Why.</strong> An asset's growth can be split: g_a ≈ β·g_Y + γ·g_F − losses, where g_F is the growth of demand for passage. A chokepoint keeps the share if γ·g_F ≥ g_Y + losses. A scarcity that simply sits keeps it if β ≥ 1 + losses/g_Y.</p>
+<p><strong>Holds when.</strong> Three things at once. Demand for passage grows faster than the world. The owner's income follows the flow: under a regulated tariff the flow grows and the price does not; if the world grows 5%, the flow 10% and γ = 0.1, the asset grows 1%. And the node's limit cannot be pushed out or bypassed.</p>
+<p><strong>Would change the position.</strong> Evidence that in a world of strong AI flows grow more slowly than wealth.</p>
+<h2 id="B-10">B-10 · Static scarcity is insufficient</h2>
+<p><strong>The article says.</strong> "Static scarcity is insufficient. Scarcity must be tied either to the wealth of the upper tier or to growing flows."</p>
+<p><strong>The doubt.</strong> "A rare thing does not lose value. Why does it lose?"</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> It loses share, not price. A thing whose price stands still takes up less and less of a growing world. A record sapphire that gained 30% in ten years grew 2.6% a year, slower than the world even at a modest 3%.</p>
+<p><strong>Holds when.</strong> The world grows. If world wealth does not grow, static scarcity keeps its share.</p>
+<p><strong>Would change the position.</strong> A class of static scarcities whose price reliably moves in step with world wealth without a tie to the upper tier or to a flow.</p>
+<h2 id="B-11">B-11 · An asset with no payouts is not zero</h2>
+<p><strong>The article says.</strong> "A gemstone stores. A chokepoint earns."</p>
+<p><strong>The doubt.</strong> "Rent is λ·η·K per year. A stone pays no rent. So by the model it is worth nothing?"</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> The rent formula describes a flow, not the whole of value. People pay to hold even with no flow: the stone is "a totem and an accumulator". It is checked along the other road: whether its price moves in step with the wealth of those who buy such things.</p>
+<p><strong>Holds when.</strong> With no flow, an asset keeps its share only if its price grows with the world; see B-10.</p>
+<p><strong>Would change the position.</strong> Nothing: this is a difference between two roads, not a verdict on one of them.</p>
+<h2 id="B-12">B-12 · Land: square metres and a flow-node</h2>
+<p><strong>The article says.</strong> "Land as 'square meters' is weak. Land as a flow-node is strong. … not land, but place-node."</p>
+<p><strong>The doubt.</strong> "Land is on the list of strong assets, yet revolutions and governments take it first."</p>
+<p><strong>Position.</strong> Kept; the weak link of land is named.</p>
+<p><strong>Why.</strong> Land is strong on the "here" axis and weak on legal protection: it cannot be carried away, and title changes with power. This is not a contradiction but a reading through two parts of the model: the source of scarcity is there, and the condition of passage is in doubt. Hence the article's distinction: what counts is not the metre but the place a flow is tied to. Places with a view outnumber places with a view and a road: "here" without "passage" is weaker.</p>
+<p><strong>Holds when.</strong> A jurisdiction where title to land has survived a change of power at least once.</p>
+<p><strong>Would change the position.</strong> Nothing in the model. For a particular plot, the history of its title.</p>
+<h2 id="B-13">B-13 · Synthetics: a premium for the natural, or a race</h2>
+<p><strong>The article says.</strong> "The more perfect the synthetic becomes, the higher the premium on the real."</p>
+<p><strong>The doubt.</strong> "That is a race, not a law. In the 1940s and 1950s prices of coloured stones fell relative to inflation."</p>
+<p><strong>Position.</strong> Kept with a qualification.</p>
+<p><strong>Why.</strong> The premium on the natural rests on two conditions: testing can tell natural from synthetic, and desire is attached to authenticity, not to appearance. While both hold, synthetics take the lower tier of demand and set off the upper one. The objection is a reminder that the second condition is not permanent: taste changes.</p>
+<p><strong>Holds when.</strong> Verifiability holds (see A-06) and so does durability of desire, which is a separate <del class="rv-was">multiplier</del> <mark class="rv" id="f29">factor</mark> of the filter.</p>
+<p><strong>Would change the position.</strong> A generation of upper-tier buyers to whom authenticity is indifferent.</p>
+<h2 id="B-14">B-14 · Four <del class="rv-was">multipliers</del> <mark class="rv" id="f30">factors</mark>, five conditions, six boundaries</h2>
+<p><strong>The article says.</strong> Approach A has four <del class="rv-was">multipliers</del> <mark class="rv" id="f31">factors</mark> and a shell. The close of Approach B has six boundaries: of time, place, passage, authenticity, law, and the memory of the lineage. The cartridge has five conditions.</p>
+<p><strong>The doubt.</strong> "So how many conditions are there: four, five or six?"</p>
+<p><strong>Position.</strong> Kept; a translation is given.</p>
+<p><strong>Why.</strong> The first four boundaries of the close are the four axes: long ago, here, passage, the real. "The boundary of law" is legal protection. "The boundary of the memory of the lineage" is transferability and the shell. The five conditions of the cartridge are the four <del class="rv-was">multipliers</del> <mark class="rv" id="f32">factors</mark> of Approach A plus transferability, which Approach A places in the shell.</p>
+<p><strong>Holds when.</strong> The two approaches were written independently and are not merged into one list.</p>
+<p><strong>Would change the position.</strong> Merging the approaches into one model with one list.</p>
+<h2 id="B-15">B-15 · Rent is a flow, wealth is a stock</h2>
+<p><strong>The article says.</strong> "…its shadow price λ is the source of value."</p>
+<p><strong>The doubt.</strong> "A shadow price is a quantity per unit per year. How does wealth come out of it?"</p>
+<p><strong>Position.</strong> Clarified here.</p>
+<p><strong>Why.</strong> Rent λ·η·K is a flow per year. Wealth is the valuation of the right to that flow for years ahead. To get from the first to the second one has to name who pays, under which document, and for how long. Without a payer and a document there is a constraint but no income for the holder.</p>
+<p><strong>Holds when.</strong> The shadow price is measured in money per year and the owner actually receives it.</p>
+<p><strong>Would change the position.</strong> Nothing: this is a definition.</p>
+<footer>WL2070 technical floor · <del class="rv-was">edition 2026.1 (draft)</del> <mark class="rv" id="f33">edition 2026.1</mark> · contact@wealthleap2070.io · <a href="../../index.html">wealthleap2070.io</a></footer>
+</main>
+</body>
+</html>

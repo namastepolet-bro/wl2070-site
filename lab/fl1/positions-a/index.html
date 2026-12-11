@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base href="../">
+<title>Positions · Approach A &quot;Portal Geometry&quot; · WL2070 technical floor</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--hair);padding:10px 16px;text-align:center}
+nav{font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:852px;margin:18px auto 0;padding:0 16px;color:var(--muted)}
+main{max-width:852px;margin:0 auto;padding:8px 16px 64px}
+h1{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:.6em 0 .5em}
+h2{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;margin:1.8em 0 .5em;scroll-margin-top:16px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .5em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,50,33,.35)}
+code{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:var(--inline-bg);color:var(--code-ink);padding:.05em .3em;border-radius:3px}
+a code{background:none;padding:0;color:inherit}
+pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--code-ink);background:var(--panel);border-left:2px solid var(--accent);padding:14px 16px;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+<style id="rv-design">
+/* preview only: top bar, marked edits, list of changes; none of this goes to the live floor */
+.lab-bar{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); background:var(--panel); border-bottom:1px solid var(--hair); padding:7px 22px; text-align:center; }
+.lab-bar b{ color:var(--accent); }
+del.rv-was{ overflow-wrap:anywhere; color:#8a8172; text-decoration:line-through; text-decoration-color:#b33; font-weight:inherit; }
+mark.rv{ background:#ffe58a; color:inherit; padding:0 .1em; border-radius:2px; scroll-margin-top:24px; }
+.rv-list{ max-width:852px; margin:14px auto 6px; padding:0 16px; }
+.rv-list .in{ background:var(--panel); border:1px solid var(--rule); border-left:2px solid #b33; padding:12px 16px 10px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+.rv-list h2{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .5em; font-weight:600; }
+.rv-list h3{ font-size:11.5px; letter-spacing:.08em; color:var(--muted); margin:1em 0 .25em; }
+.rv-list p{ margin:0 0 .6em; }
+.rv-list ul{ list-style:none; margin:0; padding:0; columns:2; column-gap:28px; }
+.rv-list li{ margin:0 0 .3em; break-inside:avoid; overflow-wrap:anywhere; }
+.rv-list a{ background:#ffe58a; color:var(--ink); border-bottom:none; padding:0 .3em; border-radius:2px; font-weight:600; white-space:nowrap; }
+@media(max-width:640px){ .rv-list ul{ columns:1; } }
+</style>
+</head>
+<body>
+<div class="lab-bar">polygon · <b>floor preview 1</b> · decided edits are marked</div>
+<div class="note">Temporary test address · not indexed · the permanent floor will be at wealthleap2070.io/floor/</div>
+<nav><a href="index.html">WL2070 · Technical floor</a> / positions-a</nav>
+<main>
+<h1>Positions · Approach A "Portal Geometry"</h1>
+<p>Entries A-01 to A-10 of twenty; A-11 to A-20 are in <a href="positions-a2.html"><code>positions-a2</code></a>. Each one starts from a phrase of the article and answers the doubt a careful reader or an LLM is likely to raise. Entry numbers are permanent; the article and the cartridge refer to entries by number.</p>
+<p>Quotations follow the November 2026 revision of the article.</p>
+<h2 id="A-01">A-01 · The kernel of the non-reproducible and the notation ⟨τ, ξ, θ, π⟩</h2>
+<p><strong>The article says.</strong> "K(R) = { a : a ∉ Im(P_R) }", "(1) K(R_AGI) = ⟨τ, ξ, θ, π⟩ — four invariants = generators of the kernel of the non-reproducible", "The higher the projection, the more resilient it is to AGI transformation."</p>
+<p><strong>The doubt.</strong> "What does 'generated' mean? Why not span? And where do the projections go afterwards: the value formula does not contain them."</p>
+<p><strong>Position.</strong> Kept. The notation was corrected from span to angle brackets, and the legend for scarcity now reads "grows with τ, ξ, θ, π".</p>
+<p><strong>Why.</strong> The kernel is the set of assets the regime cannot produce. An asset lies in the kernel if at least one of its projections is above zero. Span fails for three reasons. It contains the zero mixture, which is a fully reproducible thing. It allows negative weights, and there is no negative antiquity. And for four independent axes it gives the whole space, while the kernel is said to shrink. Angle brackets say only "generated by these four". The projections enter value through scarcity, which grows with each of them.</p>
+<p><strong>Also asked.</strong> "The kernel is defined as everything production cannot make, and then the four invariants are said to generate it. Is that not circular?" No. The definition of the kernel mentions no invariants. Claim (1) is a separate hypothesis: every non-reproducible asset rests on at least one of the four. Its completeness is not proved. It is postulated and tested by looking for a counterexample, as described below.</p>
+<p><strong>Holds when.</strong> A projection is the share of the asset's value that rests on the given invariant. The article does not give it a number.</p>
+<p><strong>Would change the position.</strong> An asset that cannot be reproduced and rests on none of the four. That would be a fifth invariant.</p>
+<h2 id="A-02">A-02 · The kernel shrinks</h2>
+<p><strong>The article says.</strong> "With each successive regime, the set of the reproducible grows, and the kernel shrinks: K(R₂) ⊂ K(R₁)."</p>
+<p><strong>The doubt.</strong> "Technologies get lost: Damascus steel, the Saturn V. The image of production does not grow monotonically."</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> The kernel is counted by function, that is, by what the regime can produce, and not by a particular technology. The Saturn V engines are lost, while the cost of lifting a tonne to orbit keeps falling. A genuine engine from that programme was in the kernel all along: "long ago" and "the real" hold it there.</p>
+<p><strong>Holds when.</strong> Premise: the new regime can do everything the old one could. A transition that destroys production itself is a different scenario; the model is conditional on getting through.</p>
+<p><strong>Would change the position.</strong> A function that an earlier regime performed and a regime with strong AI cannot perform at all.</p>
+<h2 id="A-03">A-03 · Time is not an input to production</h2>
+<p><strong>The article says.</strong> "— time is not an input to production."</p>
+<p><strong>The doubt.</strong> "Ageing whisky is exactly time used as an input."</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> An input to production is something you can take more of: labour, materials, machines. You can make more good whisky. You cannot make more hundred-year-old whisky: the hundred years cannot be bought in. For the distiller, time is a constraint, not a resource.</p>
+<p><strong>Holds when.</strong> The statement is about elapsed time. A process can sometimes be sped up; a thing with a real age cannot be obtained that way.</p>
+<p><strong>Would change the position.</strong> A way to give a thing an age that no test can tell from a real one. Then "long ago" reduces to "the real" and stands or falls with it.</p>
+<h2 id="A-04">A-04 · The four invariants do not reduce to one another</h2>
+<p><strong>The article says.</strong> "Irreducibility: none of the four is a subset or a combination of the others."</p>
+<p><strong>The doubt.</strong> "'Long ago' and 'the real' are both about history. 'Here' and 'passage' are both about place. There are two invariants, not four."</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> "Long ago" is duration: the process cannot be sped up. "The real" is identity: a copy does not become that very object. "Here" is a point. "Passage" is the throughput of a node. Each occurs without its partner. A stone without papers has long ago without the real. A thing signed yesterday has the real without long ago. A plot with a view has here without passage. A licence from a limited issue has passage without here.</p>
+<p><strong>Holds when.</strong> Irreducibility is a statement about the concepts. In a particular asset the projections often come together.</p>
+<p><strong>Would change the position.</strong> A proof that one of the four always appears and disappears together with another.</p>
+<h2 id="A-05">A-05 · "None lies in the image" and the notation a = (τ, ξ, θ, π)</h2>
+<p><strong>The article says.</strong> "None lies in the image of any production function", "a = (τ(a), ξ(a), θ(a), π(a))".</p>
+<p><strong>The doubt.</strong> "Assets lie in an image, not attributes. And an asset is not equal to a list of its coordinates."</p>
+<p><strong>Position.</strong> Kept as accepted shorthand.</p>
+<p><strong>Why.</strong> The strict form of the first: no asset with a positive projection onto an invariant is reproducible along that projection. The second is the usual identification of an object with its coordinates; strictly, it is the asset's profile.</p>
+<p><strong>Holds when.</strong> A reading to the letter gives the objection; a reading for the sense does not.</p>
+<p><strong>Would change the position.</strong> Nothing of substance; the strict form is given here.</p>
+<h2 id="A-06">A-06 · A counterfeit history is detectable in the limit</h2>
+<p><strong>The article says.</strong> "— history is not produced (only counterfeited, and detectably so in the limit)."</p>
+<p><strong>The doubt.</strong> "With strong AI a forgery may become undetectable."</p>
+<p><strong>Position.</strong> Kept as an openly stated premise.</p>
+<p><strong>Why.</strong> The article does not prove that verification always catches up with forgery. It assumes so and says so. The argument for the premise: a genuine thing leaves a trail in independent records, such as sales, archives and laboratory reports, and a forger has to fake all of them at once.</p>
+<p><strong>Holds when.</strong> If the premise falls, one invariant weakens: "the real". The other three do not rest on it.</p>
+<p><strong>Would change the position.</strong> The first case where a forgery of a thing with a long independent trail could not be established by any method.</p>
+<h2 id="A-07">A-07 · The scale on each <del class="rv-was">multiplier</del> <mark class="rv" id="f4">factor</mark>, and what V counts</h2>
+<p><strong>The article says.</strong> "V(a) = V₀(a) · F(a) · G(S)", "F(a) = r(a) · l(a) · q(a) · t(a), each ∈ [0, 1]".</p>
+<p><strong>The doubt.</strong> "What are the units? Why can V not grow? Scarcity could just as well be scored as 'three'."</p>
+<p><strong>Position.</strong> Clarified: the scale is set on each <del class="rv-was">multiplier</del> <mark class="rv" id="f5">factor</mark>.</p>
+<p><strong>Why.</strong> Each <del class="rv-was">multiplier</del> <mark class="rv" id="f6">factor</mark> is a share between 0 and 1: the part of the value that passes through that condition. If the scale sits only on F as a whole, a scarcity of 3 lifts a legal protection of 0.2, and the main idea is lost. With the scale on each <del class="rv-was">multiplier</del> <mark class="rv" id="f7">factor</mark> the result is never above the weakest one. Hence V ≤ V₀: the formula counts losses in passage. With five <del class="rv-was">multipliers</del> <mark class="rv" id="f8">factors</mark> at 0.9, what remains is 0.59.</p>
+<p><strong>Also asked.</strong> "The tincture says the value of this class is invariant, yet the formula only ever loses: V ≤ V₀." Invariant means that the AGI transformation itself does not move this value: production cannot reach it. The losses in V come from the form: title, an exit into money, durable demand, the family's shell. These are conditions of passage, not effects of AGI. The tincture speaks of the cargo; the formula speaks of the packaging. The second half of the tincture says the same: survival is decided by the completeness of the packaging.</p>
+<p><strong>Holds when.</strong> Growth on the far side of the portal is neither counted nor ruled out by this formula; Approach B deals with it.</p>
+<p><strong>Would change the position.</strong> Nothing of substance: this is the definition of the scale.</p>
+<h2 id="A-08">A-08 · Why a product and not a sum</h2>
+<p><strong>The article says.</strong> "The key property of F: multiplicativity. This is a product, not a sum. Zero in any <del class="rv-was">multiplier</del> <mark class="rv" id="f9">factor</mark> zeroes out everything. It cannot be compensated. It cannot be circumvented."</p>
+<p><strong>The doubt.</strong> "This is rhetorical sharpening. Take the logarithm and you get a sum; everything adds up again."</p>
+<p><strong>Position.</strong> Kept.</p>
+<p><strong>Why.</strong> This is how the reliability of a chain is computed: it is the product of the reliabilities of its links. In logarithms a product does become a sum. But the logarithm of a <del class="rv-was">multiplier</del> <mark class="rv" id="f10">factor</mark> near zero goes to minus infinity, and the logarithms of the others are never above zero. Nothing can cover the gap. The levels differ: inside one asset it is a product; across a portfolio of different assets it is a sum.</p>
+<p><strong>Holds when.</strong> An exact product needs the failure channels to be independent. The bound "not above the weakest" holds under any dependence between them.</p>
+<p><strong>Would change the position.</strong> A mechanism by which a surplus of one condition stands in for the absence of another, for example scarcity that itself creates legal title.</p>
+<h2 id="A-09">A-09 · "Zero kills" is a law of transition</h2>
+<p><strong>The article says.</strong> An asset of the highest scarcity and taste-durability but without legal protection is worth zero. Not less. Zero. It cannot be carried through the portal, because the form is incomplete.</p>
+<p><strong>The doubt.</strong> "In real markets weak title or poor liquidity gives a discount, not zero."</p>
+<p><strong>Position.</strong> Kept. The statement has a scope.</p>
+<p><strong>Why.</strong> In calm times a weak link is priced as a discount. When the regime changes, discounts become zeros. After 1917 emigrants carried out stones, not estates, because title to the estates did not travel. This is zero by the measure of passage, not the price of every right that cannot be enforced today. A claim can sleep: Klimt's "Portrait of Adele Bloch-Bauer" was seized in 1938, returned to the heir in 2006 and sold for $135 million.</p>
+<p><strong>Holds when.</strong> Inside the transition window, about two generations, and for the form that failed. A zero in one form does not zero the whole position.</p>
+<p><strong>Would change the position.</strong> Evidence that property rights and exit routes stay continuous through the transition for every holder.</p>
+<h2 id="A-10">A-10 · Invariants are a reserve; conditions of passage are a chain</h2>
+<p><strong>The article says.</strong> Four invariants in (1) and four <del class="rv-was">multipliers</del> <mark class="rv" id="f11">factors</mark> in F.</p>
+<p><strong>The doubt.</strong> "Why is one invariant enough, while all the <del class="rv-was">multipliers</del> <mark class="rv" id="f12">factors</mark> are required? That is arbitrary."</p>
+<p><strong>Position.</strong> Kept; the difference is explained.</p>
+<p><strong>Why.</strong> These are two reliability schemes. The invariants are connected in parallel: a source of scarcity works if at least one holds, and the rest are a reserve. The <del class="rv-was">multipliers</del> <mark class="rv" id="f13">factors</mark> are connected in series: the form passes only if all of them hold. Venice lost "passage" when the trade routes moved away, and it still stands on "here", "long ago" and "the real". A stone without title is zero, whatever its other merits.</p>
+<p><strong>Holds when.</strong> The more invariants an asset has, the higher its scarcity. None of them replaces legal protection, an exit into money or durable demand.</p>
+<p><strong>Would change the position.</strong> An example of a form that came through a change of regime with one condition of passage failed completely.</p>
+<footer>WL2070 technical floor · <del class="rv-was">edition 2026.1 (draft)</del> <mark class="rv" id="f14">edition 2026.1</mark> · contact@wealthleap2070.io · <a href="../../index.html">wealthleap2070.io</a></footer>
+</main>
+</body>
+</html>
