@@ -540,7 +540,11 @@ sup.fl2 a:hover{ color:var(--accent); }
 .fl-card .fc-o{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.04em; margin-top:8px; }
 sup.fl2 a[aria-expanded="true"]{ color:var(--accent); }
 </style>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup.fl2 a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var c=document.getElementById('fc-'+a.textContent.trim());if(!c)return;e.preventDefault();c.hidden=!c.hidden;a.setAttribute('aria-expanded',c.hidden?'false':'true');});</script>
+<script>(function(){var K='wl2070-fc';function st(){try{return JSON.parse(sessionStorage.getItem(K)||'[]')}catch(e){return[]}}function sv(a){try{sessionStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function set(n,open,show){var c=document.getElementById('fc-'+n);if(!c)return;c.hidden=!open;var a=[].filter.call(document.querySelectorAll('sup.fl2 a'),function(x){return x.textContent.trim()===n})[0];if(a)a.setAttribute('aria-expanded',open?'true':'false');
+if(open&&show){var r=c.getBoundingClientRect(),h=window.innerHeight;if(r.bottom>h-12)window.scrollBy({top:Math.min(r.bottom-h+16,r.top-90),behavior:'smooth'});}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup.fl2 a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var n=a.textContent.trim(),c=document.getElementById('fc-'+n);if(!c)return;e.preventDefault();var o=c.hidden;set(n,o,true);var s=st().filter(function(x){return x!==n});if(o)s.push(n);sv(s);});
+function restore(){st().forEach(function(n){set(n,true,false)})}restore();window.addEventListener('pageshow',restore);})();</script>
 </head>
 <body>
 <div class="lab-bar">полигон · <b>подход Б</b> · версия 23</div>
@@ -953,7 +957,7 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
   <p class="body">Весь мир wealth management мыслит аддитивно. Диверсификация — это сумма: 60/40, 70/30, портфель как взвешенное среднее. Риск-менеджмент: VaR — это квантиль суммы. Всё — линейные комбинации. Всё — прямая сумма.</p>
   <p class="body">WL2070 говорит: нет. Транзит мультипликативен.</p>
   <p class="body">Это не стилистика, а утверждение о геометрии. Пространство выживания — не прямая сумма факторов (где слабость одного компенсируется силой другого), а тензорное произведение (где ноль в одном обнуляет всё). Камень за $5M с безупречным провенансом, высочайшей редкостью и вековой вкусоустойчивостью, но без правовой защиты (юрисдикция рухнула, титул оспорен) — стоит ноль. Не «стоит меньше». Ноль.<sup class="fn fl2"><a href="../../floor-test/positions-a.html#A-09">A-09</a></sup> Потому что его нельзя провезти через портал — форма неполна. Это контринтуитивно для всех, кто вырос на портфельной теории Марковица. Там можно компенсировать. Здесь — нельзя.</p>
-  <aside class="fl-card" id="fc-A-09" hidden><p class="fc-t">A-09 · "Zero kills" is a law of transition</p><p class="fc-r"><span class="fc-l">The doubt.</span> "In real markets weak title or poor liquidity gives a discount, not zero."</p><p class="fc-r"><span class="fc-l">Position.</span> Kept. The statement has a scope.</p><p class="fc-o"><a href="../../floor-test/positions-a.html#A-09" target="_blank" rel="noopener">открыть запись этажа</a></p></aside>
+  <aside class="fl-card" id="fc-A-09" hidden><p class="fc-t">A-09 · "Zero kills" is a law of transition</p><p class="fc-r"><span class="fc-l">The doubt.</span> "In real markets weak title or poor liquidity gives a discount, not zero."</p><p class="fc-r"><span class="fc-l">Position.</span> Kept. The statement has a scope.</p><p class="fc-o"><a href="../../floor-test/positions-a.html#A-09">открыть запись этажа</a></p></aside>
   <p class="kicker">Фазовый переход — это буквально</p>
   <p class="body">В «руде» форсайта есть метафора: богатство — вещество, его надо заморозить в форму, протащить через портал, разморозить на той стороне. Но это не метафора, а математика фазовых переходов.</p>
   <p class="body">В физике фазовый переход характеризуется:</p>
@@ -970,7 +974,7 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
   <div class="chip"><code>Стратегия WL2070:&nbsp;&nbsp;max min{ r(a), l(a), q(a), t(a) }</code></div>
   <p class="body">Это существенно меняет всю логику wealth management. Обычный вопрос: «какой актив принесёт наибольший доход?» (максимизация). Вопрос WL2070: «какой множитель ближе всего к нулю — и как его поднять?» (максимин).</p>
   <p class="body">Максимин — стратегия, оптимальная при неопределённости (критерий Вальда).<sup class="fn fl2"><a href="../../floor-test/positions-a2.html#A-14">A-14</a></sup> Что логично: мы не знаем, какой именно множитель обнулится — значит, защищаем самый слабый. Это прямо вытекает из формулы.</p>
-  <aside class="fl-card" id="fc-A-14" hidden><p class="fc-t">A-14 · Minimax and Wald's criterion</p><p class="fc-r"><span class="fc-l">The doubt.</span> "max min is maximin, not minimax. 'Optimal' is not proved. And is this not von Neumann's theorem?"</p><p class="fc-r"><span class="fc-l">Position.</span> Kept, with one correction: the reference is Wald's criterion.</p><p class="fc-o"><a href="../../floor-test/positions-a2.html#A-14" target="_blank" rel="noopener">открыть запись этажа</a></p></aside>
+  <aside class="fl-card" id="fc-A-14" hidden><p class="fc-t">A-14 · Minimax and Wald's criterion</p><p class="fc-r"><span class="fc-l">The doubt.</span> "max min is maximin, not minimax. 'Optimal' is not proved. And is this not von Neumann's theorem?"</p><p class="fc-r"><span class="fc-l">Position.</span> Kept, with one correction: the reference is Wald's criterion.</p><p class="fc-o"><a href="../../floor-test/positions-a2.html#A-14">открыть запись этажа</a></p></aside>
 
   <hr class="divider-narrow">
   <p class="kicker center" style="margin-bottom:.3em;">Сухой остаток для навигатора через портал</p>
