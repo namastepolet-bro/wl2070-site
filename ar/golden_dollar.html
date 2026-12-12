@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script>/* тёмная тема: выбор читателя помнится между страницами и языками (один ключ на весь сайт); стоит до стилей, чтобы страница не мигала светлой */
-(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Amiri-400-normal-b640f7cc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Amiri-700-normal-bb99562a.woff2" as="font" type="font/woff2" crossorigin>
 <title>الدولار الذهبي 2045 · ستراتيغراف</title>
@@ -28,27 +27,20 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* ── Light scheme "Stratigraph" — tokens from the approved pilot (verbatim) ── */
 :root{
   --bg:#f1ece2; --paper:#faf8f3; --panel:#f4efe5; --panel-2:#ede6d8;
   --ink:#19130d; --ink-soft:#332e26; --muted:#73695a;
   --accent:#8f3221; --accent-soft:#b65038;
   --seam:#d2c6b0; --rule:#e4dccb; --hair:#ece4d5;
   --code-ink:#3a352d; --code-bg:#f0e9da;
-
-  /* ── COMPRESSED TYPE SCALE (preview edit: fewer jumps, easier to read) ──
-     anchor — body 17px. Whole document in the 12→34px band, not 10→58px. */
-  --t-hero:clamp(28px,5vw,34px);   /* was ~58 */
-  --t-h2:clamp(21px,3.4vw,24px);   /* § */
+  --t-hero:clamp(28px,5vw,34px);   
+  --t-h2:clamp(21px,3.4vw,24px);   
   --t-h3:19px;
-  --t-body:17px;                    /* ANCHOR */
-  --t-small:15px;                   /* secondary text, captions under heading */
-  --t-meta:12px;                    /* mono labels, codes, numbers (was 10) */
+  --t-body:17px;                    
+  --t-small:15px;                   
+  --t-meta:12px;                    
   --t-table:14.5px;
-  --lh-body:1.78;                   /* AR: a touch more leading for Arabic script */
-
-  /* Arabic font stacks — display (Amiri, serif feel to echo Cormorant/Spectral)
-     and UI/body (IBM Plex Sans Arabic). Latin codes stay on IBM Plex Mono. */
+  --lh-body:1.78;                   
   --ar-serif:'Amiri','Spectral',Georgia,serif;
   --ar-sans:'Amiri','Spectral',system-ui,sans-serif;
 }
@@ -61,67 +53,44 @@ body{ background:var(--paper); color:var(--ink-soft); font-family:var(--ar-sans)
 ::selection{ background:var(--accent); color:#fff; }
 a{ color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--accent) 34%,transparent); }
 a:hover{ border-bottom-color:var(--accent); }
-
-/* note bar */
 .note-bar{ font-family:var(--ar-sans); font-size:var(--t-meta); letter-spacing:0;
   color:var(--muted); border-bottom:1px solid var(--hair); padding:10px 22px; background:var(--paper); }
 .note-bar b{ color:var(--accent); }
-
-/* core */
 .page{ padding:40px 22px 110px; }
 .sheet{ max-width:760px; margin:0 auto; position:relative; padding-right:84px; padding-left:0; }
 .sheet::before{ content:""; position:absolute; right:22px; left:auto; top:6px; bottom:0; width:1px;
   background:linear-gradient(var(--hair), var(--seam) 6%, var(--seam) 95%, var(--hair)); }
-
-/* hero */
 .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 16px; direction:ltr; text-align:right; }
 .hero h1{ font-family:var(--ar-serif); font-weight:700; font-size:clamp(34px,6vw,42px); line-height:1.18; letter-spacing:0; margin:0 0 14px; color:var(--ink); }
 .hero .sub{ font-family:var(--ar-serif); font-style:normal; font-size:18px; line-height:1.7; color:var(--muted); margin:0 0 8px; }
 .hero .meta{ font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); letter-spacing:.04em; color:var(--muted); margin:14px 0 0; line-height:1.7; direction:ltr; text-align:right; }
-
-/* seams */
 .seam{ height:0; border:none; border-top:1px solid var(--seam); position:relative; margin:40px 0 34px; }
 .seam::after{ content:""; position:absolute; left:0; right:0; top:3px; border-top:1px solid var(--hair); }
 .hairline{ border:none; border-top:1px solid var(--rule); margin:28px 0; }
-
-/* bed heads — type sizes brought close, contrast carried by color/weight, not size */
 h2.lh{ font-family:var(--ar-serif); font-weight:700; font-size:var(--t-h2); line-height:1.4;
   margin:1.9em 0 .6em; color:var(--ink); position:relative; scroll-margin-top:60px; }
 h2.lh .code{ position:absolute; right:-78px; left:auto; top:.1em; writing-mode:vertical-rl; text-orientation:mixed;
   font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); font-weight:600; letter-spacing:.12em;
   text-transform:uppercase; color:var(--muted); white-space:nowrap; direction:ltr; }
 h2.lh::before{ content:""; position:absolute; right:-64px; left:auto; top:.7em; width:14px; height:1px; background:var(--accent); }
-
 h3.sub{ font-family:var(--ar-serif); font-weight:700; font-size:var(--t-h3); line-height:1.4; margin:1.7em 0 .5em; color:var(--ink); position:relative; padding-right:20px; padding-left:0; }
 h3.sub::before{ content:""; position:absolute; right:0; left:auto; top:.66em; width:12px; height:1px; background:var(--accent); }
-
-/* text */
 p{ margin:0 0 1em; color:var(--ink-soft); }
 p strong{ color:var(--ink); font-weight:700; }
 p em{ font-style:normal; font-weight:500; }
 .lead{ font-size:var(--t-body); color:var(--ink-soft); }
-
-/* lead-in paragraph: bold label IN-LINE */
 p.runin > b:first-child, p.runin > strong:first-child{ color:var(--accent); font-weight:700; }
-
-/* metadata line — small label, not a heading */
 .geo{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0;
   text-transform:none; color:var(--accent); font-weight:600; margin:1.6em 0 .5em; }
 .meta-line{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0;
   color:var(--muted); margin:.2em 0 1.1em; }
 .meta-line b{ color:var(--ink); font-weight:700; }
-
-/* term emphasis */
 .term{ font-style:normal; font-weight:500; color:var(--ink); }
-
-/* lists */
 ul.beds{ list-style:none; margin:1.1em 0; padding:0; }
 ul.beds > li{ position:relative; padding-right:22px; padding-left:0; margin:0 0 .55em; line-height:1.75; color:var(--ink-soft); }
 ul.beds > li::before{ content:""; position:absolute; right:0; left:auto; top:.7em; width:11px; height:1px; background:var(--accent); }
 ul.beds > li strong{ color:var(--ink); font-weight:700; }
 ul.beds > li em{ font-style:normal; font-weight:500; }
-
-/* table */
 .tbl{ margin:1.4em 0; border:1px solid var(--rule); border-top:2px solid var(--seam); border-radius:2px; overflow:hidden; }
 .tbl table{ width:100%; border-collapse:collapse; font-size:var(--t-table); }
 .tbl caption{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0; text-transform:none;
@@ -132,8 +101,6 @@ ul.beds > li em{ font-style:normal; font-weight:500; }
 .tbl tr:last-child td{ border-bottom:none; }
 .tbl td:first-child{ color:var(--ink); font-weight:700; white-space:nowrap; }
 .tbl.wide td:first-child{ white-space:normal; }
-
-/* spec insert */
 .spec{ background:var(--panel); border:1px solid var(--rule); border-top:2px solid var(--accent); border-radius:2px; margin:24px 0; }
 .spec .stag{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0; text-transform:none;
   color:var(--muted); padding:11px 18px; border-bottom:1px solid var(--rule); }
@@ -141,25 +108,17 @@ ul.beds > li em{ font-style:normal; font-weight:500; }
 .spec .in{ padding:16px 20px; }
 .spec .in p{ margin:0; font-size:var(--t-small); line-height:1.75; color:var(--ink-soft); }
 .spec .in p em{ font-style:normal; font-weight:500; }
-
-/* quiet marginal note */
 .note-quiet{ border-right:2px solid var(--seam); border-left:none; padding:2px 18px 2px 0; font-style:normal; color:var(--ink-soft);
   font-size:var(--t-small); line-height:1.7; margin:1.3em 0; }
-
-/* numbered algorithm-strata */
 ol.algo{ list-style:none; counter-reset:st; margin:1.1em 0; padding:0; }
 ol.algo > li{ position:relative; padding-right:30px; padding-left:0; margin:0 0 .5em; line-height:1.7; color:var(--ink-soft); counter-increment:st; }
 ol.algo > li::before{ content:counter(st,decimal-leading-zero); position:absolute; right:0; left:auto; top:.15em;
   font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); font-weight:600; color:var(--accent); }
 ol.algo > li em{ font-style:normal; font-weight:500; }
-
-/* maxim — calm blockquote */
 .maxim{ font-family:var(--ar-serif); font-style:normal; font-size:var(--t-body); line-height:1.7;
   color:var(--ink); border-right:1px solid var(--accent); border-left:none; padding-right:20px; padding-left:0; margin:1.2em 0; }
 .maxim.soft{ color:var(--ink-soft); }
-
 footer.foot{ margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); letter-spacing:.04em; color:var(--muted); line-height:1.8; direction:ltr; text-align:right; }
-
 @media(max-width:720px){
   .page{ padding:26px 16px 80px; }
   .sheet{ padding-right:0; }
@@ -168,32 +127,20 @@ footer.foot{ margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:va
   h2.lh .code{ display:none; }
   .tbl{ overflow-x:auto; }
 }
-
-/* ── harness: progress + toolbar ── */
 .progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:60; transition:width .08s linear; }
-
-/* hero tags (basket facets) */
 .tags{ display:flex; flex-wrap:wrap; gap:7px 9px; margin:14px 0 0; }
 .tags .t{ font-family:'IBM Plex Mono',monospace; font-size:var(--t-meta); letter-spacing:.06em; text-transform:uppercase;
   color:var(--muted); border:1px solid var(--rule); border-radius:999px; padding:4px 11px; cursor:pointer; transition:border-color .12s, color .12s; direction:ltr; }
 .tags .t:hover{ border-color:var(--accent); color:var(--accent); }
 .tags .t b{ color:var(--accent); font-weight:600; }
-
-/* accent fragment in bed head */
 h2.lh .n{ color:var(--accent); font-weight:700; }
 h3.sub .n{ color:var(--accent); font-weight:700; }
-
-/* head of a stabilizer-facet (④⑤⑥) — level between h2 and h3 */
 h3.bed{ font-family:var(--ar-serif); font-weight:700; font-size:clamp(20px,3vw,23px); line-height:1.4;
   margin:2em 0 .6em; color:var(--ink); display:flex; align-items:baseline; gap:.42em; scroll-margin-top:60px; }
 h3.bed .gn{ font-family:'Cormorant',serif; font-weight:700; font-size:1em; color:var(--accent); flex:none; }
-/* lens-addendum (2-4): same size as the archetype-facet, carnelian word prefix */
 h3.bed.lens{ display:block; }
 h3.bed .n{ color:var(--accent); font-weight:700; }
-/* circled facet number in the §-section (spines ①②③) */
 h2.lh .gn{ font-family:'Cormorant',serif; font-weight:700; font-size:1em; color:var(--accent); margin-left:.06em; margin-right:0; }
-
-/* facets of the monetary stratigraph — numbered sample cards */
 .facet{ display:grid; grid-template-columns:46px 1fr; gap:0; background:var(--panel); border:1px solid var(--rule);
   border-right:2px solid var(--accent); border-left:1px solid var(--rule); border-radius:2px; margin:0 0 12px; overflow:hidden; direction:rtl; }
 .facet .num{ display:flex; align-items:flex-start; justify-content:center; padding:16px 0 0; background:var(--panel-2);
@@ -202,12 +149,8 @@ h2.lh .gn{ font-family:'Cormorant',serif; font-weight:700; font-size:1em; color:
 .facet .bd .h{ font-family:var(--ar-serif); font-weight:700; font-size:var(--t-h3); line-height:1.4; color:var(--ink); margin:0 0 5px; }
 .facet .bd .g{ font-size:var(--t-small); line-height:1.75; color:var(--ink-soft); margin:0; }
 .facet .bd .g strong{ color:var(--ink); font-weight:700; }
-
-/* sample-slab: mono terminal inside .spec — code stays LTR */
 .spec .pre{ font-family:'IBM Plex Mono','Amiri',monospace; white-space:pre-wrap; font-size:var(--t-small); line-height:1.85;
   color:var(--code-ink); padding:15px 18px; margin:0; overflow-x:auto; direction:rtl; text-align:right; }
-
-/* conclusion — key takeaway of the lens */
 .insight{ background:var(--panel); border:1px solid var(--rule); border-top:2px solid var(--accent); border-radius:2px; margin:24px 0; }
 .insight .itag{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0; text-transform:none;
   color:var(--accent); font-weight:600; padding:11px 18px; border-bottom:1px solid var(--rule); }
@@ -215,19 +158,13 @@ h2.lh .gn{ font-family:'Cormorant',serif; font-weight:700; font-size:1em; color:
 .insight .in p{ margin:0 0 .7em; font-size:var(--t-small); line-height:1.78; color:var(--ink-soft); }
 .insight .in p:last-child{ margin:0; }
 .insight .in p strong{ color:var(--ink); font-weight:700; }
-
-/* footnote */
 .footnote{ font-size:var(--t-small); line-height:1.75; color:var(--muted); margin:1.3em 0; border-right:1px solid var(--seam); border-left:none; padding-right:18px; padding-left:0; }
 .footnote sup{ color:var(--accent); }
 sup{ font-size:.7em; color:var(--accent); }
-
-/* glossary */
 dl.kv{ display:grid; grid-template-columns:max-content 1fr; gap:11px 20px; margin:1.2em 0; font-size:var(--t-small); line-height:1.7; color:var(--ink-soft); }
 dl.kv dt{ font-family:var(--ar-sans); font-style:normal; font-weight:700; white-space:nowrap; color:var(--accent); }
 dl.kv dd{ margin:0; }
 @media(max-width:720px){ dl.kv{ grid-template-columns:1fr; gap:3px 0; } dl.kv dt{ margin-top:.6em; } }
-
-/* facet pulses registry — light ruled block */
 .pulse{ margin:24px 0 26px; border-top:2px solid var(--seam); }
 .pulse .plab{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0; text-transform:none;
   color:var(--accent); font-weight:600; padding:11px 0 4px; display:flex; gap:10px; flex-wrap:wrap; }
@@ -237,18 +174,11 @@ dl.kv dd{ margin:0; }
 .pulse .m{ font-size:var(--t-small); line-height:1.65; color:var(--ink-soft); }
 .pulse .foot{ font-family:var(--ar-sans); font-size:var(--t-small); letter-spacing:0; color:var(--muted); padding:11px 0 0; }
 @media(max-width:720px){ .pulse .r{ grid-template-columns:1fr; gap:2px; } }
-
-/* centered soft divider */
 .dotdiv{ display:flex; align-items:center; justify-content:center; gap:15px; margin:34px 0; }
 .dotdiv::before, .dotdiv::after{ content:""; width:56px; height:1px; background:var(--seam); }
 .dotdiv i{ width:5px; height:5px; background:var(--accent); transform:rotate(45deg); border-radius:1px; display:block; }
-
-/* final contact block */
 footer.foot a{ color:var(--accent); }
 footer.foot .arr{ color:var(--accent); }
-
-
-/* ════════ ЕДИНАЯ ШАПКА .top (унификация v0, из index_*) ════════ */
 .top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
   max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
   position:sticky; top:0; z-index:60;
@@ -261,24 +191,19 @@ footer.foot .arr{ color:var(--accent); }
 .top .lang a{ color:var(--muted); border:none; padding-block-end:2px; border-block-end:1.5px solid transparent; transition:color .15s,border-color .15s; }
 .top .lang a:hover{ color:var(--ink); }
 .top .lang a.on{ color:var(--accent); font-weight:600; border-block-end-color:var(--accent); }
-/* единый хвост */
 .site-tail{ max-width:852px; margin:40px auto 0; padding:0 22px; }
 .site-tail a{ font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.06em; color:var(--accent);
   border:none; display:inline-flex; gap:8px; align-items:center; }
 .site-tail a .ar{ transition:transform .16s; display:inline-block; }
 .site-tail a:hover .ar{ transform:translateX(-3px); }
-/* П.4 · моноширинные плашки .spec — гориз. скролл на узком экране */
 .spec .scrollx{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .spec .scrollx::-webkit-scrollbar{ height:6px; }
 .spec .scrollx::-webkit-scrollbar-track{ background:transparent; }
 .spec .scrollx::-webkit-scrollbar-thumb{ background:var(--hair); border-radius:3px; }
 .spec .scrollx pre.pre{ white-space:pre; display:inline-block; min-width:100%; }
-
-/* SUMMARY как невидимая таблица — ровные колонки на любом экране и в RTL */
 .spec .sumgrid{ display:grid; grid-template-columns:max-content max-content 1fr;
   gap:10px 22px; padding:18px 22px; font-family:'IBM Plex Mono',monospace;
   font-size:var(--t-small,15px); line-height:1.5; color:var(--code-ink,#3a352d); }
-/* SUMMARY внутри .scrollx — ведёт себя как THE SETUP: своя ширина + гориз. прокрутка */
 .spec .scrollx .sumgrid{ grid-template-columns:max-content max-content max-content; width:max-content; }
 .spec .sumgrid .cap{ grid-column:1 / -1; color:var(--muted); margin:0 0 6px;
   font-size:.92em; letter-spacing:.04em; }
@@ -292,13 +217,9 @@ footer.foot .arr{ color:var(--accent); }
 </style>
 <link rel="stylesheet" href="../fonts.css">
 <style id="ar-fix">
-/* шрифты (опись 124н): арабский Amiri обычный и жирный здесь настоящие; вес 600 (320 знаков) браузер берёт из файла Amiri 700, сам не утолщает — файлов не требуется.
-   Поправка: надзаголовок, сводная плашка «шесть граней» и подпись внизу набраны IBM Plex Mono, арабских букв в нём нет — на боевой их рисует системный шрифт устройства. Здесь арабское письмо в них берёт шрифт сайта (Amiri); латиница и цифры остаются в IBM Plex Mono */
 .eyebrow, footer.foot, .spec .sumgrid{ font-family:'IBM Plex Mono','Amiri',monospace; }
 </style>
 <style id="d-design">
-
-/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
 :root{ color-scheme:light; }
 @media screen{
 :root[data-theme="dark"]{
@@ -309,18 +230,13 @@ footer.foot .arr{ color:var(--accent); }
   --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
   color-scheme:dark;
 }
-/* свои переменные этой страницы, которых нет у статьи-образца: лист (--paper) — тот же тёмный фон; мягкий акцент — как --accent-dim; подложка формул — между плитой и вложенной плитой, как в светлой схеме */
 :root[data-theme="dark"]{ --paper:#15171a; --accent-soft:#a8863c; --code-bg:#1e2126; }
-/* выделение мышью: в светлой теме буквы белые по акценту; на золотом акценте белое не читается — буквы цвета фона, как в образце */
 :root[data-theme="dark"] ::selection{ color:var(--paper); }
-/* шапка: подложка была задана цветом листа напрямую (#faf8f3) — теперь через переменную листа, в светлой теме цвет тот же */
-/* жёстко заданные цвета в строках текста (атрибут style): в тёмной теме — те же роли из палитры */
 :root[data-theme="dark"] strong[style*="#17140f"]{ color:var(--ink) !important; }
 :root[data-theme="dark"] dl.kv dd[style*="#3a352d"]{ color:var(--code-ink) !important; }
 }
 </style>
 <style id="sw-design">
-/* переключатель темы: рычажок перекидывается влево-вправо. Влево — светлая, вправо — тёмная. Страница идёт справа налево: рычажок стоит правее языков (зеркально к русской и английской), зазор тот же */
 .top .rt{ display:inline-flex; align-items:center; flex:none; }
 .top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
 .top .sw::after{ content:""; position:absolute; inset:-16px -10px; }

@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script>/* тёмная тема: выбор читателя помнится между страницами и языками (один ключ на весь сайт); стоит до стилей, чтобы страница не мигала светлой */
-(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Amiri-400-normal-b640f7cc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Amiri-700-normal-bb99562a.woff2" as="font" type="font/woff2" crossorigin>
-<!-- латинская часть шрифтов запрашивается заранее, как и арабская: на этой странице пробелы, знаки, цифры и латиница текста идут из Spectral, заголовка — из Cormorant, шапки — из IBM Plex Mono (опись 124н: «для статей с формулами и латинскими вставками») -->
 <link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-600-normal-5a2ce779.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,15 +33,12 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <style>
-/* ── Светлая схема «Стратиграф» — 14 токенов из утверждённого пилота (дословно) ── */
 :root{
   --bg:#f1ece2; --paper:#faf8f3; --panel:#f4efe5; --panel-2:#ede6d8;
   --ink:#19130d; --ink-soft:#332e26; --muted:#73695a;
   --accent:#8f3221; --accent-soft:#b65038;
   --seam:#d2c6b0; --rule:#e4dccb; --hair:#ece4d5;
   --code-ink:#3a352d; --code-bg:#f0e9da;
-
-  /* СЖАТАЯ ШКАЛА КЕГЛЕЙ — якорь тело 17px, полоса 12→34px */
   --t-hero:clamp(28px,5vw,34px);
   --t-h2:clamp(21px,3.4vw,24px);
   --t-h3:19px;
@@ -51,12 +46,11 @@
   --t-small:15px;
   --t-meta:14px;
   --t-table:14.5px;
-  --lh-body:1.66;            /* латиница; для арабского тела ниже задан больший интерлиньяж */
+  --lh-body:1.66;            
 }
 *{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
-/* арабское тело: латиница → Spectral, арабская вязь → Amiri (в Spectral нет арабских глифов → fallback) */
 body{ background:var(--paper); color:var(--ink-soft);
   font-family:'Spectral','Amiri',Georgia,serif;
   font-size:var(--t-body); line-height:1.9;
@@ -64,25 +58,17 @@ body{ background:var(--paper); color:var(--ink-soft);
 ::selection{ background:var(--accent); color:#fff; }
 a{ color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--accent) 34%,transparent); }
 a:hover{ border-bottom-color:var(--accent); }
-
-/* керн — рельс зеркально справа */
 .page{ padding:40px 22px 110px; }
 .sheet{ max-width:760px; margin:0 auto; position:relative; padding-right:84px; }
 .sheet::before{ content:""; position:absolute; right:22px; top:6px; bottom:0; width:1px;
   background:linear-gradient(var(--hair), var(--seam) 6%, var(--seam) 95%, var(--hair)); }
-
-/* hero */
 .eyebrow{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; text-transform:uppercase; color:var(--accent); margin:0 0 16px; }
 .hero h1{ font-family:'Cormorant','Amiri',serif; font-weight:700; font-size:var(--t-hero); line-height:1.35; letter-spacing:0; margin:0 0 16px; color:var(--ink); }
 .hero .sub{ font-family:'Spectral','Amiri',serif; font-style:normal; font-size:var(--t-small); line-height:1.75; color:var(--muted); margin:0 0 8px; }
 .hero .meta{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; color:var(--muted); margin:16px 0 0; line-height:1.9; }
-
-/* швы */
 .seam{ height:0; border:none; border-top:1px solid var(--seam); position:relative; margin:42px 0 36px; }
 .seam::after{ content:""; position:absolute; left:0; right:0; top:3px; border-top:1px solid var(--hair); }
 .hairline{ border:none; border-top:1px solid var(--rule); margin:28px 0; }
-
-/* головы пластов — вертикальный код зеркально в правый жёлоб (поворот, чтобы вязь не ломалась) */
 h2.lh{ font-family:'Cormorant','Amiri',serif; font-weight:700; font-size:var(--t-h2); line-height:1.4;
   margin:2em 0 .65em; color:var(--ink); position:relative; scroll-margin-top:60px; }
 h2.lh .code{ position:absolute; right:-16px; top:0;
@@ -90,39 +76,24 @@ h2.lh .code{ position:absolute; right:-16px; top:0;
   font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); font-weight:600;
   letter-spacing:0; color:var(--muted); white-space:nowrap; line-height:1; }
 h2.lh::before{ content:""; position:absolute; right:-64px; top:.7em; width:14px; height:1px; background:var(--accent); }
-
 h3.sub{ font-family:'Cormorant','Amiri',serif; font-weight:700; font-size:var(--t-h3); line-height:1.45; margin:1.8em 0 .55em; color:var(--ink); position:relative; padding-right:20px; }
 h3.sub::before{ content:""; position:absolute; right:0; top:.68em; width:12px; height:1px; background:var(--accent); }
-
-/* мини-категория (страна в приложении) */
 .geo{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0;
   text-transform:uppercase; color:var(--accent); font-weight:600; margin:1.6em 0 .5em; }
-
-/* текст */
 p{ margin:0 0 1.05em; color:var(--ink-soft); }
 p strong{ color:var(--ink); font-weight:700; }
 p em{ font-style:italic; }
 .lead{ font-size:var(--t-body); color:var(--ink-soft); }
-
-/* лид-ин абзац: жирная метка В ТЕКСТЕ */
 p.runin > b:first-child, p.runin > strong:first-child{ color:var(--accent); font-weight:700; }
-
-/* строка-метадата */
 .meta-line{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0;
   color:var(--muted); margin:.2em 0 1.15em; line-height:1.7; }
 .meta-line b{ color:var(--ink); font-weight:600; }
-
-/* эмик-термин — без курсива, акцент весом/цветом */
 .term{ font-style:normal; color:var(--ink); font-weight:700; }
-
-/* списки */
 ul.beds{ list-style:none; margin:1.15em 0; padding:0; }
 ul.beds > li{ position:relative; padding-right:22px; margin:0 0 .6em; line-height:1.9; color:var(--ink-soft); }
 ul.beds > li::before{ content:""; position:absolute; right:0; top:.8em; width:11px; height:1px; background:var(--accent); }
 ul.beds > li strong{ color:var(--ink); font-weight:700; }
 ul.beds > li em{ font-style:italic; }
-
-/* таблица — зеркально */
 .tbl{ margin:1.5em 0; border:1px solid var(--rule); border-top:2px solid var(--seam); border-radius:2px; overflow:hidden; }
 .tbl table{ width:100%; border-collapse:collapse; font-size:var(--t-table); }
 .tbl caption{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; text-transform:uppercase;
@@ -133,8 +104,6 @@ ul.beds > li em{ font-style:italic; }
 .tbl tr:last-child td{ border-bottom:none; }
 .tbl td:first-child{ color:var(--ink); font-weight:700; white-space:nowrap; }
 .tbl.wide td:first-child{ white-space:normal; }
-
-/* образец-вставка */
 .spec{ background:var(--panel); border:1px solid var(--rule); border-top:2px solid var(--accent); border-radius:2px; margin:24px 0; }
 .spec .stag{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; text-transform:uppercase;
   color:var(--muted); padding:11px 18px; border-bottom:1px solid var(--rule); }
@@ -142,12 +111,8 @@ ul.beds > li em{ font-style:italic; }
 .spec .in{ padding:16px 20px; }
 .spec .in p{ margin:0; font-size:var(--t-small); line-height:1.85; color:var(--ink-soft); }
 .spec .in p em{ font-style:italic; }
-
-/* тихая заметка на полях — зеркально */
 .note-quiet{ border-right:2px solid var(--seam); padding:2px 18px 2px 0; font-style:normal; color:var(--ink-soft);
   font-size:var(--t-small); line-height:1.85; margin:1.35em 0; }
-
-/* ── МАТЕМАТИКА — аппарат, остаётся LTR ── */
 .eq{ margin:1.15em 0 1.25em; padding:14px 16px; background:var(--code-bg);
   border:1px solid var(--rule); border-right:3px solid var(--seam); border-radius:2px 0 0 2px;
   direction:ltr; overflow-x:auto; overflow-y:hidden; }
@@ -164,18 +129,12 @@ ul.beds > li em{ font-style:italic; }
 .eq-tag{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; text-transform:uppercase;
   color:var(--muted); margin:1.4em 0 .2em; }
 .eq-tag b{ color:var(--accent); font-weight:600; }
-
-/* условие-вывод после формулы */
 .eq-note{ font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; color:var(--muted);
   margin:.1em 0 1.15em; line-height:1.75; }
 .eq-note b{ color:var(--ink); font-weight:600; }
 .eq-note .v{ color:var(--accent); }
-
-/* короткая легенда значений под формулой (арабица в Amiri, значения моно-акцент) */
 .eq-leg{ font-size:var(--t-small); color:var(--ink-soft); margin:-.35em 0 1.2em; line-height:1.85; }
 .eq-leg b{ font-family:'IBM Plex Mono',monospace; color:var(--accent); font-weight:700; }
-
-/* легенда переменных — зеркально (символ справа, описание слева) */
 .vars{ margin:1em 0 1.35em; border-top:1px solid var(--seam); }
 .vars .vr{ display:grid; grid-template-columns:96px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--hair); align-items:baseline; }
 .vars .vs{ text-align:right; }
@@ -183,32 +142,24 @@ ul.beds > li em{ font-style:italic; }
 .vars .vd{ font-size:var(--t-small); line-height:1.75; color:var(--ink-soft); }
 .vars .vd em{ font-style:italic; }
 .vars .vd strong{ color:var(--ink); font-weight:700; }
-
-/* нумерованный алгоритм-залегание — зеркально */
 ol.algo{ list-style:none; counter-reset:st; margin:1.15em 0; padding:0; }
 ol.algo > li{ position:relative; padding-right:30px; margin:0 0 .55em; line-height:1.85; color:var(--ink-soft); counter-increment:st; }
 ol.algo > li::before{ content:counter(st,decimal-leading-zero); position:absolute; right:0; top:.1em;
   font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); font-weight:600; color:var(--accent); }
 ol.algo > li em{ font-style:italic; }
-
-/* предельная формула — зеркально */
 .maxim{ font-family:'Spectral','Amiri',serif; font-style:normal; font-size:var(--t-body); line-height:1.8;
   color:var(--ink); border-right:1px solid var(--accent); padding-right:20px; margin:1.25em 0; }
 .maxim.soft{ color:var(--ink-soft); }
 .maxim.lat{ direction:ltr; text-align:left; border-right:none; border-left:1px solid var(--accent); padding-right:0; padding-left:20px; }
-
 footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; font-size:var(--t-meta); letter-spacing:0; color:var(--muted); line-height:2; }
-
 @media(max-width:720px){
   .page{ padding:26px 16px 80px; }
   .sheet{ padding-right:0; }
   .sheet::before{ display:none; }
   h2.lh::before{ display:none; }
-  h2.lh .code{ display:none; }          /* на мобиле код прятать, не выводить инлайн */
+  h2.lh .code{ display:none; }          
   .tbl{ overflow-x:auto; }
 }
-
-/* ════════ ЕДИНАЯ ШАПКА .top (унификация v0, из index_*) ════════ */
 .top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
   max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
   position:sticky; top:0; z-index:60;
@@ -221,20 +172,16 @@ footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; fon
 .top .lang a{ color:var(--muted); border:none; padding-block-end:2px; border-block-end:1.5px solid transparent; transition:color .15s,border-color .15s; }
 .top .lang a:hover{ color:var(--ink); }
 .top .lang a.on{ color:var(--accent); font-weight:600; border-block-end-color:var(--accent); }
-/* единый хвост */
 .site-tail{ max-width:852px; margin:40px auto 0; padding:0 22px; }
 .site-tail a{ font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.06em; color:var(--accent);
   border:none; display:inline-flex; gap:8px; align-items:center; }
 .site-tail a .ar{ transition:transform .16s; display:inline-block; }
 .site-tail a:hover .ar{ transform:translateX(-3px); }
-/* П.4 · моноширинные плашки .spec — гориз. скролл на узком экране */
 .spec .scrollx{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .spec .scrollx::-webkit-scrollbar{ height:6px; }
 .spec .scrollx::-webkit-scrollbar-track{ background:transparent; }
 .spec .scrollx::-webkit-scrollbar-thumb{ background:var(--hair); border-radius:3px; }
 .spec .scrollx pre.pre{ white-space:pre; display:inline-block; min-width:100%; }
-
-/* SUMMARY как невидимая таблица — ровные колонки на любом экране и в RTL */
 .spec .sumgrid{ display:grid; grid-template-columns:max-content max-content 1fr;
   gap:10px 22px; padding:18px 22px; font-family:'IBM Plex Mono',monospace;
   font-size:var(--t-small,15px); line-height:1.5; color:var(--code-ink,#3a352d); }
@@ -250,14 +197,9 @@ footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; fon
 </style>
 <link rel="stylesheet" href="../fonts.css">
 <style id="ar-fix">
-/* шрифты (опись 124н).
-   Жирный: латиница, цифры, пробелы и знаки внутри жирного шли поддельным утолщением Spectral 400. Теперь в общем fonts.css есть настоящий Spectral 600; жирный здесь задан весом 700 — браузер берёт файл 600 и сам не утолщает. Арабские буквы — настоящий Amiri 700, как и были.
-   Курсив: латинские термины в скобках — настоящий Spectral Italic из общего fonts.css. У арабского шрифта Amiri наклонного начертания нет: арабское письмо остаётся прямым, браузеру запрещено наклонять его самому (одно место в §04) */
 em{ font-synthesis:weight; }
 </style>
 <style id="d-design">
-
-/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
 :root{ color-scheme:light; }
 @media screen{
 :root[data-theme="dark"]{
@@ -268,14 +210,11 @@ em{ font-synthesis:weight; }
   --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
   color-scheme:dark;
 }
-/* свои переменные этой страницы, которых нет у статьи-образца: лист (--paper) — тот же тёмный фон; мягкий акцент — как --accent-dim; подложка формул — между плитой и вложенной плитой, как в светлой схеме */
 :root[data-theme="dark"]{ --paper:#15171a; --accent-soft:#a8863c; --code-bg:#1e2126; }
-/* выделение мышью: в светлой теме буквы белые по акценту; на золотом акценте белое не читается — буквы цвета фона, как в образце */
 :root[data-theme="dark"] ::selection{ color:var(--paper); }
 }
 </style>
 <style id="sw-design">
-/* переключатель темы: рычажок перекидывается влево-вправо. Влево — светлая, вправо — тёмная. Страница идёт справа налево: рычажок стоит правее языков (зеркально к русской и английской), зазор тот же */
 .top .rt{ display:inline-flex; align-items:center; flex:none; }
 .top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
 .top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
@@ -317,8 +256,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §00 التمهيد -->
-  <h2 class="lh"><span class="code">§00 · التمهيد</span>التمهيد</h2>
+    <h2 class="lh"><span class="code">§00 · التمهيد</span>التمهيد</h2>
   <p>تصف هذه الوثيقة الأنماط البنيوية للتفكير والبنية الواقية وصُنع القرار في العائلات العربية الثرية — أساساً الشرائح العليا من رأس المال في منطقة الخليج وبلاد الشام والمغرب الكبير ومصر، إضافةً إلى الجاليات العربية في المهجر.</p>
   <p>الجنس الأدبي للوثيقة تحليل بنيوي، لا إثنوغرافيا ولا صحافة. المصادر هي الأكاديميا الإنجليزية، التقارير المؤسسية، الصحافة الإقليمية والعالمية، التسريبات الأرشيفية الموثَّقة صحفياً (وثائق باندورا وما يماثلها). لم يحدث اتصال مباشر مع المعنيين؛ ولم تُستخدم مصادر باللغة العربية في إعداد هذا العمل. هذا قيد معروف وجوهري في زاوية النظر.</p>
   <p>هذه الوثيقة ليست نموذجاً لتفكير العائلات العربية الثرية بالمعنى الوجودي — فالنحو الداخلي للتفكير غير متاح بطبيعته للمراقب الخارجي دون اتصال مباشر وعمل بلغة المعنيّ. الوثيقة هي إعادة بناء بنيوية للممارسات والسلوك المُلاحَظ والوصف الذاتي العلني والآثار الأرشيفية، مع محاولة استشفاف الخطوط المعمارية القائمة وراءها.</p>
@@ -348,8 +286,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §1 النماذج -->
-  <h2 class="lh"><span class="code">§01 · النماذج</span>§1 · النماذج الخمسة لحيازة رأس المال</h2>
+    <h2 class="lh"><span class="code">§01 · النماذج</span>§1 · النماذج الخمسة لحيازة رأس المال</h2>
   <p>النموذج التحليلي المركزي — طيف من خمسة تشكيلات بنيوية متمايزة، لا «نموذج عربي» موحَّد واحد. داخل الطيف توجد توليفات هجينة سلسة، لا فئات منفصلة. والعائلة الواقعية عادةً نقطة في فضاء هذه الاتجاهات الخمسة، لا خانة من خمس خانات.</p>
 
   <p class="runin"><strong>النموذج الأول · العائلة ≡ الدولة.</strong> السلالات الحاكمة في الخليج (آل صباح في الكويت، آل ثاني في قطر، آل مكتوم في دبي، آل سعود في المملكة العربية السعودية). والسلالة العلوية في المغرب عبر القابضة «المدى» (Al Mada). الدولة هي غلاف وجود العائلة. الحد بين الأصول الحكومية والشخصية لا يُرسَم بنيوياً. حماية رأس المال متطابقة مع الاستقرار السياسي للسلالة.</p>
@@ -366,8 +303,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §2 العمق التاريخي -->
-  <h2 class="lh"><span class="code">§02 · العمق</span>§2 · العمق التاريخي</h2>
+    <h2 class="lh"><span class="code">§02 · العمق</span>§2 · العمق التاريخي</h2>
   <p>سلوك العائلات الثرية في المنطقة اليوم هو الطبقة السادسة في قوس تاريخي من ست طبقات، لا تُرى إلا إذا رُئيت الطبقات الخمس السابقة.</p>
 
   <p class="runin"><strong>الطبقة الأولى · التجارة البحرية في الخليج (4000 سنة).</strong> من دلمون (3000 قبل الميلاد) عبر تجارة المحيط الهندي. اللؤلؤ والخيول والتمر كسلع رئيسية حتى انهيار سوق اللؤلؤ في ثلاثينيات القرن العشرين. كان الخليج جزءاً من نظام تجاري عابر للمحيط الهندي، لا حضارةً عربيةً منفصلة.</p>
@@ -384,8 +320,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §3 الاكتشافات -->
-  <h2 class="lh"><span class="code">§03 · الاكتشافات</span>§3 · الاكتشافات البنيوية</h2>
+    <h2 class="lh"><span class="code">§03 · الاكتشافات</span>§3 · الاكتشافات البنيوية</h2>
   <p>أربع صياغات مستقرة تُلخّص الأنماط الملاحَظة لحيازة رأس المال في المنطقة. كل منها اجتاز اختبار الثبات عند نقله إلى مجالات أخرى (المناعة الحيوية، الدورات الاقتصادية في التاريخ الاجتماعي، الحماية القانونية، دراما الفعل الاجتماعي).</p>
 
   <h3 class="sub">§3.1 · بنية الحيازة دالّة على الهشاشة، لا على التفضيل</h3>
@@ -428,8 +363,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §4 المعجم الإمِيكي -->
-  <h2 class="lh"><span class="code">§04 · المعجم</span>§4 · المعجم الإمِيكي</h2>
+    <h2 class="lh"><span class="code">§04 · المعجم</span>§4 · المعجم الإمِيكي</h2>
   <p>سبعة مصطلحات مفتاحية من التقاليد العربية والإسلامية الداخلية، يبقى النموذج بدونها خارجياً ووظيفياً مفرطاً. كل البطاقات السبع — إعادة بناء، لا اقتباسات مباشرة.</p>
 
   <div class="spec">
@@ -455,8 +389,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §5 الحلال والحرام -->
-  <h2 class="lh"><span class="code">§05 · المحور الموازي</span>§5 · الحلال والحرام كمحور موازٍ لتقييم رأس المال</h2>
+    <h2 class="lh"><span class="code">§05 · المحور الموازي</span>§5 · الحلال والحرام كمحور موازٍ لتقييم رأس المال</h2>
   <p>المتغيِّر المركزي غير المُسمَّى في كثير من الأوصاف التحليلية الخارجية للعائلات العربية الثرية. ليس تجريداً لاهوتياً، بل <strong>معيار</strong> عملي يؤثّر في قرارات محدَّدة.</p>
 
   <div class="spec">
@@ -480,8 +413,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §6 الفاعلية -->
-  <h2 class="lh"><span class="code">§06 · الفاعلية</span>§6 · خارطة الفاعلية داخل العائلة</h2>
+    <h2 class="lh"><span class="code">§06 · الفاعلية</span>§6 · خارطة الفاعلية داخل العائلة</h2>
   <p>اختصار شائع — «قرَّرت العائلة» / «تُفكِّر السلالة» / «يُمسك البيت» — يَتَبيَّن أنه خَطِر تحليلياً. العائلة في الواقع المُلاحَظ ميدانُ فاعليَّات بمصالح مختلفة وأنظمة ظهور وسلطات متمايزة. الفاعلية المُسيطِرة عادةً هي الأب الأكبر (البطريرك) أو لجنة من كبار الرجال، لكن قد تعمل في موازاة ذلك عُقد أخرى بمنطقها الخاص.</p>
 
   <h3 class="sub">العُقد المرئية (الموجودة عادةً في المصادر)</h3>
@@ -506,8 +438,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §7 الأرشيف -->
-  <h2 class="lh"><span class="code">§07 · الأرشيف</span>§7 · أرشيف التصدّعات المرئية: مشكلة تمثيلية المصادر</h2>
+    <h2 class="lh"><span class="code">§07 · الأرشيف</span>§7 · أرشيف التصدّعات المرئية: مشكلة تمثيلية المصادر</h2>
   <p>ميزة منهجية جوهرية لهذا الموضوع: متن البيانات الذي يقوم عليه أي تحليل خارجي للعائلات العربية الثرية ليس عيِّنة محايدة من حياتهم وتفكيرهم. هو <strong>أرشيف ظهور</strong>، أَنتجته أحداث خاصة.</p>
 
   <h3 class="sub">ما الذي يجعل العائلة الثرية مرئية لأرشيف خارجي</h3>
@@ -544,8 +475,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §8 تصويبات -->
-  <h2 class="lh"><span class="code">§08 · تصويبات</span>§8 · تصويبات معروفة للوقائع</h2>
+    <h2 class="lh"><span class="code">§08 · تصويبات</span>§8 · تصويبات معروفة للوقائع</h2>
   <p>أثناء العمل تبيَّنت ثلاثة مواضع تتطلَّب فيها أرقامٌ أو صياغاتٌ شائعة في المصادر العامة تصويباً جوهرياً.</p>
 
   <h3 class="sub">§8.1 · لبنان 2019، هروب رؤوس الأموال</h3>
@@ -576,8 +506,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §9 مدّة الصلاحية -->
-  <h2 class="lh"><span class="code">§09 · الصلاحية</span>§9 · مدّة صلاحية الاستنتاجات ومُحرِّكات المراجعة</h2>
+    <h2 class="lh"><span class="code">§09 · الصلاحية</span>§9 · مدّة صلاحية الاستنتاجات ومُحرِّكات المراجعة</h2>
   <p>الصيغ البنيوية المختلفة في الوثيقة لها آفاق ثبات مختلفة. <strong>مُحرِّكات المراجعة أهمّ من التقديرات الزمنية نفسها</strong>: عند تَحقُّق أي مُحرِّك، يجب مراجعة التأكيد بصرف النظر عن الوقت المنقضي.</p>
   <div class="tbl wide">
     <table>
@@ -599,8 +528,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §10 النمذجة الرياضية -->
-  <h2 class="lh"><span class="code">§10 · الرياضيات</span>§10 · النمذجة الرياضية للنموذج</h2>
+    <h2 class="lh"><span class="code">§10 · الرياضيات</span>§10 · النمذجة الرياضية للنموذج</h2>
   <p>تقبل الأنماط البنيوية الواردة في §3 والطبقة الإمِيكية في §4 صياغةً رياضية على هيئة نموذج لاتخاذ القرار من قِبل فاعل موزَّع. هذه الصياغة محاولة لتدوين الملاحظات على شكل بنية ديناميكية للقرار، دون ادعاء اكتمال وجودي.</p>
   <p class="note-quiet">هذا القسم تقني وقد يُتجاوَز عند القراءة الأولى دون فقدان جوهر الوثيقة. الجوهر مُلخَّص في §10.13 و§10.14.</p>
 
@@ -759,8 +687,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §11 تحسينات الصياغة -->
-  <h2 class="lh"><span class="code">§11 · التحسينات</span>§11 · تحسينات الصياغة</h2>
+    <h2 class="lh"><span class="code">§11 · التحسينات</span>§11 · تحسينات الصياغة</h2>
   <p>النموذج الأساسي في §10 يُقدِّم نواةً معجميّة. خمسة تحسينات بنيوية تكمِّله إلى بنية أكثر اكتمالاً تشغيلياً.</p>
 
   <h3 class="sub">§11.1 · المجلس تركيب من مؤثِّرات، لا تصويت</h3>
@@ -847,8 +774,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- §12 النقاط العمياء -->
-  <h2 class="lh"><span class="code">§12 · النقاط العمياء</span>§12 · مناطق النقاط العمياء والخطوات المحتملة التالية</h2>
+    <h2 class="lh"><span class="code">§12 · النقاط العمياء</span>§12 · مناطق النقاط العمياء والخطوات المحتملة التالية</h2>
 
   <h3 class="sub">ما يبقى غير مُغطًّى في هذه الوثيقة</h3>
   <p class="runin"><strong>لم تُوظَّف المصادر العربية.</strong> الصحافة المحلية (الاقتصادية، الشرق للأعمال، العربية بالعربية، القدس العربي)، الأعمال الأكاديمية بالعربية (الجامعة الأمريكية في الشارقة، جامعة الملك عبد الله للعلوم والتقنية، الجامعة الأمريكية في بيروت، جامعة نيويورك أبوظبي)، التاريخ الشفهي عبر الإعلام العربي — كل هذا قد يُقدِّم صورة مختلفة جوهرياً، خاصةً في ديناميات العائلة، والتوزيع بحسب النوع، والتدرّج الديني داخل العائلة الواحدة.</p>
@@ -864,8 +790,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- الخلاصة -->
-  <h2 class="lh"><span class="code">الخلاصة</span>الخلاصة</h2>
+    <h2 class="lh"><span class="code">الخلاصة</span>الخلاصة</h2>
   <p>تَصِف الوثيقة طيف النماذج الخمسة لحيازة رأس المال، أربع صيغ بنيوية مستقرة، معجماً إمِيكياً في سبعة مصطلحات، الحلال والحرام كمحور موازٍ للتقييم، خارطة للفاعلية داخل العائلة، خصائص أرشيف الظهور، تصويبات معروفة للوقائع، اختلاف سرعة شيخوخة الاستنتاجات، صياغة رياضية لاتخاذ القرار وخمس تحسينات لها.</p>
   <p class="runin"><strong>الاعتراف المنهجي الرئيسي للوثيقة يستحقّ صياغة مباشرة.</strong> الوثيقة الخارجية عن التفكير ليست التفكير نفسه. أي نموذج بنيوي للعائلة العربية الثرية، مبنيٍّ على مصادر خارجية، يَبقى إعادةَ بناءٍ للآثار البنيوية، لا نموذجاً للنحو الداخلي. هذا ليس اعتذاراً، بل شرطُ صدقٍ تجاه القارئ: تُهيِّئ الوثيقة شروطَ لقاءٍ ممكنٍ بين القارئ ومعنيِّه، شريطة أن يَعرف القارئ الفرقَ بين الخارطة وما تَحاول تمثيله.</p>
     <p>الصيغة المُكثَّفة:</p>
@@ -873,8 +798,7 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
   <hr class="seam">
 
-  <!-- ملحق · الجرد الإقليمي -->
-  <h2 class="lh"><span class="code">ملحق · الجرد</span>ملحق · الجرد الإقليمي: حالات وعُقد مفتاحية</h2>
+    <h2 class="lh"><span class="code">ملحق · الجرد</span>ملحق · الجرد الإقليمي: حالات وعُقد مفتاحية</h2>
   <p>تَركيز للملاحظات المرجعية بحسب المنطقة. الحالات اختيرت كتوضيحات للنماذج في §1 وللصيغ البنيوية في §3، لا كفهرس شامل.</p>
 
   <h3 class="sub">أ · الخليج</h3>
