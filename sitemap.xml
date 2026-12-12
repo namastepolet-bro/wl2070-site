@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Входы трёх языков -->
+  <url>
+    <loc>https://wealthleap2070.io/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/"/>
+  </url>
+
+  <!-- Статья «Форсайт богатства до 2070» -->
+  <url>
+    <loc>https://wealthleap2070.io/ru/foresight.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/foresight.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/en/foresight.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/foresight.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/ar/foresight.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/foresight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/foresight.html"/>
+  </url>
+
+  <!-- Статья «Золотой доллар 2045» -->
+  <url>
+    <loc>https://wealthleap2070.io/ru/golden_dollar.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/en/golden_dollar.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/ar/golden_dollar.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/golden_dollar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/golden_dollar.html"/>
+  </url>
+
+  <!-- Статья «Богатые арабские семьи» -->
+  <url>
+    <loc>https://wealthleap2070.io/ru/arab_wealth.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/en/arab_wealth.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+  </url>
+  <url>
+    <loc>https://wealthleap2070.io/ar/arab_wealth.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/arab_wealth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/arab_wealth.html"/>
+  </url>
+
+  <!-- Технический этаж -->
+  <url><loc>https://wealthleap2070.io/floor/</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/author-bet.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/cases.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/context.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/model-a.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/model-b.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/money-map.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/play.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/positions-a.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/positions-a2.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/positions-b.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/positions-x.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/premises.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/station.html</loc></url>
+  <url><loc>https://wealthleap2070.io/floor/timeline.html</loc></url>
+
+</urlset>

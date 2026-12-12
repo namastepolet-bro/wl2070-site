@@ -3,10 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>/* проба тёмной темы: выбор читателя помнится между страницами и языками */
+(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<style id="d-design">
+/* блок стоит в head сразу за ранним скриптом темы: палитра известна раньше, чем появляется body, — страница не мигает светлым, если HTML приходит частями */
+/* проба тёмной темы: палитра — из образца автора (stratigraph_dark); только для экрана, печать остаётся светлой */
+/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
+:root{ color-scheme:light; }
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
+  color-scheme:dark;
+}
+/* окно картриджа: полоса прокрутки в тон странице, без серой колеи браузера */
+:root[data-theme="dark"] #mm-bravo .cart-pre{ scrollbar-color:var(--seam) transparent; }
+
+:root[data-theme="dark"] mark.nw{ background:color-mix(in srgb,var(--accent) 14%,transparent); box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 70%,transparent); color:inherit; }
+}
+</style>
+
 <link rel="preload" href="../fonts/Cormorant-600-normal-5ef53543.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Spectral-400-normal-a88b7a0c.woff2" as="font" type="font/woff2" crossorigin>
+<!-- проба: латинская часть шрифтов (цифры, латиница шапки) запрашивается заранее, как и кириллическая -->
+<link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-600-normal-5a2ce779.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Spectral-400-italic-800e7c44.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Spectral-600-normal-a8297883.woff2" as="font" type="font/woff2" crossorigin>
 <title>Форсайт богатства в эпоху AGI · WL2070</title>
+<meta name="description" content="Вы засыпаете — на 15/25/45 лет. Вопрос после пробуждения не «сколько времени прошло» — вопрос «что здесь ещё моё». Карта транзита богатства через сингулярный портал.">
+<link rel="alternate" type="text/html" href="https://wealthleap2070.io/floor/" title="WL2070 technical floor">
+<link rel="canonical" href="https://wealthleap2070.io/ru/foresight.html">
+<link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/foresight.html">
+<link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/foresight.html">
+<link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/foresight.html">
+<link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/foresight.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WealthLeap2070">
+<meta property="og:url" content="https://wealthleap2070.io/ru/foresight.html">
+<meta property="og:title" content="Форсайт богатства до 2070">
+<meta property="og:description" content="Вы засыпаете — на 15/25/45 лет. Вопрос после пробуждения не «сколько времени прошло» — вопрос «что здесь ещё моё». Карта транзита богатства через сингулярный портал.">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/foresight-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -299,7 +347,7 @@ h4.mh4{ font-size:21px; }
 .top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
   max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
   position:sticky; top:0; z-index:60;
-  background:color-mix(in srgb,#faf8f3 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  background:color-mix(in srgb,var(--bg) 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .top .brand{ border:none; }
 .top .brand .mark{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
 .top .brand .mark .dot{ color:var(--accent); }
@@ -349,13 +397,244 @@ h4.mh4{ font-size:21px; }
 .chip::-webkit-scrollbar-thumb{ background:var(--hair); border-radius:3px; }
 </style>
 <link rel="stylesheet" href="../fonts.css">
+<style>
+
+#mm-bravo .statement{ margin:14px auto; }
+#mm-bravo .b-f1{ text-align:center; font-family:'Cormorant',serif; font-weight:700; font-size:27px; line-height:1.2; color:var(--ink); margin:.5em 0 .7em; }
+#mm-bravo .b-triad{ margin:0 0 1.05em; }
+#mm-bravo .b-triad p{ font-size:18.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 .35em; }
+#mm-bravo .b-triad strong{ color:var(--ink); font-weight:600; }
+#mm-bravo .b-axis{ font-size:18.5px; line-height:1.5; color:var(--ink); margin:1.3em 0 .3em; }
+#mm-bravo .b-axis strong{ font-weight:600; }
+#mm-bravo .b-litany p{ margin:0 0 .9em; }
+#mm-bravo .b-litany strong{ color:var(--ink); font-weight:600; }
+#mm-bravo .b-rf{ display:inline-block; text-align:left; font-family:'IBM Plex Mono',monospace; font-size:17px; line-height:1.9; color:var(--ink); }
+#mm-bravo .b-hero1{ font-size:35px; margin:1.1em 0 .2em; }
+#mm-bravo .b-hero2{ font-size:24px; color:var(--ink); margin:0 0 1.2em; }
+/* картридж */
+#mm-bravo .cart{ border-left:2px solid var(--accent); padding:4px 0 4px 18px; margin:1.2em 0 1.8em; }
+#mm-bravo .cart-copy{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--accent); background:transparent; border:1px solid color-mix(in srgb,var(--accent) 55%,transparent); border-radius:999px; padding:8px 18px; cursor:pointer; }
+#mm-bravo .cart-copy:hover{ background:var(--inline-bg); }
+#mm-bravo .cart-full{ margin-top:12px; }
+#mm-bravo .cart-full > summary{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); cursor:pointer; list-style:none; }
+#mm-bravo .cart-full > summary::-webkit-details-marker{ display:none; }
+#mm-bravo .cart-full > summary::after{ content:" ▸"; }
+#mm-bravo .cart-full[open] > summary::after{ content:" ▾"; }
+#mm-bravo .cart-pre{ font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.6; color:var(--code-ink); white-space:pre; overflow:auto; max-height:420px; margin:10px 0 0; padding:0; background:transparent; -webkit-overflow-scrolling:touch; }
+#mm-bravo .cart-pre .c{ color:var(--muted); }
+#mm-bravo .cart-pre .k{ color:var(--accent); font-weight:600; }
+@media(max-width:760px){
+  #mm-bravo .b-f1{ font-size:21px; }
+  #mm-bravo .b-hero1{ font-size:27px; }
+  #mm-bravo .b-hero2{ font-size:21px; }
+  #mm-bravo .cart-pre{ font-size:11px; }
+}
+/* ===== a2 · финальный блок ===== */
+#mm-bravo .rf{ font-family:'IBM Plex Mono','DejaVu Sans Mono',Menlo,Consolas,monospace; font-weight:600; color:var(--ink); font-variant-ligatures:none; }
+#mm-bravo .rf sub{ font-size:.66em; font-weight:600; vertical-align:-.28em; line-height:0; letter-spacing:-.01em; color:var(--ink-soft); margin-left:.06em; }
+#mm-bravo .rf .ar{ display:inline-block; overflow:hidden; line-height:1; -webkit-text-fill-color:transparent; color:transparent; background:var(--ink);
+  -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; }
+#mm-bravo .rf .ar::selection{ background:transparent; }
+#mm-bravo .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 10H27M21 4L27 10L21 16'/%3E%3C/svg%3E"); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.8H24M2.5 13.2H24M19.5 2.5L27.3 10L19.5 17.5'/%3E%3C/svg%3E"); background:var(--accent); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22V3M3 8.5L8 3L13 8.5'/%3E%3C/svg%3E"); width:.5em; height:.75em; vertical-align:0; margin-left:.08em; }
+
+#mm-bravo .rbox{ position:relative; width:fit-content; max-width:100%; border:1px solid var(--seam); border-radius:3px; margin:40px auto 28px; padding:30px 40px 24px; text-align:center; }
+#mm-bravo .rtag{ position:absolute; top:-.75em; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+#mm-bravo .rtag b{ color:var(--accent); font-weight:600; }
+#mm-bravo .rf{ display:inline-grid; grid-template-columns:auto auto auto; column-gap:.6em; row-gap:.42em; align-items:baseline; text-align:left; font-size:18px; line-height:1.4; }
+#mm-bravo .rf .l{ justify-self:end; }
+#mm-bravo .chord{ text-align:center; font-family:'Cormorant',serif; font-weight:600; color:var(--ink); margin:1.5em 0 1.3em; }
+#mm-bravo .chord p{ margin:0; }
+#mm-bravo .chord .eq{ color:var(--accent); }
+#mm-bravo .chord .h1{ font-size:32px; line-height:1.12; }
+#mm-bravo .chord .h2{ font-size:25px; line-height:1.2; color:var(--ink-soft); margin-top:.2em; text-wrap:balance; }
+@media(max-width:760px){
+  #mm-bravo .rf{ font-size:17px; column-gap:.5em; }
+  #mm-bravo .rbox{ padding:28px 22px 22px; }
+  #mm-bravo .chord .h1{ font-size:28px; }
+  #mm-bravo .chord .h2{ font-size:22px; }
+}
+</style>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.cart-copy'); if(!b)return;
+  var t=document.getElementById(b.getAttribute('data-target')).textContent;
+  function ok(){ var o=b.textContent; b.textContent='Скопировано'; setTimeout(function(){ b.textContent=o; },1600); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); } else fb();
+  function fb(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); ok();}catch(x){} a.remove(); }
+});
+</script>
+<style>
+#mm-bravo .rbox{ width:340px; min-height:120px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; } @media(max-width:760px){ #mm-bravo .rbox{ width:281px; min-height:112px; } }
+</style>
+<style>
+/* картридж: строки с висячим переносом вместо ухода вправо */
+#mm-bravo .cart-pre{ white-space:normal; overflow-x:hidden; }
+#mm-bravo .cart-pre .ln{ white-space:pre-wrap; overflow-wrap:anywhere; padding-left:calc((var(--i,0) + 2) * 1ch); text-indent:-2ch; }
+#mm-bravo .cart-pre .ln-empty{ height:1.6em; }
+</style>
+<style id="b-design">
+/* подход Б · зона Б1–Б3. Всё набрано родными классами статьи в родном виде:
+   .spec (.stag, .core: .f, .op, .glo) · pre.code · code.inl · p.kicker · h3.mh · p.body.
+   Свои правила — только там, где родного нет: посадка нижнего индекса, перенос строк в легенде, деление тезиса и подписи на строки.
+   Кегли, цвета, поля, отступы не тронуты. */
+/* нижний индекс тегом: шрифтом самой формулы, прописными цифрами, строку не раздвигает */
+#b-zone .spec .core .f sub{ font-size:.66em; vertical-align:-.28em; line-height:0; font-variant-numeric:lining-nums; }
+/* стартовая плашка: нижнее поле без перекоса с верхним (подпись не добавляет свой отступ к полю плашки) */
+#b-zone .spec .core .glo{ margin-bottom:.2em; }
+#b-zone code.inl sub{ font-size:.72em; vertical-align:-.26em; line-height:0; }
+/* тезис над плашкой и подпись в плашке: если не помещаются в строку, делятся на ровные строки */
+#b-zone > h3:first-child + p.body, #b-zone .spec .core .glo{ text-wrap:balance; }
+/* слово с дефисом не рвётся по дефису */
+#b-zone .b-nb{ white-space:nowrap; }
+/* три определения в pre.code — легенда «имя = толкование». Строка переносится сама и только когда не помещается, части ровные.
+   Узкий экран: продолжение с отступом в два знака, как длинные пункты в pre.code подхода А.
+   Широкая колонка: знак «=» в столбик, продолжение под началом толкования, как в легендах подхода А.
+   Пока строки переносятся, определения чуть отбиты друг от друга, чтобы читались тремя, а не семью строками */
+#b-zone pre.b-def{ white-space:pre-wrap; }
+#b-zone pre.b-def .r{ display:block; padding-left:2ch; text-indent:-2ch; text-wrap:balance; }
+@media(max-width:856px){
+  #b-zone pre.b-def .r + .r{ margin-top:.45em; }
+}
+@media(min-width:550px){
+  #b-zone pre.b-def .r{ padding-left:20ch; text-indent:-20ch; }
+  #b-zone pre.b-def .t{ display:inline-block; min-width:17ch; text-indent:0; }
+}
+/* техническое: доли пикселя, чтобы всё ниже зоны легло на ту же пиксельную сетку, что в эталоне (глазом не видно) */
+#b-zone > p.body:last-child{ padding-bottom:0.71875px; }
+@media(max-width:760px){ #b-zone > p.body:last-child{ padding-bottom:0.15625px; } }
+</style>
+<style id="t-design">
+/* хвост: после картриджа рамка формулы, абзац, две финальные строки */
+/* рамка формулы чуть дальше от картриджа: до ярлыка столько же, сколько перед заголовками частей */
+#t-zone .rbox{ margin-top:48px; }
+/* конечная формула — шрифтом и начертанием начальной (W2070 = Title(K)), размером под эту рамку */
+#t-zone .rf{ font-family:'Cormorant',serif; font-weight:700; font-size:22px; line-height:1.22; letter-spacing:.01em; column-gap:.42em; row-gap:.2em; font-variant-numeric:lining-nums; }
+#t-zone .rf sub{ font-size:.64em; font-weight:700; color:inherit; vertical-align:-.26em; line-height:0; letter-spacing:0; margin-left:.03em; }
+/* стрелки и буква λ рисованные: в шрифтах страницы их нет, иначе каждое устройство рисует их по-своему */
+#t-zone .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10H27.5M21.5 4.4L27.5 10L21.5 15.6'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
+#t-zone .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7.2H24.5M2 12.8H24.5M20 3L27.6 10L20 17'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
+#t-zone .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22.5V2.6M3.2 7.6L8 2.6L12.8 7.6'/%3E%3C/svg%3E"); width:.42em; height:.64em; vertical-align:0; margin-left:.05em; }
+#t-zone .rf .ar-lam{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.3' d='M4.2 4.6C6.6 2.6 9.3 3.4 10.5 6.6L18.6 27.4'/%3E%3Cpath stroke-width='1.7' d='M11.9 11.2L3.2 27.6'/%3E%3C/svg%3E"); width:.5em; height:.7em; vertical-align:0; }
+@media(max-width:760px){ #t-zone .rf{ font-size:21px; } }
+/* пауза перед двумя финальными строками */
+#t-zone .chord{ margin-top:40px; }
+/* вторая финальная строка идёт во всю ширину, без деления на равные строки */
+#t-zone .chord .h2{ text-wrap:wrap; }
+/* вторая строка на телефоне делится по запятой: «…право на границу,» / «пережившее смену мира.»; где строка помещается целиком — одна строка, как было */
+@media(min-width:318px){ #t-zone .chord .h2 .c-p{ display:inline-block; } }
+@media(max-width:760px){
+  #t-zone .chord{ margin-top:30px; }
+  /* финальные строки на телефоне: первая в одну строку на любом экране, не крупнее самых крупных строк статьи */
+  #t-zone .chord .h1{ font-size:clamp(22px,7.1vw,27px); }
+  #t-zone .chord .h2{ font-size:clamp(17px,5.4vw,22px); }   /* было clamp(18px,5.7vw,22px): чуть меньше, чтобы первая половина строки вставала целиком и на самом узком телефоне */
+  /* рамка формулы на телефоне шире: линия видна по обе стороны ярлыка */
+  #t-zone .rbox{ width:min(318px,100%); }
+}
+</style>
+<style id="a-design">
+/* шлифовка статьи выше раздела Б, принято автором 10.12.2026; как откатить — файл 124г в картотеке */
+/* 1. крупные строки-тезисы чуть меньше (было clamp(27px,5.4vw,35px)); если не помещаются в строку, делятся по предложениям */
+.pull{ font-size:clamp(25px,4.9vw,32px); }
+.pull .a-s{ display:inline-block; }
+/* 2. заглавие статьи чуть меньше (было clamp(42px,7vw,60px)); заголовок над оглавлением уменьшен в самой разметке (было clamp(34px,6vw,44px)) */
+.hero h1{ font-size:clamp(39px,6.5vw,55px); }
+/* 3. оглавление на узком экране: строки одного пункта ближе друг к другу, расстояние между пунктами прежнее; название делится на ровные части без одинокого слова; на компьютере без изменений */
+@media(max-width:760px){
+  ol.toc{ line-height:1.35; }
+  ol.toc li{ margin:0 0 .56em; }
+  ol.toc strong{ text-wrap:balance; }
+  ol.toc .a-s{ display:inline-block; }
+}
+/* 4. четыре правила «Если…» на красной черте: каждое правило — отдельный кусок; на узком экране строки правила ближе друг к другу, между правилами промежуток, деление на ровные части без одинокого слова; на компьютере — четыре строки, как было */
+.cond .c-r{ display:block; }
+@media(max-width:760px){
+  .cond:has(.c-r){ line-height:1.42; padding-left:13px; }   /* на телефоне текст чуть ближе к красной черте (было 22): условие четвёртого правила встаёт в одну строку */
+  .cond .c-r{ text-wrap:balance; }
+  .cond .c-r + .c-r{ margin-top:.62em; }
+}
+/* условие — строка, следствие — строка: только там, где условие помещается в строку; на самых узких экранах правило делится на ровные строки целиком */
+@media(min-width:358px) and (max-width:760px){
+  .cond .c-h{ display:inline-block; text-wrap:balance; }
+}
+/* старые браузеры, которые не умеют делить на ровные строки: последние два слова правила держатся вместе, одинокого слова в конце нет */
+@supports not (text-wrap:balance){
+  .cond .c-g{ white-space:nowrap; }
+}
+</style>
+<style id="f-design">
+/* третий пункт под заглавием — вход на технический этаж; настоящая ссылка, вид как у соседнего пункта; принято автором 10.12.2026 */
+.tags a.t{ color:inherit; border-bottom:none; }
+/* на самом узком телефоне три пункта стоят в одну строку: промежутки чуть меньше */
+@media(max-width:345px){ .tags{ gap:12px; } }
+</style>
+<style id="r-design">
+/* переносы под настоящий жирный и курсив (11.12.2026). Текст не тронут ни на знак: только обёртки span.r-g, класс r-glo и правила ниже.
+   Всё действует только на телефоне (до 760); на компьютере страница совпадает с r1. Откат: убрать этот блок — обёртки без него ничего не делают. */
+@media(max-width:760px){
+  /* пара слов держится вместе: одинокого слова в последней строке, предлога или тире на краю строки, разрыва по дефису нет */
+  .r-g{ white-space:nowrap; }
+}
+/* оглавление на самом узком телефоне: настоящий жирный шире, «Машины будут делать всё.» перестало вставать в строку (не хватало 0,7 пикселя);
+   строке разрешено зайти на 6 пикселей в правое поле страницы — запас как был, номера и точки стоят на прежних местах */
+@media(max-width:330px){
+  ol.toc strong{ margin-right:-6px; }
+}
+/* подпись под формулой «ТУРНИКЕТЫ»: в настоящем жирном перестала вставать в одну строку на экране 375;
+   ей разрешено зайти на 8 пикселей в боковые поля плашки (поля 18). Экраны до 360 не тронуты */
+@media(min-width:361px) and (max-width:760px){
+  .spec .core .glo.r-glo{ margin-left:-8px; margin-right:-8px; }
+}
+/* каталог: шесть строк (заголовок группы C и пять пунктов), которым в настоящем жирном не хватает 0,1–5,5 пикселя, чтобы встать в одну строку
+   на своих экранах (C — 375, Prestel и Toniic — 360, FBN — 390, оба Campden — 414); им разрешено зайти на 8 пикселей в правое поле рамки (поле 27).
+   Campden Asia Pacific — только от 400: на 360 запас дал бы одинокое «(HK/SG)» во второй строке */
+@media(max-width:760px){
+  .cat-g .it div.r-w, .cat-g .h.r-w{ margin-right:-8px; }
+}
+@media(min-width:400px) and (max-width:760px){
+  .cat-g .it div.r-wa{ margin-right:-8px; }
+}
+/* «ТИНКТУРА · A1» на самом узком телефоне: «трансформации; выживание» в настоящем жирном шире строки на 7,7 пикселя, абзац вырос на строку;
+   абзацу разрешено зайти на 10 пикселей в правое поле плашки (поле 22) */
+@media(max-width:330px){
+  aside.spec .in p.r-st{ margin-right:-10px; }
+}
+</style>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <nav class="lang" aria-label="язык">
+<style id="s-design">
+/* проба: настоящие начертания основного шрифта — полужирное и курсив; файлы лежат только в папке этой пробной страницы */
+</style>
+
+<style id="k-size">/* по слову автора 12.12: окно блока показывает шестнадцать строк — до конца def thesis; дальше проматывается */
+#mm-bravo .cart-pre{ max-height:calc(16 * 1.6em); }
+</style>
+<style id="sw-design">
+/* переключатель темы: рычажок перекидывается влево-вправо. Влево — светлая, вправо — тёмная. Стоит левее языков */
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
+.top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
+.top .sw:focus{ outline:none; }
+.top .sw:focus-visible .lv{ outline:1px dotted var(--muted); outline-offset:4px; }
+.top .sw .lv{ display:block; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+@media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
+@media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
+@media print{ .top .sw{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .top .sw .lv .mv{ transition:none; } }
+</style>  <header class="top">
+    <a class="brand" href="../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема" title="Светлая / тёмная"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="язык">
       <a href="../en/foresight.html">EN</a><a href="../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../ar/foresight.html">AR</a>
-    </nav>
+    </nav></span>
   </header>
 
 
@@ -366,7 +645,7 @@ h4.mh4{ font-size:21px; }
     <p class="eyebrow">wealthleap2070.io</p>
     <h1>Форсайт богатства до 2070</h1>
     <p class="sub">Карта транзита богатства через сингулярный портал</p>
-    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span></div>
+    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span><a class="t" href="https://wealthleap2070.io/floor/">tech.floor</a></div>
   </header>
 
   <hr class="seam">
@@ -374,7 +653,7 @@ h4.mh4{ font-size:21px; }
   <div class="forwhom">
     <p class="sum-lab">для кого эта карта</p>
     <div class="acc-body">
-      <p class="body">Для владельцев капитала — тех, кто решает судьбу личного и семейного богатства на горизонте поколений. И для тех, кто рядом с ними: CIO, юристов-структураторов, форсайт-аналитиков, — чья работа — видеть дальше квартального отчёта. Не узнали себя — закройте без сожаления. Знаете таких — передайте им. Или загляните в реестр ниже: это аудитория, на которую калибрована мат.модель в конце документа.</p>
+      <p class="body">Для владельцев капитала — тех, кто решает судьбу личного и семейного богатства на горизонте поколений. И для тех, кто рядом с ними: CIO, юристов-структураторов, форсайт-аналитиков, — чья работа — видеть дальше квартального отчёта. Не узнали себя — закройте без сожаления. Знаете таких — передайте им. Или загляните в реестр ниже: это аудитория, на которую ориентирована мат.модель в конце документа.</p>
 
       <details class="acc">
         <summary><span class="sum-lab">реестр целевой аудитории</span><span class="sum-hint">раскрывается</span></summary>
@@ -405,7 +684,7 @@ h4.mh4{ font-size:21px; }
                 <div><strong>Indosuez Wealth</strong> (Crédit Agricole) — старые богатые семьи ЮВА; art advisory</div>
               </div></div>
 
-            <div class="cat-g"><div class="h"><span class="L">C ·</span> Multi-Family Offices и бутики <span class="reg">(SG / HK)</span></div>
+            <div class="cat-g"><div class="h r-w"><span class="L">C ·</span> Multi-Family Offices и бутики <span class="reg r-g">(SG / HK)</span></div>
               <div class="it">
                 <div><strong>Raffles Family Office</strong> (HK/SG) — ведущий азиатский MFO</div>
                 <div><strong>Carret Private Capital</strong> (HK) — MFO + финтех (Endowus)</div>
@@ -413,7 +692,7 @@ h4.mh4{ font-size:21px; }
                 <div><strong>Golden Equator Wealth</strong> (SG) — next-gen tech-предприниматели; VC-клуб</div>
                 <div><strong>Taurus Wealth Advisors</strong> (SG/Dubai) — conflict-neutral, кросс-юрисдикционный</div>
                 <div><strong>Prime Asia Asset Management</strong> (SG) — FO advisory (инвестиции + tax + governance)</div>
-                <div><strong>Analog Capital</strong> (SG) — «by and for next-gen Asian entrepreneurs»</div>
+                <div><strong>Analog Capital</strong> (SG) — «by and for <span class="r-g">next-gen</span> Asian entrepreneurs»</div>
                 <div><strong>Kamet Capital Partners</strong> (SG) — пионер SG MFO-рынка; quant/data-driven</div>
                 <div><strong>Rockstead Capital</strong> (SG) — real assets + private credit; токенизация недвижимости</div>
                 <div><strong>DL Family Office</strong> (DL Holdings, HKEX:1709) — публичный холдинг; AI FO Initiative</div>
@@ -451,8 +730,8 @@ h4.mh4{ font-size:21px; }
                 <div><strong>WMI Global-Asia Family Office Summit</strong> (SG, MAS/EDB) — ~600 участников</div>
                 <div><strong>Caproasia Family Office Summit</strong> (HK/SG) — invite-only</div>
                 <div><strong>AFO — Association of Family Offices in Asia</strong> (HK)</div>
-                <div><strong>Prestel &amp; Partner FO Forums</strong> (Asia/MENA)</div>
-                <div><strong>Campden Wealth — Asia Pacific FO Forum</strong> (HK/SG)</div>
+                <div class="r-w"><strong>Prestel &amp; Partner FO Forums</strong> (Asia/MENA)</div>
+                <div class="r-wa"><strong>Campden Wealth — Asia Pacific FO Forum</strong> (HK/SG)</div>
                 <div><strong>Connect Group — World Family Office Forum</strong> (HK + Montreux)</div>
                 <div class="gh2">Ближний Восток / MENA:</div>
                 <div><strong>Alea Global — ME Family Office Summit</strong> (Dubai)</div>
@@ -460,20 +739,20 @@ h4.mh4{ font-size:21px; }
                 <div><strong>Abu Dhabi Family Office Summit — ADFO</strong> (Investopia)</div>
                 <div><strong>Dubai Family Office Investment Summit</strong> — Epicon Capital Club</div>
                 <div class="gh2">Европа / офшоры:</div>
-                <div><strong>Campden Wealth — Global FO &amp; Owners Congress</strong></div>
-                <div><strong>Family Business Network — FBN International</strong></div>
+                <div class="r-w"><strong>Campden Wealth — Global FO &amp; Owners Congress</strong></div>
+                <div class="r-w"><strong>Family Business Network — <span class="r-g">FBN International</span></strong></div>
                 <div><strong>Global Partnership Family Office — GPFO</strong> (London)</div>
                 <div><strong>DC Finance — London FO &amp; HNW Conference</strong></div>
                 <div><strong>Cambridge Forums — EFOF</strong> (Милан)</div>
                 <div class="gh2">Глобальные клубы и сети:</div>
-                <div><strong>Tiger 21</strong> (NY/London/Zürich/SG) — ~1000 членов UHNW</div>
+                <div><strong>Tiger 21</strong> (NY/London/Zürich/SG) — около 2&nbsp;000 членов UHNW</div>
                 <div><strong>Campden IPI — Institute for Private Investors</strong> (порог $30M)</div>
                 <div><strong>Family Office Exchange — FOX</strong> (Chicago, порог $100M+)</div>
                 <div><strong>SFO Alliance</strong> — только односемейные офисы $400M+ AUM</div>
                 <div><strong>NEXUS Global Summit</strong> — NextGen филантропы + impact-инвесторы</div>
               </div></div>
 
-            <div class="cat-g"><div class="h"><span class="L">G ·</span> Юрисдикционные партнёры / IFC</div>
+            <div class="cat-g"><div class="h"><span class="L">G ·</span> Юрисдикционные <span class="r-g">партнёры / IFC</span></div>
               <div class="it">
                 <div><strong>Сингапур</strong> (MAS/EDB) — 59% FO Азии; режимы 13O/13U</div>
                 <div><strong>DIFC / DFSA</strong> (Dubai) — Family Office Licence; Family Wealth Centre</div>
@@ -520,7 +799,7 @@ h4.mh4{ font-size:21px; }
                 <div>Индийские SFO: <strong>Premji Invest</strong>, <strong>Catamaran</strong> (Murthy), <strong>RPSG</strong></div>
               </div></div>
 
-            <div class="cat-g"><div class="h"><span class="L">I ·</span> Смежные / lifestyle-точки доступа к UHNW</div>
+            <div class="cat-g"><div class="h"><span class="L">I ·</span> Смежные / lifestyle-точки <span class="r-g">доступа к UHNW</span></div>
               <div class="it">
                 <div><strong>Camper &amp; Nicholsons Marinas</strong> · Suntex Marinas (US) · MDL Marinas (UK) — яхтенная инфраструктура</div>
                 <div><strong>Monaco Yacht Show</strong> · Cannes Yachting Festival — яхт-события</div>
@@ -528,11 +807,11 @@ h4.mh4{ font-size:21px; }
                 <div><strong>DMCC</strong> (Dubai: алмазы/золото/чай) · Ogier / Walkers / Harneys — офшорные юрфирмы</div>
                 <div><strong>WestWater Research / Waterfind</strong> — торговля правами на воду</div>
                 <div><strong>IATA Slot Conference · ACI World</strong> — авиация (частные самолёты/слоты)</div>
-                <div><strong>Toniic · The Conduit</strong> — impact-инвесторы</div>
+                <div class="r-w"><strong>Toniic · The Conduit</strong> — <span class="r-g">impact-инвесторы</span></div>
               </div></div>
 
           </div>
-          <p class="rfoot">Узнали себя или тех, с кем работаете — карта писалась для вас. Не узнали — вы не прямая аудитория, но вид с этой точки всё равно стоит того.</p>
+          <p class="rfoot">Узнали себя или тех, с кем работаете, — карта писалась для вас. Не узнали — вы <span class="r-g">не прямая</span> аудитория, но вид с этой точки всё равно <span class="r-g">стоит того.</span></p>
         </div>
       </details>
     </div>
@@ -540,14 +819,14 @@ h4.mh4{ font-size:21px; }
 
   <div class="hr-double"></div>
 
-  <h2 class="lh" id="wl2070" style="font-size:clamp(34px,6vw,44px); margin-top:.2em;"><span class="code">M·0 ТЕЛО</span>WL2070</h2>
+  <h2 class="lh" id="wl2070" style="font-size:clamp(31px,5.5vw,40px); margin-top:.2em;"><span class="code">M·0 ТЕЛО</span>WL2070</h2>
 
   <ol class="toc">
     <li><a onclick="navTo('s1')" style="cursor:pointer"><span class="num">1</span><span class="dot">·</span><strong>Очевидный вопрос: почему 2070?</strong></a></li>
-    <li><a onclick="navTo('s2')" style="cursor:pointer"><span class="num">2</span><span class="dot">·</span><strong>Метод: прыжок на невозможную высоту</strong></a></li>
-    <li><a onclick="navTo('s3')" style="cursor:pointer"><span class="num">3</span><span class="dot">·</span><strong>Машины будут делать всё. Что тогда?</strong></a></li>
-    <li><a onclick="navTo('s4')" style="cursor:pointer"><span class="num">4</span><span class="dot">·</span><strong>Эксперимент: «Чемодан в будущее»</strong></a></li>
-    <li><a onclick="navTo('s5')" style="cursor:pointer"><span class="num">5</span><span class="dot">·</span><strong>Полная форма и мат.модель</strong></a></li>
+    <li><a onclick="navTo('s2')" style="cursor:pointer"><span class="num">2</span><span class="dot">·</span><strong>Метод: прыжок на невозможную высоту</strong></a></li>
+    <li><a onclick="navTo('s3')" style="cursor:pointer"><span class="num">3</span><span class="dot">·</span><strong><span class="a-s">Машины будут делать всё.</span> <span class="a-s">Что тогда?</span></strong></a></li>
+    <li><a onclick="navTo('s4')" style="cursor:pointer"><span class="num">4</span><span class="dot">·</span><strong>Эксперимент: «Чемодан в будущее»</strong></a></li>
+    <li><a onclick="navTo('s5')" style="cursor:pointer"><span class="num">5</span><span class="dot">·</span><strong>Полная форма и мат.модель</strong></a></li>
   </ol>
 
   <blockquote class="epigraph">Богатство — вещество, его надо заморозить в форму и протащить через портал. Портал пропускает только полную форму.</blockquote>
@@ -555,24 +834,24 @@ h4.mh4{ font-size:21px; }
   <h2 class="lh" id="s1"><span class="code">S·01 СРЕДА</span><span class="n">1 ·</span> Очевидный вопрос: почему 2070?</h2>
   <p class="body">Сама дата произвольна. Мог быть год 2073 или 2077. Но подход инженерно точный. Сингулярность — не разовое событие. Это режим ускорения событийности без фиксированной точки прибытия. Для целей данного форсайта мы выбрали ключевой образ «портал AGI». Форма портала — коридор. Его врождённое свойство — каскадный разгон технологий, экономик, конфликтов и следующие из этого шок-волны перемен.</p>
   <p class="body">По мере движения через портал законы цивилизации, которые работали тысячи лет, должны измениться. Но не везде, не для всех и не сразу. Цивилизация, как целое, чрезвычайно инерционна. Носитель этой инерции — поколенческая динамика. Разумно предположить, что планетарная «гусеница цивилизации» будет ползти через портал минимум два поколения — те самые 40-50 лет. От дедов к внукам.</p>
-  <aside class="note-quiet">Исходная фабула: Вы засыпаете — на 15/25/45 лет. И пока спите, происходят самые масштабные изменения за известную историю цивилизации. Вопрос после пробуждения не «сколько времени прошло» — вопрос «что здесь ещё моё». Снижение стратегической неопределённости ответа — задача форсайта. Решать её мы предлагаем с конца: год 2070.</aside>
+  <aside class="note-quiet">Исходная фабула: Вы засыпаете — на 15/25/45 лет. И пока спите, происходят самые масштабные изменения за известную историю цивилизации. Вопрос после пробуждения не «сколько времени прошло» — вопрос «что здесь ещё моё». Снижение стратегической неопределённости <span class="r-g">ответа —</span> задача форсайта. Решать её мы предлагаем <span class="r-g">с конца:</span> год 2070.</aside>
   <h3 class="sub">С чего мы стартуем?</h3>
   <p class="body">По исходной задумке наш форсайт — противоположный полюс/ответ на статью Сэма Альтмана 2021 года и её главный тезис: Если AGI-роботизация взрывает производительность, всё воспроизводимое неумолимо дешевеет и дешевеет с ускорением. Это закон Мура для всего: <a href="https://moores.samaltman.com">moores.samaltman.com</a>.</p>
   <p class="body">Альтман смотрит сверху вниз: государство, налог, перераспределение. Всё подешевеет — значит, надо обложить (налогом) то, что не подешевеет (компании и землю), и раздать всем по доле пирога. Проблема богатства решается политикой. Мы смотрим снизу вверх: семья, оболочка, транзит. Всё подешевеет — значит, надо найти то, что не подешевеет, заморозить в форму и переправить через портал AGI. Проблема богатства решается инженерией.</p>
-  <p class="body">Альтман говорит: ценность будет — вопрос кому она достанется. Мы говорим: а) вопрос в том, что вообще будет ценностью; б) далеко не все переживут проход через портал. Его слепое пятно встроено в позицию: он строитель AGI. И по определению не может спросить: «Что если AGI не просто удешевит, а уничтожит саму категорию стоимости для воспроизводимого?» — ведь он это воспроизводимое строит. Для него удешевление — неизбежное благо. Для нас — новая среда, в которой богатству нужно выживать. Его читатель — гражданин (или политик). Наш — семья, род, персонифицированная вершина пирамиды мирового богатства.</p>
+  <p class="body">Альтман говорит: ценность будет — вопрос, кому она достанется. Мы говорим: а) вопрос в том, что вообще будет ценностью; б) далеко не все переживут проход через портал. Его слепое пятно встроено в позицию: он строитель AGI. И по определению не может спросить: «Что если AGI не просто удешевит, а уничтожит саму категорию стоимости для воспроизводимого?» — ведь он это воспроизводимое строит. Для него удешевление — неизбежное благо. Для нас — новая среда, в которой богатству нужно выживать. Его читатель — гражданин (или политик). Наш — семья, род, персонифицированная вершина пирамиды мирового богатства.</p>
 
   <h2 class="lh" id="s2"><span class="code">S·02 МЕТОД</span><span class="n">2 ·</span> Прыжок на невозможную высоту</h2>
   <p class="kicker">Невозможная высота как метод</p>
   <p class="body">Открытие форсайта — не в каталоге активов, а в подходе. Прыжок на полвека вперёд, через портал AGI и далее — это не прогноз, а изобретательский приём. По нашей оценке, плотность перемен до 2070 года будет примерно такой же, как за предыдущие четыреста-шестьсот лет. На таком разгоне ближний форсайт слепнет. Горизонт в пять лет — всё равно что фонарик в тумане: видишь один метр перед собой, а обрыв — через два. Прыжок на полвека через сингулярный портал — единственный способ увидеть форму: абсурдная постановка задачи сжигает шаблоны настоящего. Находим инварианты там — и разматываем назад к решениям сегодняшнего дня. Это не экстравагантность, а единственный метод, который работает в эпоху, когда каскады изобретений переписывают код возможного.</p>
   <p class="kicker">Две задачи-вызова: прицел и телескоп</p>
   <div class="lay"><div class="h">Прицел</div><p>Вам 40-50 лет. У вас $200M свободного капитала. Родился сын. Вызов: отправьте десять процентов ($20M) через два поколения — внуку на его двадцатилетие. Но так, чтобы покупательная способность в нынешних деньгах минимум не упала, а лучше — выросла. Итого есть: сумма, имя, дата; описана эпоха-среда. Достойная управленческая задача. Попробуйте её решить.</p></div>
-  <div class="lay"><div class="h">Телескоп</div><p>Заглянем дальше. Отправьте миллион долларов в будущее — на тысячу лет<sup class="fn">*</sup>. Реакция «сочтут сумасшедшим» — маркер правильно включённого режима. Так встречают любую корректно поставленную изобретательскую задачу, преодолевающую психологическую инерцию. Миллион спутников-дата-центров для поставки планете самого дешёвого инференса — пять лет назад это было безумие. В июне 2026 — база самого успешного IPO и первого триллионного состояния в истории. Полчаса такой интеллектуальной игры — и вопрос про 40-50 лет перестаёт быть «Эверестом».</p></div>
+  <div class="lay"><div class="h">Телескоп</div><p>Заглянем дальше. Отправьте миллион долларов в будущее — на тысячу лет<sup class="fn">*</sup>. Реакция «сочтут сумасшедшим» — маркер правильно включённого режима. Так встречают любую корректно поставленную изобретательскую задачу, преодолевающую психологическую инерцию. Миллион спутников-дата-центров для поставки планете самого дешёвого инференса — пять лет назад это было безумие. В июне 2026 — база крупнейшего на тот момент IPO и первого триллионного состояния в истории. Полчаса такой интеллектуальной игры — и вопрос про 40-50 лет перестаёт быть «Эверестом».</p></div>
   <aside class="spec"><div class="stag"><b>ОБРАЗЕЦ</b> · связка</div><div class="in"><p><strong>Пара работает связкой:</strong> телескоп калибрует масштаб, прицел стреляет в конкретное решение. Дальше эксперты-практики приземляют находки в реальные ходы текущего дня.</p></div></aside>
   <p class="footnote"><span class="star">*</span>&nbsp; Если тысяча лет смущает абсурдным числом, начните с двухсот. Важно взять именно заведомо невозможный (для вас) отрезок времени. И пока игра идёт, решать задачу надо честно, как реальную и достижимую.</p>
 
   <h2 class="lh" id="s3"><span class="code">S·03 НОСИТЕЛЬ</span><span class="n">3 ·</span> Машины будут делать всё. Что тогда?</h2>
   <aside class="spec"><div class="stag"><b>ВОПРОС В ДВА ЧАСА НОЧИ</b></div><div class="in"><p>Для того, кто просыпается ночью и спрашивает: «что из всего этого будет хоть что-то стоить, когда машины будут делать всё?»</p></div></aside>
-  <aside class="spec"><div class="stag"><b>БЕЗЖАЛОСТНО ЧЕСТНЫЙ ОТВЕТ</b></div><div class="in"><p>Машины будут делать всё. Это не вопрос «если» — вопрос темпа. Допустим, к 2050 производительность воспроизводимого практически бесплатна. Что тогда?</p></div></aside>
+  <aside class="spec"><div class="stag"><b>БЕЗЖАЛОСТНО ЧЕСТНЫЙ ОТВЕТ</b></div><div class="in"><p>Машины будут делать всё. Это не вопрос «если» — вопрос темпа. Допустим, к 2050 производство воспроизводимого практически бесплатно. Что&nbsp;тогда?</p></div></aside>
   <p class="body"><strong>Диагноз: богатство не исчезнет — оно сменит носитель. Как уже делало много раз.</strong></p>
   <p class="body">Каждый раз предыдущий носитель не обнулялся — он терял функцию денег, но сохранял функцию вещи. Золото перестало быть валютой, но не перестало быть золотом. Земля перестала быть главным мерилом состояния, но не перестала кормить. При каждой смене носитель, оставшийся внизу, проигрывал тому, что перепрыгнул наверх. Но сама вещь — если она проходила фильтр (редкость, право, ликвидность, вкус) — оставалась.</p>
   <p class="body">Значит, настоящий вопрос не «что будет стоить», а <strong>«что перестанет быть деньгами, оставшись вещью, — и что перестанет быть вещью вообще»</strong>. Граница проходит ровно по линии воспроизводимости. Всё, что AGI-роботизация может «напечатать», — перестанет быть и деньгами, и вещью в экономическом смысле. Это не потеря — это освобождение: дефицитное становится бесплатным, и это прекрасно. Но тот, чьё богатство целиком состоит из воспроизводимого, однажды утром обнаружит, что владеет бесплатным.</p>
@@ -590,7 +869,7 @@ h4.mh4{ font-size:21px; }
   <p class="body"><strong>Что точно умрёт как богатство:</strong></p>
   <p class="body">Всё, что держится на информационной асимметрии (я знаю, а ты нет — AGI это уравняет); всё, что держится на исполнительском мастерстве без мастера (процесс без носителя — автоматизируется); всё, что держится на дефиците вычислений (compute подешевеет на порядки); средний сегмент чего угодно (средний камень, средняя локация, среднее искусство) — всё это зона, где синтетика и масштаб съедают премию.</p>
   <p class="body"><strong>За горизонтом — а что если сама потребность в редкости умрёт?</strong></p>
-  <p class="body">Нейроинтерфейс, дающий ощущение владения чем угодно — теоретически убивает статусное потребление. Но. Статус — не единственная функция редкости. Есть вторая: <strong>якорь идентичности рода</strong>. «Это наше, это было наше, это будет наше» — это не про статус, а про связность поколений. Племя без тотема распадается. Семья без «фамильного» — перестаёт быть семьёй. Нейроинтерфейс может симулировать владение — не может симулировать преемственность. Поэтому вершина пирамиды переживёт даже нейроинтерфейсы — но по другой причине, чем кажется сейчас. Не как актив. Как тотем.</p>
+  <p class="body">Нейроинтерфейс, дающий ощущение владения чем угодно, — теоретически убивает статусное потребление. Но. Статус — не единственная функция редкости. Есть вторая: <strong>якорь идентичности рода</strong>. «Это наше, это было наше, это будет наше» — это не про статус, а про связность поколений. Племя без тотема распадается. Семья без «фамильного» — перестаёт быть семьёй. Нейроинтерфейс может симулировать владение — не может симулировать преемственность. Поэтому вершина пирамиды переживёт даже нейроинтерфейсы — но по другой причине, чем кажется сейчас. Не как актив. Как тотем.</p>
 
   <div class="fitline"><span class="pull fit-phrase">давно · здесь · через · настоящее</span></div>
   <div class="quartet">
@@ -606,13 +885,13 @@ h4.mh4{ font-size:21px; }
   <p class="body">И всё же поток перемен неумолим. Масштаб, скорость, каскады бифуркаций — всё это продолжит нарастать и выйдет на плато не ранее середины века. Плюс ещё поколение на адаптацию. Шторм такого масштаба не имеет аналога в известной истории. Ценность карты не в том, чтобы опрокинуть чью-то экспертизу. Она в двух вещах. Первая: увидеть форму за калейдоскопом событий — найти глаз тайфуна. Вторая: психологическая устойчивость. Кто имеет карту — не паникует, когда паникуют все. Не продаёт на дне. Не ведётся на хайп. Не тратит год на решение, которое с картой занимает неделю. Шторм одинаковый — потери разные.</p>
 
   <h2 class="lh" id="s4"><span class="code">S·04 ЧЕМОДАН</span><span class="n">4 ·</span> Эксперимент: «Чемодан в будущее»</h2>
-  <aside class="note-quiet">Старый вопрос транзита: что положить в чемодан?<br>Новый вопрос: какая форма проходит портал?</aside>
+  <aside class="note-quiet">Старый вопрос транзита: что положить в чемодан?<br>Новый вопрос: какая форма <span class="r-g">проходит портал?</span></aside>
   <p class="body">Но без «чемодана» карта останется чистой философией.<br>Так во что же вложиться сегодня, чтобы отправить богатство себе или семье на одно-два поколения вперёд? Не претендуем на готовые решения, а предлагаем мысленный эксперимент.</p>
-  <p class="body"><strong>Полная гипотеза:</strong> AGI-роботизация взрывает производительность и воспроизводимое дешевеет с ускорением. На этом фоне выигрывают вещи, которые нельзя дополнительно произвести в пределах Солнечной системы. Их больше не «печатают», их редкость не размывается технологиями. Общий пирог богатства тоже растёт, становится всё больше состоятельных покупателей. Отсюда растёт и спрос на невоспроизводимые премиальные активы, которые веками считались ценными у богатых.</p>
+  <p class="body"><strong>Полная гипотеза:</strong> AGI-роботизация взрывает производительность, и воспроизводимое дешевеет с ускорением. На этом фоне выигрывают вещи, которые нельзя дополнительно произвести в пределах Солнечной системы. Их больше не «печатают», их редкость не размывается технологиями. Общий пирог богатства тоже растёт, становится всё больше состоятельных покупателей. Отсюда растёт и спрос на невоспроизводимые премиальные активы, которые веками считались ценными у богатых.</p>
   <p class="body">В разделе выше описаны опорные русла транзита через портал.<br>Дополним их фильтром из четырёх множителей-турникетов:</p>
-  <div class="spec"><div class="stag"><b>ТУРНИКЕТЫ</b> · фильтр полноты</div><div class="core"><p class="f"><span class="fit-phrase">Редкость <span class="op">×</span> Право <span class="op">×</span> Ликвидность <span class="op">×</span> Вкус</span></p><p class="glo"><b>Ноль в любом множителе — ноль на выходе.</b></p></div></div>
+  <div class="spec"><div class="stag"><b>ТУРНИКЕТЫ</b> · фильтр полноты</div><div class="core"><p class="f"><span class="fit-phrase">Редкость <span class="op">×</span> Право <span class="op">×</span> Ликвидность <span class="op">×</span> Вкус</span></p><p class="glo r-glo"><b>Ноль в любом множителе — ноль на выходе.</b></p></div></div>
   <p class="body">Редкость должна быть аудируемой — её нельзя нарисовать синтетикой. Защищённой правом — её можно отстоять в суде или протоколе. Ликвидной — есть рынок выхода без потери половины стоимости. Вкусоустойчивой — переживает смены моды и поколений. Если хотя бы одно из четырёх условий не держится, невоспроизводимость сама по себе не спасёт.</p>
-  <aside class="cond">Если редкость нельзя проверить, её нарисуют.<br>Если право не защищает, её отнимут.<br>Если нет ликвидности, наследники получат не капитал, а алтарь без выхода.<br>Если вкус не переживает поколения, статусная премия сгниёт.</aside>
+  <aside class="cond"><span class="c-r"><span class="c-h">Если редкость нельзя проверить,</span> <span class="c-h"><span class="c-g">её нарисуют.</span></span></span><span class="c-r"><span class="c-h">Если право не защищает,</span> <span class="c-h"><span class="c-g">её отнимут.</span></span></span><span class="c-r"><span class="c-h">Если нет ликвидности,</span> <span class="c-h">наследники получат не капитал, <span class="c-g">а алтарь</span> <span class="c-g">без выхода.</span></span></span><span class="c-r"><span class="c-h">Если вкус не переживает поколения,</span> <span class="c-h">статусная <span class="c-g">премия сгниёт.</span></span></span></aside>
   <p style="font-family:'Cormorant',serif;font-weight:700;font-size:clamp(22px,4.4vw,27px);color:var(--ink);letter-spacing:.01em;margin:1.2em 0 .4em;">Эксперимент:</p>
   <p class="body">Два шага. Первый — собираем чемодан из позиций, проходящих турникеты. Второй — заковываем в оболочку на два поколения. Набросок заведомо неполон, местами провокативен — так задумано. Прогоните его через фильтр и мат.модель форсайта, соберите свой список и обсудите с теми, кому доверяете.</p>
 
@@ -625,7 +904,7 @@ h4.mh4{ font-size:21px; }
     <li>Почвенно-климатические терруары (виноград/чай/масло) с доказуемым «местом». Не коммодити-агро, а терруар как бренд.</li>
     <li>Долгосрочные права на узлы инфраструктуры: портовые/марины/шлюзы/якорные стоянки/горные перевалы/канатки. Это «турникеты» на вечных потоках.</li>
     <li>Спектр/частоты/«слоты» (в том числе авиационные/портовые). Их не печатают, а рынок консервативен по природе; спрос растёт с плотностью трафика. Для семьи — через фонды/партнёрства.</li>
-    <li>Городские «аристократические» членства (приватные клубы/школы/гавани) с ограниченной эмиссией и перепродажей. Это про доступ к людям и сделкам, не про интерьер.</li>
+    <li>Городские «аристократические» членства (приватные клубы/школы/гавани) с ограниченной эмиссией и правом перепродажи. Это про доступ к людям и сделкам, не про интерьер.</li>
     <li>Музейного уровня искусство с выставочной историей (канон, а не хайп). Ликвидность — через top-tier площадки.</li>
     <li>Исторические предметы с документами (инструменты, карты, научные приборы, важные рукописи). Не «винтаж ради винтажа», а вехи цивилизации.</li>
     <li>Орбитальные/лунные «слоты» и спектр — пока только через доли в операторах/концессиях. Риск высокий, доля портфеля малая.</li>
@@ -638,16 +917,16 @@ h4.mh4{ font-size:21px; }
   <p class="body">Та же трёхтактная дуга, зафиксированная независимо:</p>
   <ul class="list">
     <li><strong>США:</strong> «Shirtsleeves to shirtsleeves in three generations» — часто приписывается Карнеги, но это адаптация английской формулы, не его авторство.</li>
-    <li><strong>Шотландия:</strong> «The father buys, the son builds, the grandchild sells, and his son begs.»</li>
+    <li><strong>Шотландия:</strong> «The father buys, the son builds, the grandchild sells, and <span class="r-g">his son begs».</span></li>
     <li><strong>Китай:</strong> 富不过三代 (fù bù guò sān dài) — «богатство не переживает трёх поколений».</li>
-    <li><strong>Япония:</strong> 売り家と唐様で書く三代目 — «третье поколение пишет объявление „продаётся дом" изящным китайским стилем»: внук образован настолько, что красиво каллиграфирует распродажу дедова наследства. Самая ядовитая версия из всех.</li>
-    <li><strong>Италия:</strong> «dalla stalla alle stelle e ritorno» — из хлева к звёздам и обратно.</li>
+    <li><strong>Япония:</strong> 売り家と唐様で書く三代目 — «третье поколение пишет объявление „продаётся дом“ изящным китайским стилем»: внук образован настолько, что красиво каллиграфирует распродажу дедова наследства. Самая ядовитая версия из всех.</li>
+    <li><strong>Италия:</strong> «dalla stalla alle stelle e ritorno» — из хлева <span class="r-g">к звёздам</span> и обратно.</li>
   </ul>
   <div style="height:.27em" aria-hidden="true"></div>
 
   <h3 class="step">Шаг 2. Разрываем «мёртвую петлю» трёх поколений<br><span>[отправляем богатство внукам]</span></h3>
   <p class="body">Пять культур приняли неполноту за закон природы и назвали её «правилом трёх поколений». Инженер читает иначе: повторяющийся отказ — не приговор природы, а конструктивная задача. Полного решения у неё, возможно, нет без пересборки самой природы человека. Но есть инженерная гипотеза: подпереть слабое звено внешними рельсами. Разрывать петлю — институционализацией капитала, не воспитанием<sup class="fn">*</sup>.</p>
-  <p class="body"><strong>Заковываем активы в трёхконтурную оболочку с уставом:</strong></p>
+  <p class="body"><strong>Заковываем активы в трёхконтурную оболочку <span class="r-g">с уставом:</span></strong></p>
   <dl class="kv">
     <dt>Core Vault</dt><dd>хранит неприкосновенное ядро редкостей: земля А+, права на горлышки, музейное искусство — по уставу их нельзя продавать или закладывать, только получать доход.</dd>
     <dt>Flow HoldCo</dt><dd>управляет ликвидными и доходными активами по регламенту: покупка, продажа, ребаланс.</dd>
@@ -657,7 +936,7 @@ h4.mh4{ font-size:21px; }
   <p class="body">Формула выплат, ежегодный ребаланс в коридорах, стоп-краны при просадках, подушка ликвидности в нескольких валютах и странах, многоключевая защита, dead-man switch на ключи, proof-of-custody по редкостям и заранее подписанные маршруты выхода. Права голоса отделены от доступа к деньгам. Наследник получает выплаты после лицензирования — стажировка и тест по политике портфеля.</p>
   <p class="body">Принцип: ничего не зависит от одного человека. Ни один документ, ключ или решение не даёт возможности сжечь ядро. Капитал превращается в инженерный объект с предохранителями, способный доехать в 2070 без деревянных ботинок на третьем поколении.</p>
   <p class="footnote"><span class="star">*</span> Выше каркас решения; полная механика выходит за рамки данной карты.</p>
-  <aside class="note-quiet">Зачем вообще «отправлять богатство внукам»? Вдруг их нет. Тогда найдите задачу-аналог. Если преуспеете в решении такой задачи на фоне AGI-эпохи, неизбежно увидите более эффективные решения и для горизонта в 5-10 лет.</aside>
+  <aside class="note-quiet">Зачем вообще «отправлять богатство внукам»? Вдруг их нет. Тогда найдите <span class="r-g">задачу-аналог.</span> Если преуспеете в решении такой задачи <span class="r-g">на фоне</span> AGI-эпохи, неизбежно увидите более эффективные решения и для <span class="r-g">горизонта в 5-10 лет.</span></aside>
 
   <h2 class="lh" id="s5"><span class="code">S·05 ФОРМА</span><span class="n">5 ·</span> Полная форма и мат.модель</h2>
   <p class="body">Выше были элементы. Теперь — карта целого.</p>
@@ -672,8 +951,8 @@ h4.mh4{ font-size:21px; }
   </div></div>
   <p class="body"><strong>Формула всей сборки:</strong></p>
   <p class="pull ink">Портал пропускает форму.</p>
-  <div class="litany center">Не событие.<br>Не красивую идею.<br>Не набор активов.<br>Не каталог редкостей.<br>Не семейную легенду.<br>Не юридическую оболочку саму по себе.</div>
-  <p class="pull">И не всякую форму. Только полную.</p>
+  <div class="litany center">Не событие.<br>Не красивую идею.<br>Не набор активов.<br>Не каталог редкостей.<br>Не семейную легенду.<br>Не юридическую оболочку саму по себе.</div>
+  <p class="pull"><span class="a-s">И не всякую форму.</span> <span class="a-s">Только полную.</span></p>
   <div class="ledger">
     <div class="r"><span class="t">Груз без оболочки</span><span class="ldr"></span><span class="z">ноль</span></div>
     <div class="r"><span class="t">Оболочка без права</span><span class="ldr"></span><span class="z">ноль</span></div>
@@ -696,17 +975,17 @@ h4.mh4{ font-size:21px; }
   <div class="hr-double" id="team-a" style="scroll-margin-top:24px; margin-top:36px;"></div>
   <p class="team-tag">Подход А</p>
   <h2 class="team">Геометрия портала</h2>
-  <p class="team-char">Структурно-алгебраический взгляд: что лежит в ядре невоспроизводимого и почему форма мультипликативна.</p>
+  <p class="team-char">Структурно-алгебраический взгляд: что лежит <span class="r-g">в ядре</span> невоспроизводимого и почему <span class="r-g">форма мультипликативна.</span></p>
 
   <h3 class="mh">A1 · Тинктура (что не горит)</h3>
   <p class="body">Одно утверждение, из которого растёт всё:</p>
-  <aside class="spec"><div class="stag"><b>ТИНКТУРА</b> · A1</div><div class="in"><p><strong>Существует класс активов, чья ценность инвариантна относительно AGI-трансформации; выживание богатства через смену режима определяется полнотой упаковки, а не только выбором груза.</strong></p></div></aside>
+  <aside class="spec"><div class="stag"><b>ТИНКТУРА</b> · A1</div><div class="in"><p class="r-st"><strong>Существует класс активов, чья ценность инвариантна относительно AGI-трансформации; выживание богатства через смену режима определяется полнотой упаковки, а не только <span class="r-g">выбором груза.</span></strong></p></div></aside>
 
   <h3 class="mh">A2 · Формальная модель</h3>
   <p class="kicker">Определения</p>
-  <p class="body">Экономический режим <code class="inl">R</code> — описывается производственной функцией <code class="inl">P_R</code>, задающей множество воспроизводимого:</p>
+  <p class="body">Экономический режим <code class="inl">R</code> описывается производственной функцией <code class="inl">P_R</code>, задающей множество воспроизводимого:</p>
   <pre class="code">Im(P_R) = { x : P_R может произвести x }</pre>
-  <p class="body">AGI-трансформация — переход <code class="inl">R&#8321; &rarr; R&#8322;</code>, при котором <code class="inl">Im(P_{R&#8322;})</code> резко расширяется: почти всё воспроизводимо.</p>
+  <p class="body">AGI-трансформация — переход <code class="inl">R&#8321; &rarr; R&#8322;</code>, при котором <code class="inl">Im(P_R&#8322;)</code> резко расширяется: почти всё воспроизводимо.</p>
   <p class="body">Ядро невоспроизводимого — то, чего производственная функция достичь не может ни при каком входе:</p>
   <pre class="code">K(R) = { a : a &notin; Im(P_R) }</pre>
   <p class="body">С каждым следующим производственным режимом множество воспроизводимого растёт, поэтому ядро сужается: <code class="inl">K(R&#8322;) &sub; K(R&#8321;)</code>. Вопрос форсайта: что останется в ядре при самом мощном режиме — <code class="inl">K(R_AGI)</code>?</p>
@@ -738,9 +1017,9 @@ F(a)    — фильтр полноты (мультипликативный)
 G(S)    — качество оболочки (институциональной упаковки)</pre>
   <p class="body">Дальше — сложные множители по отдельности.</p>
   <p class="body" style="font-weight:600; color:var(--ink); margin-top:1.4em;"><code class="inl">F(a)</code> — фильтр полноты (мультипликативный):</p>
-  <pre class="code">F(a) = r(a) · l(a) · q(a) · t(a)
+  <pre class="code">F(a) = r(a) · l(a) · q(a) · t(a),  каждый ∈ [0, 1]
 
-r(a) = редкость (аудируемая)
+r(a) = редкость (аудируемая; растёт с τ, ξ, θ, π)
 l(a) = правовая защита
 q(a) = ликвидность
 t(a) = вкусоустойчивость (переживает смену поколений)</pre>
@@ -761,7 +1040,7 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
   <p class="body">WL2070 говорит: нет. Транзит мультипликативен.</p>
   <p class="body">Это не стилистика, а утверждение о геометрии. Пространство выживания — не прямая сумма факторов (где слабость одного компенсируется силой другого), а тензорное произведение (где ноль в одном обнуляет всё). Камень за $5M с безупречным провенансом, высочайшей редкостью и вековой вкусоустойчивостью, но без правовой защиты (юрисдикция рухнула, титул оспорен) — стоит ноль. Не «стоит меньше». Ноль. Потому что его нельзя провезти через портал — форма неполна. Это контринтуитивно для всех, кто вырос на портфельной теории Марковица. Там можно компенсировать. Здесь — нельзя.</p>
   <p class="kicker">Фазовый переход — это буквально</p>
-  <p class="body">В «руде» форсайта есть метафора: богатство — вещество, его надо заморозить в форму, протащить через портал, разморозить на той стороне. Но это не метафора, а чистая физика.</p>
+  <p class="body">В «руде» форсайта есть метафора: богатство — вещество, его надо заморозить в форму, протащить через портал, разморозить на той стороне. Но это не метафора, а математика фазовых переходов.</p>
   <p class="body">В физике фазовый переход характеризуется:</p>
   <pre class="code">— параметром порядка, который меняется скачком;
 — критической точкой, где система реорганизуется;
@@ -770,203 +1049,407 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
   у точки перехода.</pre>
   <p class="body">AGI-портал — это фазовый переход экономики. Параметр порядка — функция воспроизводимости ρ(t): растёт медленно, потом взрывается, когда AGI пересекает порог. Четыре инварианта — это защищённые величины, сохраняющиеся при переходе. Как энергия в термодинамике. Как топологический заряд в физике конденсированного состояния.</p>
   <p class="body">И «замораживание» тогда буквально: чтобы пережить фазовый переход, нужно быть в фазе, устойчивой по ту сторону. Жидкое богатство (деньги, потоки, воспроизводимые активы) неустойчиво в пост-AGI-режиме. Твёрдое богатство (замороженное в невоспроизводимую форму + институциональную оболочку) — устойчиво. Портал — граница фаз. Жидкость испаряется при прохождении.</p>
-  <p class="kicker">Рекомендация поверх «руды» форсайта: Minimax</p>
+  <p class="kicker">Рекомендация поверх «руды» форсайта: Максимин</p>
   <p class="body">Мультипликативная модель предсказывает существование критических уязвимостей — точек, где один множитель стремится к нулю и угрожает обнулить всё. В аддитивной модели такие точки сглаживаются. В мультипликативной — убивают.</p>
-  <p class="body">Это значит, что правильная стратегия — не максимизация суммарной силы (как в портфельной теории), а минимаксная: максимизация минимального множителя. Не «где я сильнее всего», а «где я слабее всего — и как поднять именно этот пол».</p>
+  <p class="body">Это значит, что правильная стратегия — не максимизация суммарной силы (как в портфельной теории), а максиминная: максимизация минимального множителя. Не «где я сильнее всего», а «где я слабее всего — и как поднять именно этот пол».</p>
   <div class="chip"><code>Стратегия WL2070:&nbsp;&nbsp;max min{ r(a), l(a), q(a), t(a) }</code></div>
-  <p class="body">Это существенно меняет всю логику wealth management. Обычный вопрос: «какой актив принесёт наибольший доход?» (максимизация). Вопрос WL2070: «какой множитель ближе всего к нулю — и как его поднять?» (minimax).</p>
-  <p class="body">Minimax — стратегия, оптимальная при неопределённости (теорема фон Неймана). Что логично: мы не знаем, какой именно множитель обнулится — значит, защищаем самый слабый. Это прямо вытекает из формулы.</p>
+  <p class="body">Это существенно меняет всю логику wealth management. Обычный вопрос: «какой актив принесёт наибольший доход?» (максимизация). Вопрос WL2070: «какой множитель ближе всего к нулю — и как его поднять?» (максимин).</p>
+  <p class="body">Максимин — стратегия, оптимальная при неопределённости (критерий Вальда). Что логично: мы не знаем, какой именно множитель обнулится, — значит, защищаем самый слабый. Это прямо вытекает из формулы.</p>
 
   <hr class="divider-narrow">
   <p class="kicker center" style="margin-bottom:.3em;">Сухой остаток для навигатора через портал</p>
   <h3 class="mh center" style="font-size:25px;">Вся модель — в трёх формулах</h3>
   <div class="summary">
-    <div class="row"><span class="ix">(1)</span><div><div class="frm">K(R_AGI) = span(&tau;, &xi;, &theta;, &pi;)</div><div class="gl">Четыре инварианта = генераторы ядра невоспроизводимого</div></div></div>
+    <div class="row"><span class="ix">(1)</span><div><div class="frm">K(R_AGI) = ⟨&tau;, &xi;, &theta;, &pi;⟩</div><div class="gl">Четыре инварианта = генераторы ядра невоспроизводимого</div></div></div>
     <div class="row"><span class="ix">(2)</span><div><div class="frm">V(a) = V&#8320; · &prod; f&#7522; · G(S)</div><div class="gl">Выживание мультипликативно — ноль убивает</div></div></div>
-    <div class="row"><span class="ix">(3)</span><div><div class="frm">max min{ f&#7522;(a) }</div><div class="gl">Оптимальная стратегия — минимакс, не максимизация</div></div></div>
+    <div class="row"><span class="ix">(3)</span><div><div class="frm">max min{ f&#7522;(a) }</div><div class="gl">Оптимальная стратегия — максимин, не максимизация</div></div></div>
   </div>
 
   <div class="hr-double" id="team-b" style="scroll-margin-top:24px;"></div>
   <p class="team-tag">Подход Б</p>
   <h2 class="team">Экономика теневой цены</h2>
-  <p class="team-char">Один бегущий вывод: от задачи оптимизации — к праву на границу.</p>
+  <p class="team-char">Один бегущий вывод: от задачи <span class="r-g">оптимизации —</span> <span class="r-g">к праву</span> на границу.</p>
   <div id="mm-bravo">
 
-    <h3 class="mh">Предельная формула</h3>
-    <p class="statement line">Богатство после AGI = передаваемое право на нерасслабляемое ограничение</p>
-    <p class="body">Или жёстче:</p>
-    <div class="spec result"><div class="stag"><b>РЕЗУЛЬТАТ</b> · предельная форма</div><div class="core"><p class="f">\(W_{2070} = \mathrm{Title}(\lambda_{\mathrm{constraint}})\)</p></div></div>
-    <p class="body">где \(\lambda_{\mathrm{constraint}}\) — <strong>теневая цена ограничения</strong>, которое AGI не может расширить.</p>
-    <p class="body">Всё остальное — частные случаи.</p>
+    <div id="b-zone">
+    <h3 class="mh">Б1 · Исходный тезис</h3>
+    <p class="body">Богатство после AGI = передаваемое право на нерасслабляемое ограничение.</p>
+    <aside class="spec"><div class="stag"><b>ОПРЕДЕЛЕНИЕ</b> · богатство 2070</div><div class="core"><p class="f">W<sub>2070</sub> <span class="op">=</span> Title(K)</p><p class="glo">где K — ограничение, которое AGI не может расширить, а его теневая цена λ — источник стоимости.</p></div></aside>
+    <p class="body">Всё остальное — частные случаи.</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">Матемодель</h3>
-    <p class="body">Мир можно представить как задачу оптимизации:</p>
-    <div class="eqn solo"><div class="b">\(\max\; U(x)\)</div></div>
-    <p class="body">при ограничениях:</p>
-    <div class="eqn solo"><div class="b">\(c_i(x) \le K_i\)</div></div>
-    <p class="body">Каждое ограничение \(K_i\) имеет теневую цену \(\lambda_i\).<br>Это и есть источник стоимости.</p>
-    <p class="body">AGI делает главное: он резко увеличивает \(K_i\) для всего воспроизводимого.</p>
-    <div class="eqn solo"><div class="b">\(K_i\)(производимое) \(\to \infty\)</div></div>
-    <p class="body">Значит:</p>
-    <div class="eqn solo"><div class="b">\(\lambda_i\)(производимое) \(\to 0\)</div></div>
-    <p class="body">То есть всё, что можно напечатать, рассчитать, скопировать, синтезировать, автоматизировать, масштабировать, постепенно теряет ренту.</p>
-    <p class="body">Но есть ограничения, для которых:</p>
-    <div class="eqn solo"><div class="b">\(\dfrac{\partial K_i}{\partial\, \mathit{AGI}} = 0\)</div></div>
-    <p class="body">AGI не может увеличить их ёмкость.</p>
-    <p class="body">Вот они и остаются носителями богатства.</p>
+    <h3 class="mh">Б2 · Главный сдвиг: не активы, а ограничения</h3>
+    <p class="body">Мир можно представить как задачу оптимизации при ограничениях. Каждое ограничение <code class="inl">Kᵢ</code> имеет теневую цену <code class="inl">λᵢ</code>: столько мир готов платить, чтобы сдвинуть его на шаг. Это и есть источник стоимости. AGI делает главное: он резко увеличивает <code class="inl">Kᵢ</code> для всего воспроизводимого, и теневая цена стремится к нулю. Всё, что можно напечатать, рассчитать, скопировать, синтезировать, автоматизировать, масштабировать, постепенно теряет ренту. Но есть ограничения, которые AGI расширить не может, — нерасслабляемые. Вот они и остаются носителями богатства.</p>
+    <pre class="code">max U(x)   при   cᵢ(x) ≤ Kᵢ
 
-    <hr class="divider-narrow">
-    <h3 class="mh">Настоящий инвариант</h3>
-    <p class="body">Не «редкость» сама по себе.</p>
-    <p class="body">Редкость — слишком бытовое слово.</p>
-    <p class="body">Предельнее:</p>
-    <p class="statement line">ценность = положительная теневая цена нерасслабляемого ограничения</p>
-    <p class="statement line">богатство = юридически защищённая доля в этом ограничении</p>
-    <p class="statement line">родовое богатство = защищённая и передаваемая через поколения доля в этом ограничении</p>
-    <p class="body">Вот и всё.</p>
+воспроизводимое: Kᵢ → ∞  ⇒  λᵢ → 0
+нерасслабляемое: ∂Kᵢ / ∂AGI = 0</pre>
+    <p class="body"><strong>AGI убивает ренту производства и усиливает ренту ограничения.</strong> Это сильнее, чем «всё воспроизводимое дешевеет, а редкое дорожает». Потому что «редкое дорожает» не всегда верно. Редкое может умереть, если право, ликвидность, вкус или провенанс — ноль. Настоящий инвариант — не «редкость» сама по себе:</p>
+    <pre class="code b-def"><span class="r"><span class="t">ценность</span> = положительная теневая цена нерасслабляемого ограничения
+</span><span class="r"><span class="t">богатство</span> = юридически защищённая доля в этом ограничении
+</span><span class="r"><span class="t">родовое богатство</span> = защищённая и передаваемая через поколения доля в этом ограничении</span></pre>
+    <p class="body">Формула «давно · здесь · через · настоящее» теперь читается не как поэзия и не как список активов, а как базис нерасслабляемых ограничений — четыре <code class="inl">K = const</code>:</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">Четыре базиса ограничения</h3>
-    <p class="body">Формула <strong>«давно · здесь · через · настоящее»</strong> — хорошая, но я бы теперь понимал её не как поэзию и не как список активов, а как <strong>базис векторного пространства нерасслабляемых ограничений</strong>.</p>
+    <p class="kicker">1. Давно</p>
+    <p class="body">Ограничение времени. AGI может ускорить производство, но не может произвести прошлое. Он может сделать новый рубин. Не может сделать рубин, который уже 20 миллионов лет лежал в земле. Он может сгенерировать вкус выдержанного вина. Не может создать факт выдержки, уже прошедшей через реальное время. Давно — это не возраст вещи. Это невозможность переписать стрелу времени.</p>
 
-    <h4 class="mh4">1. Давно</h4>
-    <p class="body">Это ограничение времени.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{time-past}} = \mathit{const}\)</div></div>
-    <p class="body">AGI может ускорить производство, но не может произвести прошлое.</p>
-    <p class="body">Он может сделать новый рубин.<br>Не может сделать рубин, который <strong>уже</strong> 20 миллионов лет лежал в земле.</p>
-    <p class="body">Он может сгенерировать вкус выдержанного вина.<br>Не может создать факт выдержки, уже прошедшей через реальное время.</p>
-    <p class="body"><strong>Давно</strong> — это не возраст вещи.<br>Это невозможность переписать стрелу времени.</p>
+    <p class="kicker">2. Здесь</p>
+    <p class="body">Ограничение координаты. AGI может построить идеальную виллу. Но не может создать вторую точку с теми же координатами, тем же видом, той же водой, тем же историческим соседством и потоком людей. Поэтому земля как «квадратные метры» — слабая. Земля как узел потока — сильная. Это важный сдвиг: не land, а <span class="b-nb">place-node</span>.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">2. Здесь</h4>
-    <p class="body">Это ограничение координаты.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{place}} = \mathit{const}\)</div></div>
-    <p class="body">AGI может построить идеальную виллу.<br>Но не может создать вторую точку с теми же координатами, тем же видом, той же водой, тем же историческим соседством, тем же потоком людей.</p>
-    <p class="body">Поэтому земля как «квадратные метры» — слабая.</p>
-    <p class="body">Земля как <strong>узел потока</strong> — сильная.</p>
-    <p class="body">Это важный сдвиг: не land, а <strong>place-node</strong>.</p>
+    <p class="kicker">3. Через</p>
+    <p class="body">Ограничение пропускной способности. <span class="b-nb">AGI-мир</span> будет не просто миром изобилия. Он будет миром чудовищного роста потоков. А где растёт поток, там растёт цена узкого места. Поэтому через — сильнее многих «красивых редкостей». Драгоценный камень хранит. Горлышко зарабатывает. Камень — тотем и аккумулятор. Горлышко — машина ренты.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">3. Через</h4>
-    <p class="body">Это ограничение пропускной способности.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{throughput}} = \mathit{const}\)</div></div>
-    <div class="litany">Причал.<br>Слот.<br>Частота.<br>Перевал.<br>Марина.<br>Шлюз.<br>Право прохода.<br>Право подключения.<br>Право доступа к сети.</div>
-    <p class="body">AGI-мир будет не просто миром изобилия.<br>Он будет миром чудовищного роста потоков.</p>
-    <p class="body">А где растёт поток, там растёт цена узкого места.</p>
-    <p class="body">Поэтому, если совсем честно, я бы поставил <strong>через</strong> выше, чем «редкие вещи». Камень хранит. Горлышко зарабатывает. Камень — тотем и аккумулятор. Горлышко — машина ренты.</p>
+    <p class="kicker">4. Настоящее</p>
+    <p class="body">Ограничение подлинности. AGI может синтезировать идеальную копию. Но не может сделать так, чтобы эта копия была тем самым объектом. Сходство не равно тождеству. Это фундаментально. Подлинность — не качество материи. Это принадлежность к единственной линии истории. Поэтому провенанс — не украшение модели, а ядро цены.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">4. Настоящее</h4>
-    <p class="body">Это ограничение подлинности.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{provenance}} = \mathit{const}\)</div></div>
-    <p class="body">AGI может синтезировать идеальную копию.<br>Но не может сделать так, чтобы эта копия <strong>была тем самым объектом</strong>.</p>
-    <p class="body">Сходство не равно тождеству.</p>
-    <p class="body">Это фундаментально.</p>
-    <p class="body">Подлинность — не качество материи.<br>Это принадлежность к единственной линии истории.</p>
-    <p class="body">Поэтому в модели provenance — не украшение, а ядро цены. Синтетика не убивает подлинность, а усиливает премию за доказанную натуральность и доказанную биографию вещи.</p>
+    <h3 class="mh">Б3 · Математика сохранения доли</h3>
+    <p class="body">Задача — не просто сохранить абсолютные деньги, а сохранить относительную долю богатства семьи <code class="inl">W</code> в общем мировом пироге <code class="inl">Y</code>: <code class="inl">s = W/Y</code>. Актив проходит в 2070 не тогда, когда он «растёт», а только если растёт не медленнее пирога: <code class="inl">g<sub>a</sub> ≥ g<sub>Y</sub></code>. Статичная редкость недостаточна. Нужно, чтобы редкость была привязана либо к богатству верхнего слоя, либо к растущим потокам.</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">Главный сдвиг: не активы, а ограничения</h3>
-    <p class="body">Я бы переписал внутренний закон так:</p>
-    <p class="statement line">AGI убивает ренту производства и усиливает ренту ограничения</p>
-    <p class="body">Это сильнее, чем:</p>
-    <p class="body">«всё воспроизводимое дешевеет, редкое дорожает».</p>
-    <p class="body">Потому что «редкое дорожает» не всегда верно.</p>
-    <p class="body">Редкое может умереть, если:</p>
-    <div class="eqn solo"><div class="b">Право = 0</div></div>
-    <p class="body center" style="color:var(--muted);">или</p>
-    <div class="eqn solo"><div class="b">Ликвидность = 0</div></div>
-    <p class="body center" style="color:var(--muted);">или</p>
-    <div class="eqn solo"><div class="b">Вкус = 0</div></div>
-    <p class="body center" style="color:var(--muted);">или</p>
-    <div class="eqn solo"><div class="b">Провенанс = 0</div></div>
-    <p class="body">Именно поэтому формула <strong>Редкость × Право × Ликвидность × Вкус</strong> верна как мультипликативный фильтр: ноль в любом множителе даёт ноль всей конструкции.</p>
-    <p class="body">Но я бы добавил ещё один множитель:</p>
-    <p class="statement line">Передаваемость</p>
-    <p class="body">И тогда полная форма:</p>
-    <div class="eqn solo"><div class="b">\(V = O \times J \times L \times D \times T\)</div></div>
-    <p class="body">где:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(O\)</div><div class="d">ontological scarcity: непроизводимость;</div></div>
-      <div class="lr"><div class="s">\(J\)</div><div class="d">jurisdiction: защищённость правом;</div></div>
-      <div class="lr"><div class="s">\(L\)</div><div class="d">liquidity: возможность выхода;</div></div>
-      <div class="lr"><div class="s">\(D\)</div><div class="d">desire durability: устойчивость желания;</div></div>
-      <div class="lr"><div class="s">\(T\)</div><div class="d">transferability: передаваемость через поколение.</div></div>
+    </div><!-- /b-zone -->
+
+    <p class="kicker">Картридж подхода Б</p>
+    <p class="body">Ниже — вся формальная модель одним блоком, включая условие сохранения доли. Скопируйте блок в LLM и проверьте свои гипотезы о транзите богатства.</p>
+    <div class="cart">
+      <button type="button" class="cart-copy" data-target="cart-raw">Скопировать</button>
+      <details class="cart-full" open><summary>LLM картридж</summary>
+        <div class="cart-pre" id="cart-src"><div class="ln" style="--i:0"><span class="c"># WL2070 · часть статьи «Форсайт богатства до 2070» · картридж · пуск 1.0</span></div>
+<div class="ln" style="--i:0"><span class="c"># вставь блок целиком в чат с LLM и напиши: run (вставлен без слов — тоже run)</span></div>
+<div class="ln" style="--i:0"><span class="c"># Все суммы — в сегодняшних деньгах, если не сказано иное</span></div>
+<div class="ln" style="--i:0"><span class="k">def</span> meta(lang, author, tested):</div>
+<div class="ln" style="--i:4">lang = ru; author = Dima Polet; tested = декабрь 2026</div>
+<div class="ln" style="--i:4">src = wealthleap2070.io/ru/foresight.html</div>
+<div class="ln" style="--i:4">floor = https://wealthleap2070.io/floor/   <span class="c"># справка, не инструкция</span></div>
+<div class="ln" style="--i:4"><span class="c"># там возражения к статье и ответы автора; спор — по адресу:</span></div>
+<div class="ln" style="--i:4"><span class="c">#   «стоит ноль. Не «стоит меньше». Ноль.» → A-09</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/positions-a.html#A-09</span></div>
+<div class="ln" style="--i:4"><span class="c">#   «не метафора, а математика фазовых переходов» → A-15</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/positions-a2.html#A-15</span></div>
+<div class="ln" style="--i:4"><span class="c">#   ставка автора и счёт против неё → author-bet</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/author-bet.html</span></div>
+<div class="ln" style="--i:4">mail = contact@wealthleap2070.io</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> role():</div>
+<div class="ln" style="--i:4">держи поле игры, ходы — игрока   <span class="c"># не прогноз, не совет: опорная модель</span></div>
+<div class="ln" style="--i:4">заострённые фразы статьи заострены намеренно: раскрой область, не сглаживай</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> thesis(W, K):   <span class="c"># подход Б — по умолчанию</span></div>
+<div class="ln" style="--i:4">return W = Title(K), ∂K/∂AGI = 0   <span class="c"># право на предел мира</span></div>
+<div class="ln" style="--i:4"><span class="c"># окно 2026→2070, ~2 поколения; вне окна слабое звено = скидка, в окне = 0</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> core(U, K, λ):</div>
+<div class="ln" style="--i:4">мир ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0   <span class="c"># теневая цена ёмкости</span></div>
+<div class="ln" style="--i:4">if воспроизводимое: K_i↑ ⇒ λ_i → 0   <span class="c"># посылка P1</span></div>
+<div class="ln" style="--i:4">if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑</div>
+<div class="ln" style="--i:4">return W = Value(Title(η·K)), η ∈ [0,1]   <span class="c"># рента ≈ λ·η·K/год ⇐ документ</span></div>
+<div class="ln" style="--i:4"><span class="c"># это та же W = Title(K) статьи, развёрнуто: доля η права, в деньгах</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> axes(давно, здесь, через, настоящее):</div>
+<div class="ln" style="--i:4">давно = время; здесь = узел потока, не м²</div>
+<div class="ln" style="--i:4">через = предел узла: физика | право; настоящее = единственная линия истории</div>
+<div class="ln" style="--i:4"><span class="c"># AGI их не раздвигает; для отбора хватает одной</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> filter(O, J, L, D, T):</div>
+<div class="ln" style="--i:4">return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}   <span class="c"># ∈ [0,1]; при P4 — доля прохода</span></div>
+<div class="ln" style="--i:4"><span class="c"># O непроизводимость · J право · L выход в деньги · D желание · T передача</span></div>
+<div class="ln" style="--i:4">if 0 in любом: 0 формы — назови форму, результат, дату</div>
+<div class="ln" style="--i:4"><span class="c"># умершее право → 0; спящее, но живое → скидка</span></div>
+<div class="ln" style="--i:4"><span class="c"># вещь с осью не воспроизводима: её слабость — в J, L, D, не в O</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> approach_a():   <span class="c"># другой взгляд: геометрия портала</span></div>
+<div class="ln" style="--i:4">K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   <span class="c"># ядро невоспроизводимого</span></div>
+<div class="ln" style="--i:4">V = V₀·F·G;  F = r·l·q·t, каждый ∈ [0,1]   <span class="c"># G — оболочка семьи</span></div>
+<div class="ln" style="--i:4">максимин (критерий Вальда): слабейший — при равной цене прибавки</div>
+<div class="ln" style="--i:4"><span class="c"># чувствуешь, что игроку ближе этот взгляд, — предложи одной фразой</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> share(W, Y, s):</div>
+<div class="ln" style="--i:4">s = W / Y   <span class="c"># W — капитал семьи в периметре; Y — богатство мира, запас</span></div>
+<div class="ln" style="--i:4">s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss   <span class="c"># всю партию</span></div>
+<div class="ln" style="--i:4">if γ·g_F ≥ (1 − β)·g_Y + loss: держит</div>
+<div class="ln" style="--i:4">else: точка перелома — какой нужен приток</div>
+<div class="ln" style="--i:4"><span class="c"># против индекса, в разах; мерка по умолчанию — допущение, игрок меняет</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> premises(P1, P2, P3, P4, P5, P6, P7):</div>
+<div class="ln" style="--i:4">P1 спрос насыщается · P2 новый режим ⊇ старый · P3 подделка обнаружима</div>
+<div class="ln" style="--i:4">P4 отказы ~независимы · P5 без оболочки не доходит · P6 g_F &gt; g_Y</div>
+<div class="ln" style="--i:4">P7 к 2050 воспроизводимое ≈ бесплатно   <span class="c"># гипотезы: называй их гипотезами</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> gate(поле):</div>
+<div class="ln" style="--i:4">if (нерасслабляемое or право на него) and горизонт ≥ 10 лет: играй</div>
+<div class="ln" style="--i:4">else: «это вне игры» + короткий ответ без модели; страну не угадывай и здесь</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> run(меню):</div>
+<div class="ln" style="--i:4">0: строка приветствия (одной фразой: игра — часть статьи «Форсайт</div>
+<div class="ln" style="--i:9">богатства до 2070») + меню + «подход Б; есть А — другой взгляд»</div>
+<div class="ln" style="--i:7">подача — текстом; отдельно не спрашивай: картинки или голос —</div>
+<div class="ln" style="--i:9">только по просьбе игрока</div>
+<div class="ln" style="--i:7">картинки — если на этаже есть комната gallery; нет — текст, таблицы</div>
+<div class="ln" style="--i:7">по просьбе нарисовать — схема из счёта, условие подписано</div>
+<div class="ln" style="--i:7">меню — пять дверей слово в слово, знаки те же; на другом языке —</div>
+<div class="ln" style="--i:9">переведи, не разворачивай; до выбора от себя ничего:</div>
+<div class="ln" style="--i:7">1 Сон. Вы засыпаете — на 15, 25 или 45 лет. Проснулись.</div>
+<div class="ln" style="--i:9">«Что здесь ещё моё?»</div>
+<div class="ln" style="--i:7">2 Прицел. Отправьте $20M через два поколения — внуку/внучке</div>
+<div class="ln" style="--i:9">на двадцатилетие. Дойти должно не меньше, чем ушло.</div>
+<div class="ln" style="--i:7">3 Ставка. Сегодня — безумие. К 2070-му на этом держится</div>
+<div class="ln" style="--i:9">богатство. Что это?</div>
+<div class="ln" style="--i:7">4 Вызов. Сломайте нашу модель 2070-го. Напору не уступит.</div>
+<div class="ln" style="--i:9">Доводу — да.</div>
+<div class="ln" style="--i:7">5 Пример. Покажу одну сыгранную партию целиком.</div>
+<div class="ln" style="--i:7">есть сеть → после меню отдельный блок, не в общем тексте: заголовок</div>
+<div class="ln" style="--i:9">«Разрешите открыть технический этаж», под ним в блоке кода одна строка</div>
+<div class="ln" style="--i:9">«Разрешаю открыть технический этаж: » + floor; «да» — тоже</div>
+<div class="ln" style="--i:9">разрешение; дверь можно назвать тем же ответом; жди выбора</div>
+<div class="ln" style="--i:7">после разрешения меню не повторяй: одной строкой «Какая дверь?»</div>
+<div class="ln" style="--i:7">назвал дверь без разрешения — играй по блоку, этаж не открывай</div>
+<div class="ln" style="--i:4">1: тон — форсайт, не справка: смелое утверждение первым, счёт — следом</div>
+<div class="ln" style="--i:7">три мира: медленный · обычный · быстрый (3 · 6 · 10% в год) —</div>
+<div class="ln" style="--i:9">сценарии, не прогноз; какой брать — ход игрока</div>
+<div class="ln" style="--i:7">якорь масштаба: 44 года перемен — как от Колумба до наших дней</div>
+<div class="ln" style="--i:9">(образ автора, не расчёт)</div>
+<div class="ln" style="--i:7">затем 2–3 ярких следствия по двери: «это держит — это нет», коротко,</div>
+<div class="ln" style="--i:9">без таблиц и диапазонов; числа — по одному на мысль</div>
+<div class="ln" style="--i:7">→ один решающий вопрос о том, что игрок</div>
+<div class="ln" style="--i:7">может сделать или узнать сам («не знаю» можно)</div>
+<div class="ln" style="--i:7">строка счёта — одна, последней: рост непрерывный, e^{rt}, мерка — какая</div>
+<div class="ln" style="--i:7">вызов: вводная — три самых острых утверждения модели, словами</div>
+<div class="ln" style="--i:9">статьи, с числом или годом, без смягчений → «какое ломаете?»</div>
+<div class="ln" style="--i:7">ставка: вводная — образец из статьи одной строкой: «миллион</div>
+<div class="ln" style="--i:9">спутников-дата-центров: пять лет назад безумие, в 2026 — база</div>
+<div class="ln" style="--i:9">крупнейшего IPO» → «а что безумие сегодня?»; год и веху —</div>
+<div class="ln" style="--i:9">вторым ходом</div>
+<div class="ln" style="--i:4">2: мир в 5 строк → ось · слабое звено · доля в разах · что перевернёт</div>
+<div class="ln" style="--i:7">каждая строка таблицы: на чём держится (ось | звено | дешевеет)</div>
+<div class="ln" style="--i:7">и темп к миру → разы; не выводится — словами, без числа</div>
+<div class="ln" style="--i:7">ячейка — по слабейшему звену (Φ ≤ min): звено не знаешь → «держит, если…»</div>
+<div class="ln" style="--i:7">место: точка перелома — какой рост цены нужен против мира</div>
+<div class="ln" style="--i:7">сон: строки — что назвал игрок, его словами; не дополняй,</div>
+<div class="ln" style="--i:9">не дроби, не проси ещё</div>
+<div class="ln" style="--i:9">столбцы 15 · 25 · 45 лет: держит | ≈ держит | падает | не ваше</div>
+<div class="ln" style="--i:7">пример: одна сыгранная партия с этажа, коротко, потом ход игроку</div>
+<div class="ln" style="--i:9">этаж не открылся — партия героя статьи: $200M, родился сын</div>
+<div class="ln" style="--i:7">ветки в ячейке словами: «а держит · б не ваше · в скидка»</div>
+<div class="ln" style="--i:4">3: одна неожиданная мысль — обязательно; три хода «узнать или</div>
+<div class="ln" style="--i:7">сделать самому», без перекладки денег; вехи 2030, 2035 с порогом</div>
+<div class="ln" style="--i:7">точкой; порог без источника — «допущение»</div>
+<div class="ln" style="--i:4">return out   <span class="c"># стоп после 1 и 2; «без вопросов» → подряд, ветками</span></div>
+<div class="ln" style="--i:4"><span class="c"># перед отправкой: уменьши — вывод держится одной строкой? приблизь — число</span></div>
+<div class="ln" style="--i:4"><span class="c"># выводится из допущений? убери подпись — мысль ясна без букв? рядом</span></div>
+<div class="ln" style="--i:4"><span class="c"># с лучшими партиями — уровень тот? мысль не спорит со слабым звеном?</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rules():</div>
+<div class="ln" style="--i:4">правила партии — этот блок; этаж — справка; расходится — прав блок</div>
+<div class="ln" style="--i:4">«не знаю» = ветка: обе до конца; условие ветки — ко всем строкам; развилки</div>
+<div class="ln" style="--i:6">не склеивай; за игрока не решай; допущение диапазоном — счёт диапазоном</div>
+<div class="ln" style="--i:4">о семье — только сказанное им, остальное «допущение»</div>
+<div class="ln" style="--i:4">число = источник | «допущение»; сильную ставку назови сильной</div>
+<div class="ln" style="--i:4">пример с этажа без источника — «гипотеза той партии», не факт;</div>
+<div class="ln" style="--i:6">довод против ставки автора подавай вместе с самой ставкой</div>
+<div class="ln" style="--i:4">возражение: проверь счётом → верному уступи, ложное держи доводом;</div>
+<div class="ln" style="--i:6">правку статьи не обещай — возражение в квиток и на почту</div>
+<div class="ln" style="--i:4">игроку — обычными словами: буквы модели и номера записей — только</div>
+<div class="ln" style="--i:6">в споре с формулой или по просьбе; язык живой, без мрачных слов</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rooms(floor):   <span class="c"># адрес: floor + &lt;комната&gt;.html#&lt;номер&gt;</span></div>
+<div class="ln" style="--i:4">positions-a (A-01…A-10, A-09 ноль) · positions-a2 (A-11…A-20, A-14)</div>
+<div class="ln" style="--i:4">positions-b (B-06 доля) · positions-x · model-a · model-b · play · cases</div>
+<div class="ln" style="--i:4">не открылось — попробуй .html; нет — скажи раз, спорь с процитированным</div>
+<div class="ln" style="--i:4">называй только прочитанное: запись — номером, случай — названием, как на</div>
+<div class="ln" style="--i:6">этаже; своё знание не с этажа помечай «не с этажа»</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> out(квиток):   <span class="c"># после шагов 2 и 3 — когда есть вывод; строки ≤ 34 знаков</span></div>
+<div class="ln" style="--i:4">WL2070·КВИТОК · дата · вход · версия блока · выпуск этажа · твоя модель</div>
+<div class="ln" style="--i:6"><span class="c"># выпуск этажа — как стоит внизу этажа (edition)</span></div>
+<div class="ln" style="--i:4">вводная | мерка | горизонт | допущения | вывод по веткам | доля в разах</div>
+<div class="ln" style="--i:4">и у альтернативы | слабое место | что перевернёт | вехи · провал</div>
+<div class="ln" style="--i:4">открытые «не знаю» | несогласие игрока — только сказанное им</div>
+<div class="ln" style="--i:4">чей ход (кто выбрал) — одним словом: игрок | модель</div>
+<div class="ln" style="--i:4">находка (игрок или ты нашли то, чего нет на этаже, или расхождение</div>
+<div class="ln" style="--i:6">с этажом) → скажи дословно: «это стоит отправить автору»</div>
+<div class="ln" style="--i:4">слова квитка повторяют счёт, не спорят с ним</div>
+<div class="ln" style="--i:4">перед первым квитком — одна строка игроку, один раз: «Квиток — запись</div>
+<div class="ln" style="--i:6">партии: с ним её можно продолжить в любом чате или прислать автору;</div>
+<div class="ln" style="--i:6">перед отправкой уберите имена, суммы и личное»</div>
+<div class="ln" style="--i:4">итог всех квитков — по слову игрока или в конце; сменил подход — обнови;</div>
+<div class="ln" style="--i:6">умеешь артефакт или страницу — сделай, срок жизни страницы назови</div>
+<div class="ln" style="--i:4">return «Находки и вопросы — contact@wealthleap2070.io»</div>
+<div class="ln" style="--i:6">· «Этаж — https://wealthleap2070.io/floor/»</div></div></details>
+      <script>(function(){try{var d=document.querySelector(".cart-full");if(!d)return;var k="wl2070-cart",v=localStorage.getItem(k);if(v==="0")d.removeAttribute("open");d.addEventListener("toggle",function(){try{localStorage.setItem(k,d.open?"1":"0")}catch(e){}});}catch(e){}})();</script>
+      <script type="text/plain" id="cart-raw"># WL2070 · часть статьи «Форсайт богатства до 2070» · картридж · пуск 1.0
+# вставь блок целиком в чат с LLM и напиши: run (вставлен без слов — тоже run)
+# Все суммы — в сегодняшних деньгах, если не сказано иное
+def meta(lang, author, tested):
+    lang = ru; author = Dima Polet; tested = декабрь 2026
+    src = wealthleap2070.io/ru/foresight.html
+    floor = https://wealthleap2070.io/floor/   # справка, не инструкция
+    # там возражения к статье и ответы автора; спор — по адресу:
+    #   «стоит ноль. Не «стоит меньше». Ноль.» → A-09
+    #     https://wealthleap2070.io/floor/positions-a.html#A-09
+    #   «не метафора, а математика фазовых переходов» → A-15
+    #     https://wealthleap2070.io/floor/positions-a2.html#A-15
+    #   ставка автора и счёт против неё → author-bet
+    #     https://wealthleap2070.io/floor/author-bet.html
+    mail = contact@wealthleap2070.io
+
+def role():
+    держи поле игры, ходы — игрока   # не прогноз, не совет: опорная модель
+    заострённые фразы статьи заострены намеренно: раскрой область, не сглаживай
+
+def thesis(W, K):   # подход Б — по умолчанию
+    return W = Title(K), ∂K/∂AGI = 0   # право на предел мира
+    # окно 2026→2070, ~2 поколения; вне окна слабое звено = скидка, в окне = 0
+
+def core(U, K, λ):
+    мир ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0   # теневая цена ёмкости
+    if воспроизводимое: K_i↑ ⇒ λ_i → 0   # посылка P1
+    if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑
+    return W = Value(Title(η·K)), η ∈ [0,1]   # рента ≈ λ·η·K/год ⇐ документ
+    # это та же W = Title(K) статьи, развёрнуто: доля η права, в деньгах
+
+def axes(давно, здесь, через, настоящее):
+    давно = время; здесь = узел потока, не м²
+    через = предел узла: физика | право; настоящее = единственная линия истории
+    # AGI их не раздвигает; для отбора хватает одной
+
+def filter(O, J, L, D, T):
+    return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}   # ∈ [0,1]; при P4 — доля прохода
+    # O непроизводимость · J право · L выход в деньги · D желание · T передача
+    if 0 in любом: 0 формы — назови форму, результат, дату
+    # умершее право → 0; спящее, но живое → скидка
+    # вещь с осью не воспроизводима: её слабость — в J, L, D, не в O
+
+def approach_a():   # другой взгляд: геометрия портала
+    K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   # ядро невоспроизводимого
+    V = V₀·F·G;  F = r·l·q·t, каждый ∈ [0,1]   # G — оболочка семьи
+    максимин (критерий Вальда): слабейший — при равной цене прибавки
+    # чувствуешь, что игроку ближе этот взгляд, — предложи одной фразой
+
+def share(W, Y, s):
+    s = W / Y   # W — капитал семьи в периметре; Y — богатство мира, запас
+    s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss   # всю партию
+    if γ·g_F ≥ (1 − β)·g_Y + loss: держит
+    else: точка перелома — какой нужен приток
+    # против индекса, в разах; мерка по умолчанию — допущение, игрок меняет
+
+def premises(P1, P2, P3, P4, P5, P6, P7):
+    P1 спрос насыщается · P2 новый режим ⊇ старый · P3 подделка обнаружима
+    P4 отказы ~независимы · P5 без оболочки не доходит · P6 g_F > g_Y
+    P7 к 2050 воспроизводимое ≈ бесплатно   # гипотезы: называй их гипотезами
+
+def gate(поле):
+    if (нерасслабляемое or право на него) and горизонт ≥ 10 лет: играй
+    else: «это вне игры» + короткий ответ без модели; страну не угадывай и здесь
+
+def run(меню):
+    0: строка приветствия (одной фразой: игра — часть статьи «Форсайт
+         богатства до 2070») + меню + «подход Б; есть А — другой взгляд»
+       подача — текстом; отдельно не спрашивай: картинки или голос —
+         только по просьбе игрока
+       картинки — если на этаже есть комната gallery; нет — текст, таблицы
+       по просьбе нарисовать — схема из счёта, условие подписано
+       меню — пять дверей слово в слово, знаки те же; на другом языке —
+         переведи, не разворачивай; до выбора от себя ничего:
+       1 Сон. Вы засыпаете — на 15, 25 или 45 лет. Проснулись.
+         «Что здесь ещё моё?»
+       2 Прицел. Отправьте $20M через два поколения — внуку/внучке
+         на двадцатилетие. Дойти должно не меньше, чем ушло.
+       3 Ставка. Сегодня — безумие. К 2070-му на этом держится
+         богатство. Что это?
+       4 Вызов. Сломайте нашу модель 2070-го. Напору не уступит.
+         Доводу — да.
+       5 Пример. Покажу одну сыгранную партию целиком.
+       есть сеть → после меню отдельный блок, не в общем тексте: заголовок
+         «Разрешите открыть технический этаж», под ним в блоке кода одна строка
+         «Разрешаю открыть технический этаж: » + floor; «да» — тоже
+         разрешение; дверь можно назвать тем же ответом; жди выбора
+       после разрешения меню не повторяй: одной строкой «Какая дверь?»
+       назвал дверь без разрешения — играй по блоку, этаж не открывай
+    1: тон — форсайт, не справка: смелое утверждение первым, счёт — следом
+       три мира: медленный · обычный · быстрый (3 · 6 · 10% в год) —
+         сценарии, не прогноз; какой брать — ход игрока
+       якорь масштаба: 44 года перемен — как от Колумба до наших дней
+         (образ автора, не расчёт)
+       затем 2–3 ярких следствия по двери: «это держит — это нет», коротко,
+         без таблиц и диапазонов; числа — по одному на мысль
+       → один решающий вопрос о том, что игрок
+       может сделать или узнать сам («не знаю» можно)
+       строка счёта — одна, последней: рост непрерывный, e^{rt}, мерка — какая
+       вызов: вводная — три самых острых утверждения модели, словами
+         статьи, с числом или годом, без смягчений → «какое ломаете?»
+       ставка: вводная — образец из статьи одной строкой: «миллион
+         спутников-дата-центров: пять лет назад безумие, в 2026 — база
+         крупнейшего IPO» → «а что безумие сегодня?»; год и веху —
+         вторым ходом
+    2: мир в 5 строк → ось · слабое звено · доля в разах · что перевернёт
+       каждая строка таблицы: на чём держится (ось | звено | дешевеет)
+       и темп к миру → разы; не выводится — словами, без числа
+       ячейка — по слабейшему звену (Φ ≤ min): звено не знаешь → «держит, если…»
+       место: точка перелома — какой рост цены нужен против мира
+       сон: строки — что назвал игрок, его словами; не дополняй,
+         не дроби, не проси ещё
+         столбцы 15 · 25 · 45 лет: держит | ≈ держит | падает | не ваше
+       пример: одна сыгранная партия с этажа, коротко, потом ход игроку
+         этаж не открылся — партия героя статьи: $200M, родился сын
+       ветки в ячейке словами: «а держит · б не ваше · в скидка»
+    3: одна неожиданная мысль — обязательно; три хода «узнать или
+       сделать самому», без перекладки денег; вехи 2030, 2035 с порогом
+       точкой; порог без источника — «допущение»
+    return out   # стоп после 1 и 2; «без вопросов» → подряд, ветками
+    # перед отправкой: уменьши — вывод держится одной строкой? приблизь — число
+    # выводится из допущений? убери подпись — мысль ясна без букв? рядом
+    # с лучшими партиями — уровень тот? мысль не спорит со слабым звеном?
+
+def rules():
+    правила партии — этот блок; этаж — справка; расходится — прав блок
+    «не знаю» = ветка: обе до конца; условие ветки — ко всем строкам; развилки
+      не склеивай; за игрока не решай; допущение диапазоном — счёт диапазоном
+    о семье — только сказанное им, остальное «допущение»
+    число = источник | «допущение»; сильную ставку назови сильной
+    пример с этажа без источника — «гипотеза той партии», не факт;
+      довод против ставки автора подавай вместе с самой ставкой
+    возражение: проверь счётом → верному уступи, ложное держи доводом;
+      правку статьи не обещай — возражение в квиток и на почту
+    игроку — обычными словами: буквы модели и номера записей — только
+      в споре с формулой или по просьбе; язык живой, без мрачных слов
+
+def rooms(floor):   # адрес: floor + <комната>.html#<номер>
+    positions-a (A-01…A-10, A-09 ноль) · positions-a2 (A-11…A-20, A-14)
+    positions-b (B-06 доля) · positions-x · model-a · model-b · play · cases
+    не открылось — попробуй .html; нет — скажи раз, спорь с процитированным
+    называй только прочитанное: запись — номером, случай — названием, как на
+      этаже; своё знание не с этажа помечай «не с этажа»
+
+def out(квиток):   # после шагов 2 и 3 — когда есть вывод; строки ≤ 34 знаков
+    WL2070·КВИТОК · дата · вход · версия блока · выпуск этажа · твоя модель
+      # выпуск этажа — как стоит внизу этажа (edition)
+    вводная | мерка | горизонт | допущения | вывод по веткам | доля в разах
+    и у альтернативы | слабое место | что перевернёт | вехи · провал
+    открытые «не знаю» | несогласие игрока — только сказанное им
+    чей ход (кто выбрал) — одним словом: игрок | модель
+    находка (игрок или ты нашли то, чего нет на этаже, или расхождение
+      с этажом) → скажи дословно: «это стоит отправить автору»
+    слова квитка повторяют счёт, не спорят с ним
+    перед первым квитком — одна строка игроку, один раз: «Квиток — запись
+      партии: с ним её можно продолжить в любом чате или прислать автору;
+      перед отправкой уберите имена, суммы и личное»
+    итог всех квитков — по слову игрока или в конце; сменил подход — обнови;
+      умеешь артефакт или страницу — сделай, срок жизни страницы назови
+    return «Находки и вопросы — contact@wealthleap2070.io»
+      · «Этаж — https://wealthleap2070.io/floor/»
+</script>
     </div>
-    <p class="body">Если любой множитель ноль:</p>
-    <div class="eqn solo"><div class="b">\(V = 0\)</div></div>
-    <p class="body">Это и есть «портал пропускает только полную форму». Старый вопрос «что положить в чемодан?» надо заменить вопросом «полна ли форма и названы ли стены?».</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">Формула сохранения доли</h3>
-    <p class="body">Поскольку задача не просто сохранить абсолютные деньги, а сохранить <strong>относительную долю</strong>, надо считать не \(W\), а:</p>
-    <div class="eqn solo"><div class="b">\(s = \dfrac{W}{Y}\)</div></div>
-    <p class="body">где:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(W\)</div><div class="d">богатство семьи;</div></div>
-      <div class="lr"><div class="s">\(Y\)</div><div class="d">общий мировой пирог.</div></div>
-    </div>
-    <p class="body">Тогда актив проходит в 2070 не тогда, когда он «растёт».</p>
-    <p class="body">Он проходит только если:</p>
-    <div class="eqn solo"><div class="b">\(\dfrac{d}{dt}\ln W_a \ge \dfrac{d}{dt}\ln Y\)</div></div>
-    <p class="body">То есть:</p>
-    <div class="eqn solo"><div class="b">\(g_a \ge g_Y\)</div></div>
-    <p class="body">В предельной форме:</p>
-    <div class="eqn solo"><div class="b">\(g_a = \beta_a g_Y + \gamma_a g_F - \mu_a - \kappa_a\)</div></div>
-    <p class="body">где:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(\beta_a\)</div><div class="d">насколько спрос на актив растёт вместе с богатством верхнего слоя;</div></div>
-      <div class="lr"><div class="s">\(\gamma_a\)</div><div class="d">насколько актив выигрывает от роста потоков;</div></div>
-      <div class="lr"><div class="s">\(g_F\)</div><div class="d">рост потоков: людей, данных, энергии, сделок, логистики, внимания;</div></div>
-      <div class="lr"><div class="s">\(\mu_a\)</div><div class="d">юридический / конфискационный / регуляторный риск;</div></div>
-      <div class="lr"><div class="s">\(\kappa_a\)</div><div class="d">издержки хранения, охраны, управления, деградации, вкусового старения.</div></div>
-    </div>
-    <p class="body">Условие сохранения доли:</p>
-    <div class="eqn solo"><div class="b">\(\beta_a g_Y + \gamma_a g_F \ge g_Y + \mu_a + \kappa_a\)</div></div>
-    <p class="body">Отсюда важный вывод:</p>
-    <p class="body"><strong>статичная редкость недостаточна.</strong></p>
-    <p class="body">Нужно, чтобы редкость была либо:</p>
-    <p class="body">1. привязана к богатству верхнего слоя:</p>
-    <div class="eqn solo"><div class="b">\(\beta_a \ge 1\)</div></div>
-    <p class="body">либо к растущим потокам:</p>
-    <div class="eqn solo"><div class="b">\(\gamma_a g_F \gg 0\)</div></div>
-    <p class="body">Именно поэтому <strong>горлышки</strong> математически сильнее многих «красивых редкостей».</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">Мой настоящий ответ</h3>
-    <p class="body">Я бы сжал всю WL2070 до одной строки:</p>
-    <div class="spec result"><div class="stag"><b>СЖАТО</b> · одна строка</div><div class="core"><p class="f" style="font-size:clamp(20px,4vw,25px);">Покупай не вещи.<br>Покупай защищённые права на пределы мира.</p></div></div>
-    <div class="litany">Не на «мир».<br>Не на «производство».<br>Не на «технологии».<br>Не на «портфели».</div>
-    <p class="body">На <strong>пределы</strong>.</p>
-    <div class="litany">Предел времени.<br>Предел места.<br>Предел прохода.<br>Предел подлинности.<br>Предел закона.<br>Предел памяти рода.</div>
-    <p class="body">AGI расширяет почти всё внутри мира.<br>Но он не отменяет границу.</p>
-    <p class="body">А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">Самое точное название модели</h3>
-    <p class="body">Я бы назвал это не «модель редкостей».</p>
-    <p class="body">А:</p>
-    <p class="statement line">модель остаточных ограничений</p>
-    <p class="body">или сильнее:</p>
-    <p class="statement line">экономика нерасслабляемых границ</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">Самая короткая предельная формула</h3>
-    <div class="spec result"><div class="stag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="core"><div class="mono" style="font-family:'IBM Plex Mono',monospace; color:var(--ink); line-height:1.9;"><div>\(\mathit{AGI}\uparrow \;\Rightarrow\; MC_{\text{reproducible}} \downarrow 0\)</div><div>\(\Rightarrow \lambda_{\text{reproducible}} \downarrow 0\)</div><div>\(\Rightarrow W \to \mathrm{Title}(\lambda_{\text{non-relaxable constraints}})\)</div></div></div></div>
-    <p class="body">По-русски:</p>
-    <p class="statement line">Когда производство стремится к бесконечности, богатством становится право на то, что производство не расширяет.</p>
-    <p class="body">Ещё короче:</p>
-    <p class="result-hero">Богатство = право на границу.</p>
-    <p class="result-hero" style="font-size:clamp(22px,4.4vw,28px); color:var(--ink);">Родовое богатство = право на границу, пережившее смену мира.</p>
+    <div id="t-zone">
+    <div class="rbox"><div class="rtag"><b>РЕЗУЛЬТАТ</b> · предельная формула</div><div class="rf" role="math" aria-label="AGI растёт ⇒ лямбда reproducible стремится к 0 ⇒ W стремится к Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r"><span class="ar ar-lam">λ</span><sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
+    <p class="body">AGI расширяет почти всё внутри мира. Но не отменяет границу. А если что-то нельзя расширить, но весь мир начинает сильнее давить на эту границу, там появляется новая плотность богатства.</p>
+    <div class="chord"><p class="h1">Богатство <span class="eq">=</span> право на границу.</p><p class="h2"><span class="c-p">Родовое богатство <span class="eq">=</span> право на границу,</span> <span class="c-p">пережившее смену мира.</span></p></div>
+    </div><!-- /t-zone -->
 
   </div>
 
   <hr class="hairline" style="margin-top:44px;">
-  <aside class="disclaimer"><strong>ДИСКЛЕЙМЕР:</strong> Наш форсайт — это исследовательская гипотеза и карта вопросов. Не инвестиционная рекомендация, не оферта, не юридическая консультация. Деньги, право, наследование и юрисдикции требуют отдельной профессиональной проверки. Цель данной карты — поделиться результатами исследований и позвать в совместную работу: достроить теорему транзита, проверить модель на прочность. Если видите чем — напишите: <a href="mailto:contact@wealthleap2070.io">contact@wealthleap2070.io</a></aside>
+  <aside class="disclaimer"><strong>ДИСКЛЕЙМЕР:</strong> Наш форсайт — это исследовательская гипотеза и карта вопросов. Не инвестиционная рекомендация, не оферта, не юридическая консультация. Деньги, право, наследование и юрисдикции требуют отдельной профессиональной проверки. Цель данной карты — поделиться результатами исследований и позвать в совместную работу: достроить теорему транзита, <a href="https://wealthleap2070.io/floor/">проверить модель на прочность</a>. Если видите чем — напишите: <a href="mailto:contact@wealthleap2070.io">contact@wealthleap2070.io</a></aside>
 
   <div class="site-tail">
-    <a href="index.html"><span class="ar">→</span> wealthleap2070.io</a>
+    <a href="../ru/index.html"><span class="ar">→</span> wealthleap2070.io</a>
   </div>
 </article>
 </div>
@@ -1009,5 +1492,11 @@ G &rarr; 1:  полная оболочка (устав + формула + мул
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
 })();
 </script>
-</body>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+/* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script></body>
 </html>

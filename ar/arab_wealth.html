@@ -3,10 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>/* тёмная тема: выбор читателя помнится между страницами и языками (один ключ на весь сайт); стоит до стилей, чтобы страница не мигала светлой */
+(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Amiri-400-normal-b640f7cc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Amiri-700-normal-bb99562a.woff2" as="font" type="font/woff2" crossorigin>
+<!-- латинская часть шрифтов запрашивается заранее, как и арабская: на этой странице пробелы, знаки, цифры и латиница текста идут из Spectral, заголовка — из Cormorant, шапки — из IBM Plex Mono (опись 124н: «для статей с формулами и латинскими вставками») -->
+<link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-600-normal-5a2ce779.woff2" as="font" type="font/woff2" crossorigin>
 <title>العائلات العربية الثرية · وثيقة تحليلية · ستراتيغراف</title>
+<meta name="description" content="طيف من أنماط الحفاظ على رأس المال، والبنية الحامية للأسرة، ونموذج رسمي لاتخاذ القرار على أفق الأجيال.">
+<link rel="canonical" href="https://wealthleap2070.io/ar/arab_wealth.html">
+<link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/arab_wealth.html">
+<link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/arab_wealth.html">
+<link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/arab_wealth.html">
+<link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/arab_wealth.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WealthLeap2070">
+<meta property="og:url" content="https://wealthleap2070.io/ar/arab_wealth.html">
+<meta property="og:title" content="العائلات العربية الثرية · وثيقة تحليلية · ستراتيغراف">
+<meta property="og:description" content="طيف من أنماط الحفاظ على رأس المال، والبنية الحامية للأسرة، ونموذج رسمي لاتخاذ القرار على أفق الأجيال.">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -188,7 +212,7 @@ footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; fon
 .top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
   max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
   position:sticky; top:0; z-index:60;
-  background:color-mix(in srgb,#faf8f3 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  background:color-mix(in srgb,var(--paper) 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .top .brand{ border:none; }
 .top .brand .mark{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
 .top .brand .mark .dot{ color:var(--accent); }
@@ -225,13 +249,58 @@ footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; fon
 }
 </style>
 <link rel="stylesheet" href="../fonts.css">
+<style id="ar-fix">
+/* шрифты (опись 124н).
+   Жирный: латиница, цифры, пробелы и знаки внутри жирного шли поддельным утолщением Spectral 400. Теперь в общем fonts.css есть настоящий Spectral 600; жирный здесь задан весом 700 — браузер берёт файл 600 и сам не утолщает. Арабские буквы — настоящий Amiri 700, как и были.
+   Курсив: латинские термины в скобках — настоящий Spectral Italic из общего fonts.css. У арабского шрифта Amiri наклонного начертания нет: арабское письмо остаётся прямым, браузеру запрещено наклонять его самому (одно место в §04) */
+em{ font-synthesis:weight; }
+</style>
+<style id="d-design">
+
+/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
+:root{ color-scheme:light; }
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
+  color-scheme:dark;
+}
+/* свои переменные этой страницы, которых нет у статьи-образца: лист (--paper) — тот же тёмный фон; мягкий акцент — как --accent-dim; подложка формул — между плитой и вложенной плитой, как в светлой схеме */
+:root[data-theme="dark"]{ --paper:#15171a; --accent-soft:#a8863c; --code-bg:#1e2126; }
+/* выделение мышью: в светлой теме буквы белые по акценту; на золотом акценте белое не читается — буквы цвета фона, как в образце */
+:root[data-theme="dark"] ::selection{ color:var(--paper); }
+}
+</style>
+<style id="sw-design">
+/* переключатель темы: рычажок перекидывается влево-вправо. Влево — светлая, вправо — тёмная. Страница идёт справа налево: рычажок стоит правее языков (зеркально к русской и английской), зазор тот же */
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
+.top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
+.top .sw:focus{ outline:none; }
+.top .sw:focus-visible .lv{ outline:1px dotted var(--muted); outline-offset:4px; }
+.top .sw .lv{ display:block; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+@media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
+@media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
+@media print{ .top .sw{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .top .sw .lv .mv{ transition:none; } }
+</style>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <nav class="lang" aria-label="اللغة">
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="الوضع الداكن" title="فاتح / داكن"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="اللغة">
       <a href="../en/arab_wealth.html">EN</a><a href="../ru/arab_wealth.html">RU</a><a href="../ar/arab_wealth.html" class="on" aria-current="true">AR</a>
-    </nav>
+    </nav></span>
   </header>
 
 
@@ -921,5 +990,12 @@ footer.foot{ margin-top:10px; font-family:'IBM Plex Mono','Amiri',monospace; fon
   else document.addEventListener('DOMContentLoaded',render);
 })();
 </script>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+/* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
 </body>
 </html>

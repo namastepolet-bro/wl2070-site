@@ -3,10 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>/* тёмная тема: выбор читателя помнится между страницами и языками */
+(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
 <title>Golden Dollar 2045 · Stratigraph</title>
+<meta name="description" content="A scenario of monetary transition: what the settlement environment looks like at the epicentre of the portal, and which rails survive the regime change.">
+<link rel="canonical" href="https://wealthleap2070.io/en/golden_dollar.html">
+<link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/golden_dollar.html">
+<link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/golden_dollar.html">
+<link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/golden_dollar.html">
+<link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/golden_dollar.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WealthLeap2070">
+<meta property="og:url" content="https://wealthleap2070.io/en/golden_dollar.html">
+<meta property="og:title" content="Golden Dollar 2045 · Stratigraph">
+<meta property="og:description" content="A scenario of monetary transition: what the settlement environment looks like at the epicentre of the portal, and which rails survive the regime change.">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* ── Light scheme "Stratigraph" — tokens from the approved pilot (verbatim) ── */
 :root{
@@ -311,13 +331,63 @@ footer.foot .arr{ color:var(--accent); }
 }
 </style>
 <link rel="stylesheet" href="../fonts.css">
+<style id="d-design">
+
+/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
+:root{ color-scheme:light; }
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
+  color-scheme:dark;
+}
+/* ── дополнения этой страницы ── */
+/* свои переменные страницы, которых нет в статье-образце: лист (фон страницы) — как --bg образца; второй оттенок акцента — как --accent-dim образца;
+   фон формул — между плашкой и её тёмной полосой, как в светлой (#f0e9da лежит между #f4efe5 и #ede6d8) */
+:root[data-theme="dark"]{ --paper:#15171a; --accent-soft:#a8863c; --code-bg:#1e2126; }
+/* выделение мышью: в светлой белый текст (#fff) на кирпичном; на тёмной — тёмный текст на золотом, как в статье-образце */
+:root[data-theme="dark"] ::selection{ color:var(--paper); }
+/* шапка: в светлой фон задан числом #faf8f3 (это и есть цвет листа); на тёмной — тот же приём от тёмного листа */
+:root[data-theme="dark"] .top{ background:color-mix(in srgb,var(--paper) 92%,transparent); }
+/* «What's inside.» — цвет задан числом в самой строке (#17140f, почти чёрный): на тёмной — цвет заголовков */
+:root[data-theme="dark"] p > strong[style*="#17140f"]{ color:var(--ink) !important; }
+/* словарь в конце: толкования заданы числом #3a352d (то же значение, что --code-ink): на тёмной — та же переменная */
+:root[data-theme="dark"] dl.kv dd[style*="#3a352d"]{ color:var(--code-ink) !important; }
+}
+</style>
+<style id="sw-design">
+
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
+.top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
+.top .sw:focus{ outline:none; }
+/* с клавиатуры: пунктирная рамка вокруг рычажка */
+.top .sw:focus-visible .lv{ outline:1px dotted var(--muted); outline-offset:4px; }
+.top .sw .lv{ display:block; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+@media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
+/* самый узкий телефон: название, рычажок и три языка стоят в одну строку, без сдвига страницы вбок */
+@media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
+/* на бумаге рычажка нет: печать всегда светлая, переключать нечего */
+@media print{ .top .sw{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .top .sw .lv .mv{ transition:none; } }
+</style>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <nav class="lang" aria-label="language">
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Light / dark"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="language">
       <a href="../en/golden_dollar.html" class="on" aria-current="true">EN</a><a href="../ru/golden_dollar.html">RU</a><a href="../ar/golden_dollar.html">AR</a>
-    </nav>
+    </nav></span>
   </header>
 
 
@@ -422,7 +492,7 @@ QUESTION: What crystal of a currency basket emerges
   <p class="note-quiet">This is the most non-trivial position on the map, and it deserves more than one paragraph.</p>
   <p>The waqf is an institution of property dedication more than 1,100 years old. In the 19th-century Ottoman Empire, waqfs controlled up to a third of all arable land. For the MENA+ reader this is not exotica — it is a native institutional language, the archetype of eternal money, operating longer than any central bank.</p>
   <p>Today the Gulf occupies a position better described as an arbitraging junction than as a bridge. It does not connect the two spines — it is compatible with both and profits from the fact that both exist. The petrodollar link — with the American spine. Participation in the gold corridor — with the Chinese one. The Saudi vault is already embedded in the SGE's infrastructure while the petrodollar chain is alive. This is not a contradiction, but arbitrage.</p>
-  <div class="spec"><div class="stag"><b>snapshot</b> · data · april 2026</div><div class="in"><p>Mubadala (Abu Dhabi): $29 billion invested, 52 deals in 2024. The Unit — a pilot BRICS settlement unit (launched 31.10.2025, 40% backed by physical assets). Gemstones: a $38.4 billion market (2026), and here the Gulf holds potentially the strongest archetypal position: a colored gemstone, via tokenization, jurisdiction and provenance, can occupy up to four axes at once.</p></div></div>
+  <div class="spec"><div class="stag"><b>snapshot</b> · data · april 2026</div><div class="in"><p>Mubadala (Abu Dhabi): $29 billion invested, 52 deals in 2024. The Unit — not a BRICS+ instrument but an independent proposal for a bloc-wide settlement unit: 40% gold by weight, 60% members' national currencies. Gemstones: a $38.4 billion market (2026), and here the Gulf holds potentially the strongest archetypal position: a colored gemstone, via tokenization, jurisdiction and provenance, can occupy up to four axes at once.</p></div></div>
   <p class="geo">Function</p>
   <p><strong>The eternal anchor.</strong> Storing value beyond financial cycles. Five elements — strata of the rock:</p>
   <ul class="beds"><li><strong>Real estate and hubs — the foundation.</strong> Finite oil wealth poured into square meters. The benchmark — Dubai (270,000+ transactions worth AED 917 billion in 2025, a fifth consecutive record). Replicated in Riyadh (Diriyah, New Murabba), Doha (Lusail), and elsewhere. In January 2026, Saudi Arabia repeated Dubai's 2002 move: it opened its real estate market to foreign ownership and recognized tokenized fractional ownership — concrete tokenized by statute.</li><li><strong>Gold vaults — the middle layer.</strong> Saudi Arabia, the UAE, Qatar — part of the BRICS+ gold corridor.</li><li><strong>Colored stones — the precious rim.</strong> The apex of the rarity pyramid. Wealthy buyers are turning to jewelry as investment, especially colored gemstones. Paraíba, rubies, emeralds — up to 10× valuation growth at Christie's.</li><li><strong>SWFs as a buffer.</strong> The Saudi PIF ($2 trillion target by 2030), ADIA, Mubadala, ADQ, QIA — diversification away from oil.</li><li><strong>Cultural continuity.</strong> The waqf, family inheritance — money passed down through generations.</li></ul>
@@ -518,7 +588,7 @@ QUESTION: What crystal of a currency basket emerges
 
 <script>
 (function(){
-  var bar=document.getElementById('progress');
+  var bar=document.getElementById('progress'); if(!bar) return;
   function onScroll(){ var h=document.documentElement; var m=(h.scrollHeight-h.clientHeight)||1; bar.style.width=(Math.min(1,h.scrollTop/m)*100)+'%'; }
   window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
 })();
@@ -531,5 +601,12 @@ QUESTION: What crystal of a currency basket emerges
   });
 })();
 </script>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+/* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
 </body>
 </html>

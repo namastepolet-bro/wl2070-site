@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>/* тёмная тема: выбор читателя помнится между страницами и языками (один ключ на весь сайт); стоит до стилей, чтобы страница не мигала светлой */
+(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Amiri-400-normal-b640f7cc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Amiri-700-normal-bb99562a.woff2" as="font" type="font/woff2" crossorigin>
 <title>WealthLeap2070 · استشراف الثروة في عصر الذكاء الاصطناعي العام</title>
 <meta name="description" content="WealthLeap2070 — خرائط انتقال الثروة عبر بوّابة الذكاء الاصطناعي العام. استشراف الثروة، الدولار الذهبي 2045، عقلية العائلات العربية الثرية.">
+<link rel="canonical" href="https://wealthleap2070.io/ar/">
+<link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/">
+<link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/">
+<link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/">
+<link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="WealthLeap2070">
 <meta property="og:url" content="https://wealthleap2070.io/ar/">
 <meta property="og:title" content="WealthLeap2070 · استشراف الثروة في عصر الذكاء الاصطناعي العام">
 <meta property="og:description" content="خرائط انتقال الثروة عبر بوّابة الذكاء الاصطناعي العام.">
-<meta property="og:locale" content="ar_AE">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<!-- og:image 1200x630 — добавить, когда будет карточка -->
-<link rel="alternate" hreflang="ru" href="/ru/">
-<link rel="alternate" hreflang="en" href="/en/">
-<link rel="alternate" hreflang="ar" href="/ar/">
-<link rel="alternate" hreflang="x-default" href="/en/">
 <link rel="stylesheet" href="../fonts.css">
 <style>
 /* ════════ СВЕТЛАЯ СХЕМА «СТРАТИГРАФ» — токены из утверждённого пилота ════════ */
@@ -110,6 +116,49 @@ body{ font-family:'Amiri','Spectral',Georgia,serif; }
 .art .meta, .art .more, .contact-line{ font-family:'IBM Plex Mono','Amiri',monospace; }
 .art:hover .more .arr{ transform:translateX(-3px); }
 </style>
+<style id="ar-fix">
+/* шрифты (опись 124н): поддельных жирного и курсива на этой странице нет. Одна поправка: строка-оговорка внизу набрана шрифтом, заданным прямо в строке (IBM Plex Mono); арабских букв в нём нет, и на боевой их рисует системный шрифт устройства. Здесь арабское письмо берёт шрифт сайта (Amiri) — как соседняя строка контакта */
+.wrap > p[style*="IBM Plex Mono"]{ font-family:'IBM Plex Mono','Amiri',monospace !important; }
+</style>
+<style id="d-design">
+
+/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
+:root{ color-scheme:light; }
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
+  color-scheme:dark;
+}
+/* свои переменные этой страницы, которых нет у статьи-образца: лист (--paper) — тот же тёмный фон; мягкий акцент — как --accent-dim; подложка формул — между плитой и вложенной плитой, как в светлой схеме */
+:root[data-theme="dark"]{ --paper:#15171a; --accent-soft:#a8863c; --code-bg:#1e2126; }
+/* выделение мышью: в светлой теме буквы белые по акценту; на золотом акценте белое не читается — буквы цвета фона, как в образце */
+:root[data-theme="dark"] ::selection{ color:var(--paper); }
+}
+</style>
+<style id="sw-design">
+/* переключатель темы: рычажок перекидывается влево-вправо. Влево — светлая, вправо — тёмная. Страница идёт справа налево: рычажок стоит правее языков (зеркально к русской и английской), зазор тот же */
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
+.top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
+.top .sw:focus{ outline:none; }
+.top .sw:focus-visible .lv{ outline:1px dotted var(--muted); outline-offset:4px; }
+.top .sw .lv{ display:block; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+@media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
+@media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
+@media print{ .top .sw{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .top .sw .lv .mv{ transition:none; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -117,9 +166,9 @@ body{ font-family:'Amiri','Spectral',Georgia,serif; }
   <!-- ════════ ШАПКА ════════ -->
   <header class="top">
     <a class="brand" href="index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <nav class="lang" aria-label="язык">
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="الوضع الداكن" title="فاتح / داكن"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="язык">
       <a href="../en/index.html">EN</a><a href="../ru/index.html">RU</a><a href="index.html" class="on" aria-current="true">AR</a>
-    </nav>
+    </nav></span>
   </header>
 
   <!-- ════════ ТРИ СТАТЬИ ════════ -->
@@ -154,5 +203,12 @@ body{ font-family:'Amiri','Spectral',Georgia,serif; }
   <p style="margin-block-start:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:var(--seam);max-inline-size:62ch;">هذه المواد ذات طابع بحثي — ليست توصية استثمارية أو قانونية أو ضريبية، وليست عرضاً.</p>
 
 </div>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+/* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
 </body>
 </html>

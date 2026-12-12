@@ -1,12 +1,33 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="light" class="ar-upright">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>/* тёмная тема: выбор читателя помнится между страницами и языками */
+(function(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preload" href="../fonts/Amiri-400-normal-b640f7cc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Amiri-700-normal-bb99562a.woff2" as="font" type="font/woff2" crossorigin>
 <title>استشراف الثروة في عصر الذكاء الاصطناعي العام · ⁨WL2070⁩</title>
+<meta name="description" content="تغفو — خمس عشرة أو خمسًا وعشرين أو خمسًا وأربعين سنة. السؤال عند الاستيقاظ ليس «كم مضى من الوقت» — السؤال هو «ما الذي لا يزال لي هنا». رسم خريطة العبور عبر بوابة التفرّد.">
+<link rel="alternate" type="text/html" href="https://wealthleap2070.io/floor/" title="WL2070 technical floor">
+<link rel="canonical" href="https://wealthleap2070.io/ar/foresight.html">
+<link rel="alternate" hreflang="ru" href="https://wealthleap2070.io/ru/foresight.html">
+<link rel="alternate" hreflang="en" href="https://wealthleap2070.io/en/foresight.html">
+<link rel="alternate" hreflang="ar" href="https://wealthleap2070.io/ar/foresight.html">
+<link rel="alternate" hreflang="x-default" href="https://wealthleap2070.io/en/foresight.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WealthLeap2070">
+<meta property="og:url" content="https://wealthleap2070.io/ar/foresight.html">
+<meta property="og:title" content="استشراف الثروة 2070">
+<meta property="og:description" content="تغفو — خمس عشرة أو خمسًا وعشرين أو خمسًا وأربعين سنة. السؤال عند الاستيقاظ ليس «كم مضى من الوقت» — السؤال هو «ما الذي لا يزال لي هنا». رسم خريطة العبور عبر بوابة التفرّد.">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/foresight-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -433,7 +454,7 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
 .top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
   max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
   position:sticky; top:0; z-index:60;
-  background:color-mix(in srgb,#faf8f3 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  background:color-mix(in srgb,var(--bg) 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .top .brand{ border:none; }
 .top .brand .mark{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
 .top .brand .mark .dot{ color:var(--accent); }
@@ -489,13 +510,251 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
 .glyphs .lb, .ledger .r .z, .label-c, h2.lh .code{ letter-spacing:0; }
 </style>
 <link rel="stylesheet" href="../fonts.css">
+<style>
+
+#mm-bravo .statement{ margin:14px auto; }
+#mm-bravo .b-f1{ text-align:center; font-family:'Cormorant',serif; font-weight:700; font-size:27px; line-height:1.2; color:var(--ink); margin:.5em 0 .7em; }
+#mm-bravo .b-triad{ margin:0 0 1.05em; }
+#mm-bravo .b-triad p{ font-size:18.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 .35em; }
+#mm-bravo .b-triad strong{ color:var(--ink); font-weight:600; }
+#mm-bravo .b-axis{ font-size:18.5px; line-height:1.5; color:var(--ink); margin:1.3em 0 .3em; }
+#mm-bravo .b-axis strong{ font-weight:600; }
+#mm-bravo .b-litany p{ margin:0 0 .9em; }
+#mm-bravo .b-litany strong{ color:var(--ink); font-weight:600; }
+#mm-bravo .b-rf{ display:inline-block; text-align:left; font-family:'IBM Plex Mono',monospace; font-size:17px; line-height:1.9; color:var(--ink); }
+#mm-bravo .b-hero1{ font-size:35px; margin:1.1em 0 .2em; }
+#mm-bravo .b-hero2{ font-size:24px; color:var(--ink); margin:0 0 1.2em; }
+/* картридж */
+#mm-bravo .cart{ border-left:2px solid var(--accent); padding:4px 0 4px 18px; margin:1.2em 0 1.8em; }
+#mm-bravo .cart-copy{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--accent); background:transparent; border:1px solid color-mix(in srgb,var(--accent) 55%,transparent); border-radius:999px; padding:8px 18px; cursor:pointer; }
+#mm-bravo .cart-copy:hover{ background:var(--inline-bg); }
+#mm-bravo .cart-full{ margin-top:12px; }
+#mm-bravo .cart-full > summary{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); cursor:pointer; list-style:none; }
+#mm-bravo .cart-full > summary::-webkit-details-marker{ display:none; }
+#mm-bravo .cart-full > summary::after{ content:" ▸"; }
+#mm-bravo .cart-full[open] > summary::after{ content:" ▾"; }
+#mm-bravo .cart-pre{ font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.6; color:var(--code-ink); white-space:pre; overflow:auto; max-height:420px; margin:10px 0 0; padding:0; background:transparent; -webkit-overflow-scrolling:touch; }
+#mm-bravo .cart-pre .c{ color:var(--muted); }
+#mm-bravo .cart-pre .k{ color:var(--accent); font-weight:600; }
+@media(max-width:760px){
+  #mm-bravo .b-f1{ font-size:21px; }
+  #mm-bravo .b-hero1{ font-size:27px; }
+  #mm-bravo .b-hero2{ font-size:21px; }
+  #mm-bravo .cart-pre{ font-size:11px; }
+}
+/* ===== a2 · финальный блок ===== */
+#mm-bravo .rf{ font-family:'IBM Plex Mono','DejaVu Sans Mono',Menlo,Consolas,monospace; font-weight:600; color:var(--ink); font-variant-ligatures:none; }
+#mm-bravo .rf sub{ font-size:.66em; font-weight:600; vertical-align:-.28em; line-height:0; letter-spacing:-.01em; color:var(--ink-soft); margin-left:.06em; }
+#mm-bravo .rf .ar{ display:inline-block; overflow:hidden; line-height:1; -webkit-text-fill-color:transparent; color:transparent; background:var(--ink);
+  -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; }
+#mm-bravo .rf .ar::selection{ background:transparent; }
+#mm-bravo .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 10H27M21 4L27 10L21 16'/%3E%3C/svg%3E"); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='3.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.8H24M2.5 13.2H24M19.5 2.5L27.3 10L19.5 17.5'/%3E%3C/svg%3E"); background:var(--accent); width:1.1em; height:.74em; vertical-align:-.02em; }
+#mm-bravo .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22V3M3 8.5L8 3L13 8.5'/%3E%3C/svg%3E"); width:.5em; height:.75em; vertical-align:0; margin-left:.08em; }
+
+#mm-bravo .rbox{ position:relative; width:fit-content; max-width:100%; border:1px solid var(--seam); border-radius:3px; margin:40px auto 28px; padding:30px 40px 24px; text-align:center; }
+#mm-bravo .rtag{ position:absolute; top:-.75em; left:50%; transform:translateX(-50%); background:var(--bg); padding:0 12px; white-space:nowrap;
+  font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+#mm-bravo .rtag b{ color:var(--accent); font-weight:600; }
+#mm-bravo .rf{ display:inline-grid; grid-template-columns:auto auto auto; column-gap:.6em; row-gap:.42em; align-items:baseline; text-align:left; font-size:18px; line-height:1.4; }
+#mm-bravo .rf .l{ justify-self:end; }
+#mm-bravo .chord{ text-align:center; font-family:'Cormorant',serif; font-weight:600; color:var(--ink); margin:1.5em 0 1.3em; }
+#mm-bravo .chord p{ margin:0; }
+#mm-bravo .chord .eq{ color:var(--accent); }
+#mm-bravo .chord .h1{ font-size:32px; line-height:1.12; }
+#mm-bravo .chord .h2{ font-size:25px; line-height:1.2; color:var(--ink-soft); margin-top:.2em; text-wrap:balance; }
+@media(max-width:760px){
+  #mm-bravo .rf{ font-size:17px; column-gap:.5em; }
+  #mm-bravo .rbox{ padding:28px 22px 22px; }
+  #mm-bravo .chord .h1{ font-size:28px; }
+  #mm-bravo .chord .h2{ font-size:22px; }
+}
+</style>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.cart-copy'); if(!b)return;
+  var t=document.getElementById(b.getAttribute('data-target')).textContent;
+  function ok(){ var o=b.textContent; b.textContent='Copied'; setTimeout(function(){ b.textContent=o; },1600); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); } else fb();
+  function fb(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); ok();}catch(x){} a.remove(); }
+});
+</script>
+<style>
+#mm-bravo .rbox{ width:340px; min-height:120px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; } @media(max-width:760px){ #mm-bravo .rbox{ width:281px; min-height:112px; } }
+</style>
+<style>
+/* картридж: строки с висячим переносом вместо ухода вправо */
+#mm-bravo .cart-pre{ white-space:normal; overflow-x:hidden; }
+#mm-bravo .cart-pre .ln{ white-space:pre-wrap; overflow-wrap:anywhere; padding-left:calc((var(--i,0) + 2) * 1ch); text-indent:-2ch; }
+#mm-bravo .cart-pre .ln-empty{ height:1.6em; }
+</style>
+<style id="b-design">
+/* подход Б · зона Б1–Б3. Всё набрано родными классами статьи в родном виде:
+   .spec (.stag, .core: .f, .op, .glo) · pre.code · code.inl · p.kicker · h3.mh · p.body.
+   Свои правила — только там, где родного нет: посадка нижнего индекса, перенос строк в легенде, деление тезиса и подписи на строки.
+   Кегли, цвета, поля, отступы не тронуты. */
+/* нижний индекс тегом: шрифтом самой формулы, прописными цифрами, строку не раздвигает */
+#b-zone .spec .core .f sub{ font-size:.66em; vertical-align:-.28em; line-height:0; font-variant-numeric:lining-nums; }
+/* стартовая плашка: нижнее поле без перекоса с верхним (подпись не добавляет свой отступ к полю плашки) */
+#b-zone .spec .core .glo{ margin-bottom:.2em; }
+#b-zone code.inl sub{ font-size:.72em; vertical-align:-.26em; line-height:0; }
+/* тезис над плашкой и подпись в плашке: если не помещаются в строку, делятся на ровные строки */
+#b-zone > h3:first-child + p.body, #b-zone .spec .core .glo{ text-wrap:balance; }
+/* слово с дефисом не рвётся по дефису */
+#b-zone .b-nb{ white-space:nowrap; }
+/* три определения в pre.code — легенда «имя = толкование». Строка переносится сама и только когда не помещается, части ровные.
+   Узкий экран: продолжение с отступом в два знака, как длинные пункты в pre.code подхода А.
+   Широкая колонка: знак «=» в столбик, продолжение под началом толкования, как в легендах подхода А.
+   Пока строки переносятся, определения чуть отбиты друг от друга, чтобы читались тремя, а не семью строками */
+#b-zone pre.b-def{ white-space:pre-wrap; }
+#b-zone pre.b-def .r{ display:block; padding-left:2ch; text-indent:-2ch; text-wrap:balance; }
+@media(max-width:856px){
+  #b-zone pre.b-def .r + .r{ margin-top:.45em; }
+}
+@media(min-width:550px){
+  #b-zone pre.b-def .r{ padding-left:20ch; text-indent:-20ch; }
+  #b-zone pre.b-def .t{ display:inline-block; min-width:17ch; text-indent:0; }
+}
+</style>
+<style id="t-design">
+/* хвост: после картриджа рамка формулы, абзац, две финальные строки */
+/* рамка формулы чуть дальше от картриджа: до ярлыка столько же, сколько перед заголовками частей */
+#t-zone .rbox{ margin-top:48px; }
+/* конечная формула — шрифтом и начертанием начальной (W2070 = Title(K)), размером под эту рамку */
+#t-zone .rf{ font-family:'Cormorant',serif; font-weight:700; font-size:22px; line-height:1.22; letter-spacing:.01em; column-gap:.42em; row-gap:.2em; font-variant-numeric:lining-nums; }
+#t-zone .rf sub{ font-size:.64em; font-weight:700; color:inherit; vertical-align:-.26em; line-height:0; letter-spacing:0; margin-left:.03em; }
+/* стрелки и буква λ рисованные: в шрифтах страницы их нет, иначе каждое устройство рисует их по-своему */
+#t-zone .rf .ar-to{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10H27.5M21.5 4.4L27.5 10L21.5 15.6'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
+#t-zone .rf .ar-imp{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7.2H24.5M2 12.8H24.5M20 3L27.6 10L20 17'/%3E%3C/svg%3E"); width:.95em; height:.63em; vertical-align:-.04em; }
+#t-zone .rf .ar-up{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24' fill='none' stroke='black' stroke-width='2.0' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 22.5V2.6M3.2 7.6L8 2.6L12.8 7.6'/%3E%3C/svg%3E"); width:.42em; height:.64em; vertical-align:0; margin-left:.05em; }
+#t-zone .rf .ar-lam{ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.3' d='M4.2 4.6C6.6 2.6 9.3 3.4 10.5 6.6L18.6 27.4'/%3E%3Cpath stroke-width='1.7' d='M11.9 11.2L3.2 27.6'/%3E%3C/svg%3E"); width:.5em; height:.7em; vertical-align:0; }
+@media(max-width:760px){ #t-zone .rf{ font-size:21px; } }
+/* пауза перед двумя финальными строками */
+#t-zone .chord{ margin-top:40px; }
+/* вторая финальная строка идёт во всю ширину, без деления на равные строки */
+#t-zone .chord .h2{ text-wrap:wrap; }
+/* вторая строка на телефоне делится по запятой: «…право на границу,» / «пережившее смену мира.»; где строка помещается целиком — одна строка, как было */
+@media(min-width:318px){ #t-zone .chord .h2 .c-p{ display:inline-block; } }
+@media(max-width:760px){
+  #t-zone .chord{ margin-top:30px; }
+  /* финальные строки на телефоне: первая в одну строку на любом экране, не крупнее самых крупных строк статьи */
+  #t-zone .chord .h1{ font-size:clamp(22px,7.1vw,27px); }
+  #t-zone .chord .h2{ font-size:clamp(17px,5.4vw,22px); }   /* было clamp(18px,5.7vw,22px): чуть меньше, чтобы первая половина строки вставала целиком и на самом узком телефоне */
+  /* рамка формулы на телефоне шире: линия видна по обе стороны ярлыка */
+  #t-zone .rbox{ width:min(318px,100%); }
+}
+</style>
+<style id="f-design">
+/* третий пункт под заглавием — вход на технический этаж; настоящая ссылка, вид как у соседнего пункта; принято автором 10.12.2026 */
+.tags a.t{ color:inherit; border-bottom:none; }
+/* на самом узком телефоне три пункта стоят в одну строку: промежутки чуть меньше */
+@media(max-width:345px){ .tags{ gap:12px; } }
+</style>
+<style id="s-design">
+/* проба: настоящие начертания Spectral — полужирное и курсив; файлы лежат только в папке этой пробной страницы.
+   Арабское письмо набрано Amiri (обычное и жирное — настоящие файлы общей папки); Spectral здесь — латиница, цифры, пробелы и знаки.
+   Полужирный Spectral нужен: латинские названия и цифры внутри strong. Курсив Spectral нужен только при наклонном виде (?slant=1). */
+/* арабский курсив. У Amiri наклонного начертания нет — наклон рисует браузер. Перечислены все шесть правил страницы, которые ставят курсив;
+   латинского курсива отдельно от арабского на странице нет. Класс ar-upright на <html> ставит эти места прямо; по умолчанию он включён.
+   Адрес с ?slant=1 снимает класс и показывает нынешний наклонный вид — для сравнения глазами */
+html.ar-upright .hero .sub,
+html.ar-upright .epigraph,
+html.ar-upright figure.vignette p,
+html.ar-upright .note-quiet,
+html.ar-upright .team-char,
+html.ar-upright .rfoot{ font-style:normal; }
+</style>
+<script>/* ?slant=1 — показать наклонное арабское письмо, как на живой странице (решение о начертании выделений — за автором) */
+if(/[?&]slant=1(&|$)/.test(location.search)){ document.documentElement.classList.remove('ar-upright'); }
+</script>
+<style id="ar-fix">/* проба: заголовок, подзаголовок и подпись каталога берут арабский шрифт сайта (Amiri), а не системный шрифт устройства. ?sys=1 — показать как сейчас на живой */
+html:not(.ar-sys) .hero h1{ font-family:'Cormorant',var(--ar-serif),serif; }
+html:not(.ar-sys) .hero .sub{ font-family:'Spectral',var(--ar-serif),Georgia,serif; }
+html:not(.ar-sys) .catalog .rlab{ font-family:'IBM Plex Mono',var(--ar-serif),monospace; }
+</style>
+<script>if(/[?&]sys=1/.test(location.search))document.documentElement.classList.add('ar-sys');</script>
+<style id="ar-b">
+
+/* записка о переводе под заглавием: тихая строка между подзаголовком и метками */
+.hero .tr-note{ font-family:'Spectral',var(--ar-serif),Georgia,serif; font-size:16px; line-height:1.6; color:var(--muted); margin:-10px 0 24px; max-width:64ch; text-wrap:pretty; }
+/* рамка блока: блок английский, набирается слева направо, выравнивание влево */
+#mm-bravo .cart{ direction:ltr; unicode-bidi:isolate; text-align:left; }
+#mm-bravo .cart-pre{ direction:ltr; text-align:left; }
+/* ярлык рамки итоговой формулы: арабский шрифт и кегль — как у ярлыков плашек статьи (.spec .stag); межбуквенного интервала нет — он рвёт вязь */
+#mm-bravo .rtag{ font-family:'IBM Plex Mono',var(--ar-sans),monospace; font-size:17.5px; letter-spacing:0; line-height:1.3; top:-.7em; }
+#mm-bravo .rf{ direction:ltr; unicode-bidi:isolate; }
+/* две финальные строки: арабский шрифт заголовков статьи */
+#mm-bravo .chord{ font-family:'Cormorant',var(--ar-serif),serif; }
+/* три определения «имя = толкование»: отступ продолжения стоит со стороны начала строки (справа) */
+#b-zone pre.b-def .r{ padding-left:0; padding-right:2ch; text-indent:-2ch; }
+@media(min-width:550px){
+  #b-zone pre.b-def .r{ padding-left:0; padding-right:10.5ch; text-indent:-10.5ch; }
+  #b-zone pre.b-def .t{ min-width:7.5ch; }   /* самое длинное имя «ثروة البيت» — 6,2 знака моноширинного */
+}
+/* коробка формул: запись читается слева направо, строки выровнены между собой по левому краю; сама запись прижата вправо, как остальные формулы страницы */
+#b-zone pre.code .b-ltr{ display:inline-block; text-align:left; }
+</style>
+<style id="d-design">
+
+/* пока читатель не выбрал тёмную, страница светлая и при тёмной системе: полосы прокрутки и служебные цвета браузера тоже светлые */
+:root{ color-scheme:light; }
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --inline-ink:#d9b667;
+  color-scheme:dark;
+}
+/* окно картриджа: полоса прокрутки в тон странице, без серой колеи браузера */
+:root[data-theme="dark"] #mm-bravo .cart-pre{ scrollbar-color:var(--seam) transparent; }
+}
+</style>
+<style id="sw-design">
+
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
+.top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
+.top .sw:focus{ outline:none; }
+/* с клавиатуры: пунктирная рамка вокруг рычажка */
+.top .sw:focus-visible .lv{ outline:1px dotted var(--muted); outline-offset:4px; }
+.top .sw .lv{ display:block; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+@media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
+/* самый узкий телефон: название, рычажок и три языка стоят в одну строку, без сдвига страницы вбок */
+@media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
+/* на бумаге рычажка нет: печать всегда светлая, переключать нечего */
+@media print{ .top .sw{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .top .sw .lv .mv{ transition:none; } }
+</style>
+<style id="k-size">/* по слову автора 12.12: окно блока показывает шестнадцать строк; дальше проматывается */
+#mm-bravo .cart-pre{ max-height:calc(16 * 1.6em); }
+</style>
+<style id="k-url">/* окно блока на самых узких экранах (до 345): адрес переносится после косой черты, а не посреди слова.
+   Метки переноса (wbr) ставит скрипт рядом с окном блока и только на такой ширине; шире они выключены, страница там не меняется. */
+@media(min-width:346px){ #mm-bravo .cart-pre wbr{ display:none; } }
+</style>
+<style id="e-design">
+
+@media(max-width:760px){
+  #mm-bravo .cart-pre .ln{ padding-left:min(calc((var(--i,0) + 2) * 1ch), 45%); }
+}
+</style>
+<style id="p-fix">@media print{ .top .lang a{ color:#73695a !important; } .top .lang a.on{ color:#8f3221 !important; } }</style>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <nav class="lang" aria-label="اللغة">
-      <a href="../en/foresight.html">EN</a><a href="../ru/foresight.html">RU</a><a href="../ar/foresight.html" class="on" aria-current="true">AR</a>
-    </nav>
+    <a class="brand" href="../ar/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Light / dark"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="اللغة">
+      <a href="../en/foresight.html">EN</a><a href="../ru/foresight.html">RU</a><a href="foresight.html" class="on" aria-current="true">AR</a>
+    </nav></span>
   </header>
 
 
@@ -506,7 +765,8 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
     <p class="eyebrow">wealthleap2070.io</p>
     <h1>استشراف الثروة <bdi>2070</bdi></h1>
     <p class="sub">رسم خريطة العبور عبر بوابة التفرّد</p>
-    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span></div>
+    <p class="tr-note">ملاحظة الترجمة: هذه نسخة عمل مترجمة من الروسية إلى العربية بالاعتماد على أدوات الذكاء الاصطناعي اللغوية. يرحّب المؤلف بتصويبات المتخصصين والقرّاء الناطقين بالعربية في المصطلحات، ونقل الأسماء، والصياغات الحسّاسة ثقافيًّا.</p>
+    <div class="tags"><span class="t on" data-target="#wl2070">WL2070</span><span class="t" data-target="#mathmodel">math.model</span><a class="t" href="https://wealthleap2070.io/floor/">tech.floor</a></div>
   </header>
 
   <hr class="seam">
@@ -514,7 +774,7 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
   <div class="forwhom">
     <p class="sum-lab">لمن هذه الخريطة</p>
     <div class="acc-body">
-      <p class="body">لأصحاب رؤوس الأموال والعائلات المالكة — أولئك الذين يقرّرون مصير الثروة الشخصية والعائلية على أفق أجيال. ولمن يقف إلى جانبهم: كبار مسؤولي الاستثمار في المكاتب العائلية <bdi>(family-office CIOs)</bdi>، والمحامين المتخصصين في الهيكلة، ومحلّلي الاستشراف — الذين مهمّتهم أن يروا أبعد من التقرير الفصلي. إن لم تجد نفسك هنا، أغلق الخريطة دون أسف. وإن كنت تعرف من يناسبه هذا — أوصِله إليهم. أو ألقِ نظرة على السجل أدناه: هذا هو الجمهور الذي عُوير عليه النموذج الرياضي في نهاية الوثيقة.</p>
+      <p class="body">لأصحاب رؤوس الأموال والعائلات المالكة لها — أولئك الذين يقرّرون مصير الثروة الشخصية والعائلية على أفق أجيال. ولمن يقف إلى جانبهم: كبار مسؤولي الاستثمار في المكاتب العائلية <bdi>(family-office CIOs)</bdi>، والمحامين المتخصصين في الهيكلة، ومحلّلي الاستشراف — الذين مهمّتهم أن يروا أبعد من التقرير الفصلي. إن لم تجد نفسك هنا، أغلق الخريطة دون أسف. وإن كنت تعرف من يناسبه هذا — أوصِله إليهم. أو ألقِ نظرة على السجل أدناه: هذا هو الجمهور الذي يخاطبه النموذج الرياضي في نهاية الوثيقة.</p>
 
       <details class="acc">
         <summary><span class="sum-lab">سجل الجمهور المستهدف</span><span class="sum-hint">قابل للتوسيع</span></summary>
@@ -606,7 +866,7 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
                 <div><strong>DC Finance — London FO &amp; HNW Conference</strong></div>
                 <div><strong>Cambridge Forums — EFOF</strong> (Milan)</div>
                 <div class="gh2">نوادٍ وشبكات عالمية:</div>
-                <div><strong>Tiger 21</strong> (NY/London/Zürich/SG) — ~1,000 عضو UHNW</div>
+                <div><strong>Tiger 21</strong> (NY/London/Zürich/SG) — ~2,000 عضو UHNW</div>
                 <div><strong>Campden IPI — Institute for Private Investors</strong> (عتبة $30M)</div>
                 <div><strong>Family Office Exchange — FOX</strong> (Chicago, عتبة $100M+)</div>
                 <div><strong>SFO Alliance</strong> — مكاتب عائلية فردية فقط، AUM $400M+</div>
@@ -667,7 +927,7 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
                 <div><strong>Art Basel</strong> · Artory / Arcual — مصدر وفعاليات فنية</div>
                 <div><strong>DMCC</strong> (Dubai: ألماس/ذهب/شاي) · Ogier / Walkers / Harneys — مكاتب محاماة أوفشور</div>
                 <div><strong>WestWater Research / Waterfind</strong> — تداول حقوق المياه</div>
-                <div><strong>IATA Slot Conference · ACI World</strong> — طيران (طائرات خاصة / فتحات)</div>
+                <div><strong>IATA Slot Conference · ACI World</strong> — طيران (طائرات خاصة / خانات زمنية)</div>
                 <div><strong>Toniic · The Conduit</strong> — مستثمرو أثر</div>
               </div></div>
 
@@ -695,40 +955,40 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
   <h2 class="lh" id="s1"><span class="code">S·01 الوسط</span><span class="n">1 ·</span> السؤال البديهي: لماذا 2070؟</h2>
   <p class="body">التاريخ نفسه اعتباطي. كان يمكن أن يكون <bdi>2073</bdi> أو <bdi>2077</bdi>. لكن المنهج دقيق دقّة هندسية. التفرّد ليس حدثًا واحدًا. إنه نظام يتسارع فيه تكاثف الأحداث دون نقطة وصول ثابتة. لأغراض هذا الاستشراف اخترنا الصورة المفتاحية: بوابة <bdi>AGI</bdi>. شكل البوابة ممرّ. خاصيّتها الفطرية: تسارع متتالٍ للتقنيات والاقتصادات والنزاعات والموجات الارتدادية التالية لها.</p>
   <p class="body">بقدر ما نتقدّم عبر البوابة، لا بدّ أن تتغيّر قوانين الحضارة التي صمدت آلاف السنين. لكن ليس في كل مكان، ولا لكل أحد، ولا دفعة واحدة. الحضارة ككلّ شديدة القصور الذاتي. وحامل هذا القصور هو الديناميكا الجيلية. من المعقول الافتراض أن «يَرَقة الحضارة» الكوكبية ستزحف عبر البوابة لجيلين على الأقل — تلك الأربعين إلى الخمسين سنة ذاتها. من الأجداد إلى الأحفاد.</p>
-  <aside class="note-quiet">الفرضية المؤسِّسة: تغفو — خمسة عشر أو خمسًا وعشرين أو خمسًا وأربعين سنة. وأثناء نومك تجري أعمق التحوّلات في التاريخ المدوَّن. السؤال عند الاستيقاظ ليس «كم مضى من الوقت» — السؤال هو «ما الذي لا يزال لي هنا». تقليل الغموض الاستراتيجي لهذا الجواب هو مهمّة الاستشراف. ونقترح حلّه من الطرف البعيد: العام 2070.</aside>
+  <aside class="note-quiet">الفرضية المؤسِّسة: تغفو — خمس عشرة أو خمسًا وعشرين أو خمسًا وأربعين سنة. وأثناء نومك تجري أعمق التحوّلات في التاريخ المدوَّن. السؤال عند الاستيقاظ ليس «كم مضى من الوقت» — السؤال هو «ما الذي لا يزال لي هنا». تقليل الغموض الاستراتيجي لهذا الجواب هو مهمّة الاستشراف. ونقترح حلّه من الطرف البعيد: العام 2070.</aside>
   <h3 class="sub">من أين نبدأ؟</h3>
   <p class="body">بالتصميم الأصلي، استشرافنا هو القطب المقابل — ردّ على مقالة سام ألتمان عام 2021 وأطروحتها المركزية: إذا فجّرت الروبوتات المدفوعة بالذكاء الاصطناعي العام الإنتاجية، فإن كل ما هو قابل للاستنساخ يرخص بلا هوادة وبتسارع متزايد. قانون مور لكل شيء: <a href="https://moores.samaltman.com"><bdi>moores.samaltman.com</bdi></a>.</p>
   <p class="body">ألتمان ينظر من أعلى إلى أسفل: الدولة، الضرائب، إعادة التوزيع. كل شيء سيرخص — إذن: افرض ضريبة على ما لن يرخص (الشركات والأرض)، وامنح الجميع حصّة من الكعكة. مشكلة الثروة تُحلّ بالسياسة. نحن ننظر من أسفل إلى أعلى: البيت، الغلاف، العبور. كل شيء سيرخص — إذن ابحث عمّا لن يرخص، وصلِّبه في صيغة، ومرّره عبر بوابة <bdi>AGI</bdi>. مشكلة الثروة تُحلّ بالهندسة.</p>
-  <p class="body">ألتمان يقول: القيمة ستوجد — السؤال لمن ستذهب. ونحن نقول: أ) السؤال هو ما الذي سيشكّل قيمة أصلًا؛ ب) لن ينجو كل شيء من العبور عبر البوابة. نقطته العمياء مبنيّة في موقعه: إنه بانٍ للذكاء الاصطناعي العام. وبحكم التعريف لا يستطيع أن يسأل: «ماذا لو أن <bdi>AGI</bdi> لا يُرخّص فحسب، بل يدمّر فئة القيمة ذاتها للقابل للاستنساخ؟» — لأن القابل للاستنساخ هو ما يبنيه. الرخص بالنسبة إليه خير حتمي. بالنسبة إلينا — بيئة جديدة يجب أن تنجو فيها الثروة. قارئه المواطن أو صانع السياسة. قارئنا البيت، واستمراريّته، والقمّة المتجسّدة لهرم الثروة العالمية.</p>
+  <p class="body">ألتمان يقول: القيمة ستوجد — السؤال لمن ستذهب. ونحن نقول: أ) السؤال هو ما الذي سيشكّل قيمة أصلًا؛ ب) الكثير لن ينجو عند عبور البوابة. نقطته العمياء مبنيّة في موقعه: إنه بانٍ للذكاء الاصطناعي العام. وبحكم التعريف لا يستطيع أن يسأل: «ماذا لو أن <bdi>AGI</bdi> لا يُرخّص فحسب، بل يدمّر فئة القيمة ذاتها للقابل للاستنساخ؟» — لأن القابل للاستنساخ هو ما يبنيه. الرخص بالنسبة إليه خير حتمي. بالنسبة إلينا — بيئة جديدة يجب أن تنجو فيها الثروة. قارئه المواطن أو صانع السياسة. قارئنا البيت، واستمراريّته، والقمّة المتجسّدة لهرم الثروة العالمية.</p>
 
   <h2 class="lh" id="s2"><span class="code">S·02 المنهج</span><span class="n">2 ·</span> القفزة إلى ارتفاع مستحيل</h2>
   <p class="kicker">الارتفاع المستحيل كمنهج</p>
-  <p class="body">اكتشاف هذا الاستشراف لا يكمن في فهرس الأصول بل في المنهج. قفزة نصف قرن إلى الأمام، عبر بوابة <bdi>AGI</bdi> وما بعدها، ليست توقعًا بل أسلوب اختراع. بتقديرنا، سيكون تكاثف التغيّر بين الآن و<bdi>2070</bdi> مكافئًا تقريبًا لأربعمئة إلى ستمئة سنة سابقة. عند هذا المعدّل من التسارع، يُعمى الاستشراف قصير المدى. أفق خمس سنوات كمصباح يدوي في الضباب: ترى مترًا أمامك، والهاوية على بُعد مترين. القفزة نصف قرن عبر بوابة التفرّد هي الطريقة الوحيدة لرؤية الصيغة: إطار عبثي يحرق قوالب الحاضر. نعثر على الثوابت هناك — ونفكّها راجعين إلى قرارات اليوم. ليست ترفًا، بل المنهج الوحيد الذي يعمل في عصر تعيد فيه سلاسل الاختراعات كتابة شيفرة الممكن.</p>
-  <p class="kicker">مسألتان تحدّيتان: المنظار والمِقراب</p>
-  <div class="lay"><div class="h">المنظار</div><p>عمرك أربعون إلى خمسون عامًا. لديك <bdi>$200M</bdi> من رأس المال الحرّ. وُلِد لك ابن. التحدي: أرسِل عشرة بالمئة (<bdi>$20M</bdi>) عبر جيلين — إلى حفيدك في عيد ميلاده العشرين. لكن بحيث لا تنخفض قوّتها الشرائية بأسعار اليوم، بل تنمو إن أمكن. لديك مبلغ واسم وتاريخ؛ وُصِف العصر. مسألة إدارية جديرة. حاول حلّها.</p></div>
-  <div class="lay"><div class="h">المِقراب</div><p>انظر أبعد الآن. أرسِل مليون دولار إلى المستقبل — لألف سنة<sup class="fn">*</sup>. ردّ الفعل «سيحسبونك مجنونًا» — علامة أن النمط الصحيح قد اشتغل. هكذا يُستقبَل أيّ تحدٍّ اختراعي سليم الصياغة حين يكسر القصور النفسي. مليون مركز بيانات مداري لتوصيل أرخص استدلال على الكوكب — قبل خمس سنوات كان جنونًا. في يونيو <bdi>2026</bdi> صار أساس أنجح طرح عام أوّلي — وأول ثروة بالتريليون — في التاريخ. نصف ساعة من هذه اللعبة الذهنية، والسؤال عن أربعين إلى خمسين سنة يكفّ عن أن يكون «إفرست».</p></div>
-  <aside class="spec"><div class="stag"><b>الزوج</b> · تكامل</div><div class="in"><p><strong>الزوج يعمل بتكامل:</strong> المِقراب يُعاير المقياس، والمنظار يُصوّب على الحلّ الملموس. ومن هناك يُنزل الممارسون المحترفون المكتشفات إلى خطوات واقعية اليوم.</p></div></aside>
+  <p class="body">اكتشاف هذا الاستشراف لا يكمن في فهرس الأصول بل في المنهج. قفزة نصف قرن إلى الأمام، عبر بوابة <bdi>AGI</bdi> وما بعدها، ليست توقعًا بل أسلوب اختراع. بتقديرنا، سيكون تكاثف التغيّر بين الآن و<bdi>2070</bdi> مكافئًا تقريبًا لأربعمئة إلى ستمئة سنة سابقة. عند هذا المعدّل من التسارع، يُعمى الاستشراف قصير المدى. أفق خمس سنوات كمصباح يدوي في الضباب: ترى مترًا أمامك، والهاوية على بُعد مترين. القفزة نصف قرن عبر بوابة التفرّد هي الطريقة الوحيدة لرؤية الصيغة: إطار عبثي يحرق قوالب الحاضر. نعثر على الثوابت هناك — ونفكّها راجعين إلى قرارات اليوم. ليست نزوةً، بل المنهج الوحيد الذي يعمل في عصر تعيد فيه سلاسل الاختراعات كتابة شيفرة الممكن.</p>
+  <p class="kicker">مسألتا تحدٍّ: منظار التصويب والمِقراب</p>
+  <div class="lay"><div class="h">منظار التصويب</div><p>عمرك أربعون إلى خمسون عامًا. لديك <bdi>$200M</bdi> من رأس المال الحرّ. وُلِد لك ابن. التحدي: أرسِل عشرة بالمئة (<bdi>$20M</bdi>) عبر جيلين — إلى حفيدك في عيد ميلاده العشرين. لكن بحيث لا تنخفض قوّتها الشرائية بأسعار اليوم، بل تنمو إن أمكن. لديك مبلغ واسم وتاريخ؛ وُصِف العصر. مسألة إدارية جديرة. حاول حلّها.</p></div>
+  <div class="lay"><div class="h">المِقراب</div><p>انظر أبعد الآن. أرسِل مليون دولار إلى المستقبل — لألف سنة<sup class="fn">*</sup>. ردّ الفعل «سيحسبونك مجنونًا» — علامة أن النمط الصحيح قد اشتغل. هكذا يُستقبَل أيّ تحدٍّ اختراعي سليم الصياغة حين يكسر القصور الذاتي النفسي. مليون مركز بيانات مداري لتوصيل أرخص استدلال على الكوكب — قبل خمس سنوات كان جنونًا. في يونيو <bdi>2026</bdi> صار أساس أكبر طرح عام أوّلي حتى ذلك الحين، وأول ثروة بالتريليون في التاريخ. نصف ساعة من هذه اللعبة الذهنية، والسؤال عن أربعين إلى خمسين سنة يكفّ عن أن يكون «إفرست».</p></div>
+  <aside class="spec"><div class="stag"><b>الأداتان</b> · تكامل</div><div class="in"><p><strong>تتكامل الأداتان:</strong> المِقراب يُعاير المقياس، والمنظار يُصوّب على الحلّ الملموس. ومن هناك يُنزل الممارسون المحترفون المكتشفات إلى خطوات واقعية اليوم.</p></div></aside>
   <p class="footnote"><span class="star">*</span>&nbsp; إن بدا ألف سنة طويلًا بشكل عبثي، ابدأ بمئتين. المهمّ أن تأخذ أفقًا مستحيلًا بوضوح — لك أنت. وما دامت اللعبة جارية، حُلّ المسألة بأمانة، وكأنها حقيقية وقابلة للتحقيق.</p>
 
   <h2 class="lh" id="s3"><span class="code">S·03 الحامل</span><span class="n">3 ·</span> الآلات ستفعل كل شيء. ماذا بعدها؟</h2>
   <aside class="spec"><div class="stag"><b>سؤال في الثانية صباحًا</b></div><div class="in"><p>لمن يستيقظ ليلًا متسائلًا: «ما الذي من كل هذا سيساوي شيئًا حين تستطيع الآلات فعل كل شيء؟»</p></div></aside>
-  <aside class="spec"><div class="stag"><b>الجواب الوحشي الصريح</b></div><div class="in"><p>الآلات ستفعل كل شيء. ليس السؤال «هل» — السؤال عن الوتيرة. لنفترض أنه بحلول <bdi>2050</bdi> أصبح إنتاج القابل للاستنساخ مجانيًّا عمليًّا. ماذا بعد ذلك؟</p></div></aside>
+  <aside class="spec"><div class="stag"><b>الجواب الصريح بلا رحمة</b></div><div class="in"><p>الآلات ستفعل كل شيء. ليس السؤال «هل» — السؤال عن الوتيرة. لنفترض أنه بحلول <bdi>2050</bdi> أصبح إنتاج القابل للاستنساخ مجانيًّا عمليًّا. ماذا بعد ذلك؟</p></div></aside>
   <p class="body"><strong>التشخيص: الثروة لن تختفي — ستغيّر حاملها. كما فعلت مرّات كثيرة من قبل.</strong></p>
   <p class="body">في كل مرة، الحامل السابق لم يُصفَّر — فقد وظيفة النقد لكنه احتفظ بوظيفة الشيء. الذهب كفّ عن أن يكون عملة لكنه لم يكفّ عن أن يكون ذهبًا. الأرض كفّت عن أن تكون المقياس الأول للثروة لكنها لم تكفّ عن أن تُطعِم. في كل انتقال، الحامل الذي بقي في الأسفل خسر أمام ما قفز فوقه. لكن الشيء ذاته — إن اجتاز المرشّح (ندرة، حقوق، سيولة، ذوق) — بقي.</p>
-  <p class="body">السؤال الحقيقي، إذن، ليس «ما الذي سيساوي شيئًا» بل <strong>«ما الذي سيكفّ عن أن يكون نقدًا وهو يبقى شيئًا — وما الذي سيكفّ عن أن يكون شيئًا أصلًا»</strong>. الخطّ يمرّ بالضبط على خطّ قابلية الاستنساخ. كل ما تستطيع الروبوتات المدفوعة بـ<bdi>AGI</bdi> «طباعته» سيكفّ عن أن يكون نقدًا وشيئًا بالمعنى الاقتصادي. ليست خسارة — إنه تحرير: القابل للاستنساخ يصبح مجانيًّا، وهذا رائع. لكن من كانت ثروته بأكملها من القابل للاستنساخ سيكتشف ذات صباح أنه يملك المجاني.</p>
+  <p class="body">السؤال الحقيقي، إذن، ليس «ما الذي سيساوي شيئًا» بل <strong>«ما الذي سيكفّ عن أن يكون نقدًا وهو يبقى شيئًا — وما الذي سيكفّ عن أن يكون شيئًا أصلًا»</strong>. الخطّ يمرّ بالضبط على خطّ قابلية الاستنساخ. كل ما تستطيع الروبوتات المدفوعة بـ<bdi>AGI</bdi> «طباعته» سيكفّ عن أن يكون نقدًا وشيئًا بالمعنى الاقتصادي. ليست خسارة — إنه تحرير: ما كان شحيحًا يصبح مجانيًّا، وهذا رائع. لكن من كانت ثروته بأكملها من القابل للاستنساخ سيكتشف ذات صباح أنه يملك المجاني.</p>
   <span class="note-mono">ذهب الكويكبات</span>
   <figure class="vignette">
-    <p>الذهب، كمعدن نفيس، نجا من كل شيء: إمبراطوريات، حروب، موت العملات. خمسة آلاف سنة كان مرادفًا لكلمة «إلى الأبد». لكن قيمته ليست في قلّته، بل في أنه لن يكون هناك المزيد تقريبًا. هذه علاوة المحدودية: مضادّ الإلزام <bdi>(anti-fiat)</bdi>. لا يُطبع.</p>
-    <p>الفضاء يغيّر هذا — وليس كما يبدو. لن يصطاد أحد الذهب على الكويكبات. لكن حين يبدأ التصنيع المداري بطحن الأجسام المعدنية لأجل الحديد والنيكل والماء — للمحطات والسفن — سيتساقط الذهب من تلقاء نفسه، كصيد عرَضي. لا يُستخرج؛ يقع في المخلّفات. والسوق ستنزع علاوة المحدودية ليس حين تصل أول طنّة إلى مدار الأرض، بل حين يظهر أول مشروع ذو مصداقية. على منحنى التوقعات، لا على منحنى التسليم.</p>
+    <p>الذهب، كمعدن نفيس، نجا من كل شيء: إمبراطوريات، حروب، موت العملات. خمسة آلاف سنة كان مرادفًا لكلمة «إلى الأبد». لكن قيمته ليست في قلّته، بل في أنه لن يكون هناك المزيد تقريبًا. هذه علاوة المحدودية: مضادّ النقد الإلزامي <bdi>(anti-fiat)</bdi>. لا يُطبع.</p>
+    <p>الفضاء يغيّر هذا — وليس كما يبدو. لن يصطاد أحد الذهب على الكويكبات. لكن حين يبدأ التصنيع المداري بطحن الأجسام المعدنية لأجل الحديد والنيكل والماء — للمحطات والسفن — سيتساقط الذهب من تلقاء نفسه، كصيد عرَضي. لا يُستخرج؛ يقع في المخلّفات. والسوق ستنزع علاوة المحدودية ليس حين يصل أول طنّ إلى مدار الأرض، بل حين يظهر أول مشروع ذو مصداقية. على منحنى التوقعات، لا على منحنى التسليم.</p>
     <p>لكن ها هو المهمّ: علاوة المحدودية لا تختفي. تهاجر — صعودًا، إلى ما لا يلحقه حتى الطريق المداري السريع. إلى حجر ملوّن استغرق تشكّله ملايين السنين. إلى إحداثيات لا تُنسخ. إلى سيرة لا تُطبع. الفضاء يأخذ من الذهب — الهرم يرث.</p>
   </figure>
   <p class="body"><strong>الآن، بلا مواربة: ما الذي سيبقى بالضبط.</strong></p>
   <div class="lay"><p class="runin">أولًا وقبل كل شيء — <b>الزمن</b>.</p><p>ليس بالمعنى الشعري، بل بالمعنى الحرفي. أصل جُمّد فيه زمن لا يمكن تسريعه ولا تكراره. حجر تشكّل على مدى <bdi>20</bdi> مليون سنة. تيروار صنعته جيولوجيا بعينها بمناخ محلي بعينه. تعتيق لا يمكن تسريعه. يستطيع الذكاء الاصطناعي العام أن يفعل كل شيء، إلا شيئًا واحدًا: لا يعرف كيف يصنع «قديمًا». ولن يعرف — ليس هذا قيدًا تقنيًّا، إنه خاصية الزمن.</p></div>
   <div class="lay"><p class="runin">ثانيًا — <b>المكان</b>.</p><p>إحداثية مربوطة بتدفّق. رصيف في مضيق. واجهة مائية <bdi>(waterfront)</bdi> يلتقي عندها الماء والناس. ينبوع بحرارة لا توجد إلا هنا. يستطيع <bdi>AGI</bdi> بناء أيّ منشأة — لكنه لا يستطيع إنشاء نقطة ثانية بالإحداثيات نفسها والمنظر نفسه والهيدرولوجيا نفسها. المكان لا يتوسّع.</p></div>
-  <div class="lay"><p class="runin">ثالثًا — <b>نقطة الاختناق</b>.</p><p>حقّ عبور عبر موضع ضيّق. فتحة، تردّد، رصيف، ممرّ جبلي. عددها محدود بالفيزياء أو بالقانون. وكلما تكاثف التدفّق — وعالم <bdi>AGI</bdi> عالم أقصى تدفّق — ازدادت قيمة كل حاجز تحصيل. مفارقة الوفرة: كلما زاد كل شيء، ازدادت قيمة كل «عبور» محدود.</p></div>
-  <div class="lay"><p class="runin">رابعًا — <b>الأصالة</b>.</p><p>السيرة المُثبتة للشيء. ليس الشيء ذاته — بل سيرته. يستطيع <bdi>AGI</bdi> تخليق ياقوتة مثالية. لا يستطيع تخليق «هذه الياقوتة كانت ملك نظام حيدر آباد». الأصالة غير متاحة للإنتاج بالتعريف. وكلما اكتمل الاصطناعي، ارتفعت علاوة الأصيل — الكمال الاصطناعي يولّد الطلب على نقيضه.</p></div>
+  <div class="lay"><p class="runin">ثالثًا — <b>نقطة الاختناق</b>.</p><p>حقّ عبور عبر موضع ضيّق. خانة زمنية، تردّد، رصيف، ممرّ جبلي. عددها محدود بالفيزياء أو بالقانون. وكلما تكاثف التدفّق — وعالم <bdi>AGI</bdi> عالم أقصى تدفّق — ازدادت قيمة كل حاجز تحصيل. مفارقة الوفرة: كلما زاد كل شيء، ازدادت قيمة كل «عبور» محدود.</p></div>
+  <div class="lay"><p class="runin">رابعًا — <b>السيرة المُثبتة للشيء</b>.</p><p>ليس الشيء ذاته — بل سيرته. يستطيع <bdi>AGI</bdi> تخليق ياقوتة مثالية. لا يستطيع تخليق «هذه الياقوتة كانت ملك نظام حيدر آباد». الأصالة غير متاحة للإنتاج بالتعريف. وكلما اكتمل الاصطناعي، ارتفعت علاوة الأصيل — الكمال الاصطناعي يولّد الطلب على نقيضه.</p></div>
   <p class="body"><strong>ما سيموت حتمًا كثروة:</strong></p>
-  <p class="body">كل ما يقوم على لامماثلة المعلومات (أنا أعرف وأنت لا — <bdi>AGI</bdi> سيُسوّي ذلك)؛ كل ما يقوم على مهارة تنفيذ بلا حامل (عملية بلا صاحب — تُؤتمت)؛ كل ما يقوم على شُحّ الحوسبة (<bdi>compute</bdi> سترخص بأوامر عظمى)؛ الشريحة الوسطى من أيّ شيء (حجر متوسط، موقع متوسط، فنّ متوسط) — كلها منطقة يلتهم فيها الاصطناعي والحجم العلاوة.</p>
+  <p class="body">كل ما يقوم على عدم تماثل المعلومات (أنا أعرف وأنت لا — <bdi>AGI</bdi> سيُسوّي ذلك)؛ كل ما يقوم على مهارة تنفيذ بلا حامل (عملية بلا صاحب — تُؤتمت)؛ كل ما يقوم على شُحّ الحوسبة (<bdi>compute</bdi> ستصبح أرخص بعشرات المرّات، بل بمئاتها)؛ الشريحة الوسطى من أيّ شيء (حجر متوسط، موقع متوسط، فنّ متوسط) — كلها منطقة يلتهم فيها الاصطناعي والحجم العلاوة.</p>
   <p class="body"><strong>ما وراء الأفق — ماذا لو ماتت الحاجة إلى الندرة ذاتها؟</strong></p>
   <p class="body">واجهة عصبية تمنح إحساس امتلاك أيّ شيء — نظريًّا تقتل الاستهلاك المدفوع بالمكانة. لكن. المكانة ليست الوظيفة الوحيدة للندرة. هناك وظيفة ثانية: <strong>مرساة لهوية البيت</strong>. «هذا لنا، كان لنا، وسيبقى لنا» — ليس هذا عن المكانة، بل عن التماسك عبر الأجيال. القبيلة بلا طوطم تتفكّك. والعائلة التي لا تملك شيئًا موروثًا خاصًّا بها تكفّ عن كونها عائلة. يمكن للواجهة العصبية أن تحاكي الملكية، لكنها لا تستطيع أن تحاكي الاستمرارية. لذلك ستنجو قمة الهرم حتى من الواجهات العصبية — لكن لسبب مختلف عمّا يبدو اليوم. ليس كأصل. بل كطوطم.</p>
 
@@ -738,61 +998,63 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
     <div class="row"><div class="w">قديمًا</div><div class="g">زمن مجمّد — حجر كريم، تيروار، تعتيق. <bdi>AGI</bdi> لا يعرف كيف يصنع «قديمًا».</div></div>
     <div class="row"><div class="w">هنا</div><div class="g">مكان مشدود إلى الإحداثيات والتدفّق. لا يتوسّع.</div></div>
     <div class="row"><div class="w">العبور</div><div class="g">نقطة اختناق، حقّ عبور. كلما تكاثف التدفّق، ازدادت قيمة الحاجز.</div></div>
-    <div class="row"><div class="w">الأصيل</div><div class="g">أصالة، سيرة مُثبتة. الأصالة لا تُصنع.</div></div>
+    <div class="row"><div class="w">الأصيل</div><div class="g">سيرة مُثبتة. الأصالة لا تُصنع.</div></div>
   </div>
   <div style="height:.8em" aria-hidden="true"></div>
   <p class="kicker">ملاحظة على الهامش</p>
   <p class="body">هذا الاستشراف لا يُخاصم الخبرة المتراكمة. مبنى إيرادي بجوار <bdi>Sagrada Familia</bdi> ثابت لا يتغيّر تمامًا كقمة هرم الأحجار الكريمة الملوّنة. مع <bdi>AGI</bdi> أو بدونه، مع واجهات عصبية أو بدونها — على مدى جيلين لن يتغيّر البديهي. القارئ الذي يملك مبنى عريقًا في وسط برشلونة يعرف: مبناه سيساوي ملايين بعد قرن. وهو محقّ.</p>
-  <p class="body">ومع ذلك فإن تيار التغيير لا يهدأ. الحجم، السرعة، سلاسل التشعّبات — كلها ستستمر في التصاعد ولن تبلغ هضبة قبل منتصف القرن. زائد جيل آخر للتكيّف. عاصفة بهذا الحجم لا نظير لها في التاريخ المدوَّن. قيمة الخريطة ليست في قلب خبرة أحد. إنها في شيئين. الأول: رؤية الصيغة خلف مشكال الأحداث — إيجاد عين الإعصار. الثاني: المتانة النفسية. من يملك الخريطة لا يفزع حين يفزع الجميع. لا يبيع عند القاع. لا ينجرّ وراء الهوس. لا يقضي سنة في قرار يستغرق مع الخريطة أسبوعًا. العاصفة واحدة — الخسائر مختلفة.</p>
+  <p class="body">ومع ذلك فإن تيار التغيير لا يهدأ. الحجم، السرعة، سلاسل التشعّبات — كلها ستستمر في التصاعد ولن تبلغ هضبة قبل منتصف القرن. زائد جيل آخر للتكيّف. عاصفة بهذا الحجم لا نظير لها في التاريخ المدوَّن. قيمة الخريطة ليست في أن تقلب خبرة أحد. إنها في شيئين. الأول: رؤية الصيغة خلف مشكال الأحداث — إيجاد عين الإعصار. الثاني: المتانة النفسية. من يملك الخريطة لا يفزع حين يفزع الجميع. لا يبيع عند القاع. لا ينجرّ وراء الهوس. لا يقضي سنة في قرار يستغرق مع الخريطة أسبوعًا. العاصفة واحدة — الخسائر مختلفة.</p>
 
   <h2 class="lh" id="s4"><span class="code">S·04 الحقيبة</span><span class="n">4 ·</span> التجربة: «حقيبة إلى المستقبل»</h2>
   <aside class="note-quiet">السؤال القديم للعبور: ماذا نضع في الحقيبة؟<br>السؤال الجديد: أيّ صيغة تعبر البوابة؟</aside>
   <p class="body">لكن بلا «الحقيبة» تبقى الخريطة فلسفة صرفة.<br>فيمَ إذن يُستثمر اليوم لإرسال الثروة إلى الذات أو العائلة على مدى جيل أو جيلين؟ لا ندّعي إجابات جاهزة، بل نعرض تجربة فكرية.</p>
   <p class="body"><strong>الفرضية الكاملة:</strong> الروبوتات المدفوعة بـ<bdi>AGI</bdi> تُفجّر الإنتاجية والقابل للاستنساخ يرخص بتسارع. على هذه الخلفية، يفوز ما لا يمكن إنتاجه إضافيًّا في حدود المنظومة الشمسية. لم يعد «يُطبع»، ولا تُخفَّف ندرته بالتقنية. حجم كعكة الثروة الإجمالية ينمو أيضًا؛ والمشترون الأثرياء يزدادون. ومنه ينمو أيضًا الطلب على الأصول العُلوية غير القابلة للاستنساخ التي اعتبرها الأثرياء ثمينة لقرون.</p>
-  <p class="body">القسم أعلاه وصف القنوات الحاملة للعبور عبر البوابة.<br>الآن نضيف مرشّحًا من أربعة مضاعفات-حواجز:</p>
-  <div class="spec"><div class="stag"><b>الحواجز</b> · مرشّح الاكتمال</div><div class="core"><p class="f"><span class="fit-phrase">الندرة <span class="op">×</span> الحقوق <span class="op">×</span> السيولة <span class="op">×</span> الذوق</span></p><p class="glo"><b>صفر في أيّ مضاعف — صفر في المخرَج.</b></p></div></div>
-  <p class="body">يجب أن تكون الندرة قابلة للتدقيق — لا يمكن رسمها بالاصطناعي. محميّة بالحقوق — يمكن الدفاع عنها في محكمة أو بروتوكول. سائلة — يوجد سوق خروج دون فقدان نصف القيمة. مقاوِمة للذوق — تنجو من تبدّلات الموضة والأجيال. إذا لم يصمد حتى شرط واحد من الأربعة، فعدم القابلية للاستنساخ وحده لا ينقذ.</p>
-  <aside class="cond">إذا لم تكن الندرة قابلة للتحقّق، سيُصطنعونها.<br>إذا لم يحمِ الحقّ، سيأخذونها.<br>إذا لم تكن هناك سيولة، سيرث الورثة لا رأس مال بل فخًّا بلا مخرج.<br>إذا لم ينجُ الذوق من الأجيال، ستتعفّن علاوة المكانة.</aside>
+  <p class="body">القسم أعلاه وصف القنوات الحاملة للعبور عبر البوابة.<br>الآن نضيف مرشّحًا من أربعة عوامل-حواجز:</p>
+  <div class="spec"><div class="stag"><b>الحواجز</b> · مرشّح الاكتمال</div><div class="core"><p class="f"><span class="fit-phrase">الندرة <span class="op">×</span> الحقوق <span class="op">×</span> السيولة <span class="op">×</span> الذوق</span></p><p class="glo"><b>صفر في أيّ عامل — صفر في المخرَج.</b></p></div></div>
+  <p class="body">يجب أن تكون الندرة قابلة للتدقيق — لا يمكن تزييفها بالاصطناعي. محميّة بالحقوق — يمكن الدفاع عنها في محكمة أو بروتوكول. سائلة — يوجد سوق خروج دون فقدان نصف القيمة. مقاوِمة لتقلّبات الذوق — تنجو من تبدّلات الموضة والأجيال. إذا اختلّ ولو شرط واحد من الأربعة، فعدم القابلية للاستنساخ وحده لا ينقذ.</p>
+  <aside class="cond">إذا لم تكن الندرة قابلة للتحقّق، سيصطنعونها.<br>إذا لم يحمِ الحقّ، سيأخذونها.<br>إذا لم تكن هناك سيولة، سيرث الورثة لا رأس مال بل ما يُقدَّس ولا يُباع.<br>إذا لم ينجُ الذوق من الأجيال، ستتعفّن علاوة المكانة.</aside>
   <p style="font-family:'Cormorant','Amiri',serif;font-weight:700;font-size:clamp(22px,4.4vw,27px);color:var(--ink);letter-spacing:.01em;margin:1.2em 0 .4em;">التجربة:</p>
-  <p class="body">خطوتان. الأولى — نملأ الحقيبة بمواضع تعبر الحواجز. الثانية — نُقفلها في غلاف لجيلين. الرسم التقريبي ناقص عمدًا، وفيه مواضع استفزازية — هكذا قُصد. مرّره عبر المرشّح والنموذج الرياضي للاستشراف، واجمع قائمتك، وناقشها مع من تثق بهم.</p>
+  <p class="body">خطوتان. الأولى — نملأ الحقيبة بعناصر تعبر الحواجز. الثانية — نُقفلها في غلاف لجيلين. الرسم التقريبي ناقص عمدًا، وفيه مواضع استفزازية — هكذا قُصد. مرّره عبر المرشّح والنموذج الرياضي للاستشراف، واجمع قائمتك، وناقشها مع من تثق بهم.</p>
 
   <h3 class="step">الخطوة 1. إرسال الحقيبة إلى المستقبل</h3>
   <ol class="list">
     <li>أراضٍ ممتازة <bdi>A+</bdi> في عُقد مستقرة: واجهات مائية حقيقية وإطلالات مرتفعة، أحياء تاريخية، «أرصفة حضارة» جزرية. المفتاح ليس «المتر المربع» بل <strong>عقدة التدفّق</strong> (الماء/الثقافة/غيرها).</li>
     <li>حقوق مياه وواجهات مائية في أحواض شحيحة (ريّ، تبريد، أرصفة). حتى مع تحلية رخيصة، تبقى الهيدرولوجيا المحلية والسند القانوني نقطتي اختناق.</li>
     <li>مواقع جيوحرارية وينابيع (حرارة/تدفّق فريدان). الطاقة قد ترخص، لكن مصدرًا بعينه في موقع بعينه محدود.</li>
-    <li>أحجار كريمة ملوّنة عُليا بسلسلة مصدر لا تشوبها شائبة (<bdi>Kashmir sapphire</bdi>، <bdi>Burmese ruby</bdi>، وغيرها). قمة الهرم فقط أو ما يقاربها — زائد تقارير مختبرية وتاريخ موثّق.</li>
+    <li>أحجار كريمة طبيعية ملوّنة عُليا بسلسلة مصدر لا تشوبها شائبة (<bdi>Kashmir sapphire</bdi>، <bdi>Burmese ruby</bdi>، وغيرها). قمة الهرم فقط أو ما يقاربها — زائد تقارير مختبرية وتاريخ موثّق.</li>
     <li>تيروارات تربة-مناخ (كَرمة/شاي/زيتون) بـ«مكان» قابل للإثبات. ليست الزراعة السلعية بل التيروار كعلامة تجارية.</li>
     <li>حقوق طويلة الأمد في عُقد بنية تحتية: موانئ/مراسٍ/أهوسة/مراسٍ للمراكب/ممرّات جبلية/تلفريكات. هذه «حواجز تحصيل» على تدفّقات دائمة.</li>
-    <li>طيف/تردّدات/«فتحات» (بما فيها فتحات الطيران والموانئ). لا تُطبع؛ والسوق محافظة بطبيعتها؛ والطلب ينمو مع تكاثف التدفّق. للعائلة — عبر صناديق/شراكات.</li>
-    <li>عضويات مدنية «أرستقراطية» (نوادٍ خاصة/مدارس/موانئ) محدودة الإصدار وإعادة البيع. المقصود الوصول إلى الأشخاص والصفقات، لا الديكور.</li>
+    <li>طيف/تردّدات/«خانات زمنية» (منها خانات المطارات والموانئ). لا تُطبع؛ والسوق محافظة بطبيعتها؛ والطلب ينمو مع تكاثف التدفّق. للعائلة — عبر صناديق/شراكات.</li>
+    <li>عضويات «أرستقراطية» في المدن (نوادٍ خاصة/مدارس/مراسٍ) محدودة الإصدار مع حقّ إعادة البيع. المقصود الوصول إلى الأشخاص والصفقات، لا الديكور.</li>
     <li>فنّ بمستوى المتحف مع تاريخ عرض (الكلاسيكي، لا الموضة). سيولة عبر منصات الدرجة الأولى.</li>
     <li>قطع تاريخية موثّقة (أدوات، خرائط، أجهزة علمية، مخطوطات ذات دلالة). ليس «العتيق لأجل العتيق» بل معالم الحضارة.</li>
-    <li>فتحات مدارية/قمرية وطيف — حاليًّا فقط عبر حصص في مشغّلين/امتيازات. المخاطرة عالية، والحصة في المحفظة صغيرة.</li>
+    <li>مواقع مدارية/قمرية وطيف — حاليًّا فقط عبر حصص في مشغّلين/امتيازات. المخاطرة عالية، والحصة في المحفظة صغيرة.</li>
     <li>ملاذات طبيعية (مرتفعات معتدلة/ماء/غابات) — ليس للمضاربة بل كأصل تأمين عائلي.</li>
   </ol>
 
   <div style="height:.53em" aria-hidden="true"></div>
+  <!-- ОТКРЫТОЕ МЕСТО (О-01, О-02, О-04): вставка об Ибн Хальдуне и счёт «семь культур» стоят только в арабской и ждут решения автора; не править и не удалять -->
   <p class="kicker">من القبقاب إلى القبقاب · سبع ثقافات، حلقة واحدة</p>
-  <p class="body">تظهر «قاعدة الأجيال الثلاثة» في إحدى أبكر صيَغها المكتوبة في العربية. يرى ابن خلدون أن «عمر الدولة لا يعدو في الغالب ثلاثة أجيال». القوس ذاته: الجدّ يبني في خشونة البداوة ← الابن يثبّت ويتمتّع ← الحفيد ينحدر في الترف. المحرّك — العصبية: تقوى في طور البداوة وتضعف بتقدّم الحضارة. وفي المثل الشعبي: <strong>«اللي تخلّفه الجدود تفنيه القرود».</strong></p>
-  <p class="body">والأصل الإنكليزي لـ«قاعدة الأجيال الثلاثة» مثلٌ من لانكشير (شمال إنكلترا الصناعي؛ القبقاب حذاء العمل ذو النعل الخشبي): <strong>«From clogs to clogs is only three generations».</strong> القوس مبني في الصيغة ذاتها: الجدّ يكسب في القبقاب ← الابن يُنمّي ويُنفق في الحذاء الجلدي ← الحفيد يعود إلى القبقاب.</p>
+  <p class="body">في الكتابات العربية صيغة مبكّرة لـ«قاعدة الأجيال الثلاثة» تتعلّق بعمر الدولة لا بثروة البيت. يرى ابن خلدون أن «عمر الدولة لا يعدو في الغالب ثلاثة أجيال». القوس ذاته: الجدّ يبني في خشونة البداوة ← الابن يثبّت ويتمتّع ← الحفيد ينحدر في الترف. المحرّك — العصبية: تقوى في طور البداوة وتضعف بتقدّم الحضارة. وفي المثل الشعبي: <strong>«اللي تخلّفه الجدود تفنيه القرود».</strong></p>
+  <p class="body">والأصل الإنجليزي لـ«قاعدة الأجيال الثلاثة» مثلٌ من لانكشير (شمال إنجلترا الصناعي؛ القبقاب حذاء العمل ذو النعل الخشبي): <strong>«From clogs to clogs is only three generations».</strong> وهو مثلٌ شعبيّ من مقاطعات صناعة النسيج. القوس مبني في الصيغة ذاتها: الجدّ يكسب في القبقاب ← الابن يُنمّي ويُنفق في الحذاء الجلدي ← الحفيد يعود إلى القبقاب.</p>
   <p class="body">القوس نفسه يظهر مستقلًّا في ثقافات أخرى:</p>
   <ul class="list">
-    <li><strong>الولايات المتحدة:</strong> <bdi>«Shirtsleeves to shirtsleeves in three generations»</bdi> — يُنسب غالبًا إلى كارنيغي، لكنه تكييف للصيغة الإنكليزية، لا اختراعه.</li>
-    <li><strong>اسكتلندا:</strong> <bdi>«The father buys, the son builds, the grandchild sells, and his son begs.»</bdi></li>
+    <li><strong>الولايات المتحدة:</strong> <bdi>«Shirtsleeves to shirtsleeves in three generations»</bdi> — يُنسب غالبًا إلى كارنيغي، لكنه تكييف للصيغة الإنجليزية، لا اختراعه.</li>
+    <li><strong>اسكتلندا:</strong> <bdi>«The father buys, the son builds, the grandchild sells, and his son begs»</bdi>.</li>
     <li><strong>الصين:</strong> <bdi>富不过三代</bdi> (fù bù guò sān dài) — «الثروة لا تتجاوز ثلاثة أجيال».</li>
-    <li><strong>اليابان:</strong> <bdi>売り家と唐様で書く三代目</bdi> — «الجيل الثالث يكتب إعلان ‚بيت للبيع' بخطّ صيني فاخر»: الحفيد مثقّف إلى درجة أنه يُخطّط تصفية تركة جدّه بخطّ جميل. أسمّ النسخ على الإطلاق.</li>
+    <li><strong>اليابان:</strong> <bdi>売り家と唐様で書く三代目</bdi> — «الجيل الثالث يكتب إعلان ”بيت للبيع“ بخطّ صيني فاخر»: الحفيد مثقّف إلى درجة أنه يخطّ تصفية تركة جدّه بخطّ جميل. أسمّ النسخ على الإطلاق.</li>
     <li><strong>إيطاليا:</strong> <bdi>«dalla stalla alle stelle e ritorno»</bdi> — من الحظيرة إلى النجوم والعودة.</li>
   </ul>
   <div style="height:.27em" aria-hidden="true"></div>
 
   <h3 class="step">الخطوة 2. كسر «حلقة الانحدار» للأجيال الثلاثة<br><span>[إرسال الثروة إلى الأحفاد]</span></h3>
-  <p class="body">سبع ثقافات أخطأت فحسبت النقص قانون طبيعة وسمّته «قاعدة الأجيال الثلاثة». المهندس يقرأ الأمر على نحو آخر: عطل متكرّر ليس حكم طبيعة بل مسألة هندسية. قد لا يوجد حلّ كامل دون إعادة بناء الطبيعة البشرية ذاتها. لكن هناك فرضية هندسية: ضع الحلقة الضعيفة على قضبان خارجية. كسر حلقة الانحدار لا يكون بتربية ورثة أفضل، بل بمأسسة رأس المال<sup class="fn">*</sup>.</p>
+  <!-- ОТКРЫТОЕ МЕСТО (О-03): «семь культур» — решается вместе со вставкой об Ибн Хальдуне -->
+  <p class="body">سبع ثقافات أخطأت فحسبت عدم الاكتمال قانون طبيعة وسمّته «قاعدة الأجيال الثلاثة». المهندس يقرأ الأمر على نحو آخر: عطل متكرّر ليس حكم طبيعة بل مسألة هندسية. قد لا يوجد حلّ كامل دون إعادة بناء الطبيعة البشرية ذاتها. لكن هناك فرضية هندسية: ضع الحلقة الضعيفة على قضبان خارجية. كسر حلقة الانحدار لا يكون بتربية ورثة أفضل، بل بمأسسة رأس المال<sup class="fn">*</sup>.</p>
   <p class="body"><strong>تُقفل الأصول داخل غلاف مؤسسي ثلاثي الطبقات، يحكمه نظام أساسي:</strong></p>
   <dl class="kv">
     <dt><bdi>Core Vault</bdi></dt><dd>يحفظ النواة التي لا تُمسّ من الندرات: أراضٍ ممتازة <bdi>A+</bdi>، حقوق في نقاط اختناق، فنّ بمستوى المتحف — بموجب النظام الأساسي لا تُباع ولا تُرهن؛ يُسحب الدخل فقط.</dd>
     <dt><bdi>Flow HoldCo</bdi></dt><dd>يدير الأصول السائلة والمدرّة بحسب بروتوكول: شراء، بيع، إعادة توازن.</dd>
-    <dt><bdi>OpsCo</bdi></dt><dd>يتحمّل المخاطر التشغيلية ولا يملك وصولًا إلى النواة. لا «زرّ واحد»: القرارات بشأن النواة تتطلّب نِصابًا أعلى مع حقّ نقض الحامي (<bdi>protector</bdi>)؛ وقريبًا بمشاركة حافظ مدعوم بالذكاء الاصطناعي العام (<bdi>AGI custodian</bdi>).</dd>
+    <dt><bdi>OpsCo</bdi></dt><dd>يتحمّل المخاطر التشغيلية ولا يملك وصولًا إلى النواة. لا «زرّ واحد»: القرارات بشأن النواة تتطلّب نِصابًا أعلى مع حقّ نقض الحامي (<bdi>protector</bdi>)؛ وقريبًا بمشاركة حافظ مدعوم بالذكاء الاصطناعي العام (<bdi>AGI guardian</bdi>).</dd>
   </dl>
   <p class="body">من هنا تعمل الهندسة المعمارية — لا «القيم العائلية»:</p>
   <p class="body">صيغة صرف، إعادة توازن سنوية ضمن ممرّات، آليات إيقاف تلقائي عند الانخفاضات، وسادة سيولة بعملات وبلدان متعددة، حماية متعددة المفاتيح (<bdi>multisig</bdi>)، آلية <bdi>dead-man switch</bdi> على المفاتيح، إثبات حفظ للأصل (<bdi>proof-of-custody</bdi>) للندرات، ومسارات خروج موقّعة مسبقًا. تُفصل حقوق التصويت عن الوصول إلى المال. لا يحصل الوريث على توزيعات إلا بعد ترخيص (<bdi>heir licensing</bdi>) — تدريب عملي واختبار على سياسة المحفظة.</p>
@@ -819,7 +1081,7 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
     <div class="r"><span class="t">حمولة بلا غلاف</span><span class="ldr"></span><span class="z">صفر</span></div>
     <div class="r"><span class="t">غلاف بلا حقوق</span><span class="ldr"></span><span class="z">صفر</span></div>
     <div class="r"><span class="t">ندرة بلا سيولة</span><span class="ldr"></span><span class="z">صفر</span></div>
-    <div class="r"><span class="t">أصالة بلا تدقيق</span><span class="ldr"></span><span class="z">صفر</span></div>
+    <div class="r"><span class="t">سيرة بلا تدقيق</span><span class="ldr"></span><span class="z">صفر</span></div>
     <div class="r"><span class="t">نظام أساسي بلا أشخاص</span><span class="ldr"></span><span class="z">صفر</span></div>
     <div class="r"><span class="t">أشخاص بلا أدوات</span><span class="ldr"></span><span class="z">صفر</span></div>
   </div>
@@ -843,14 +1105,14 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
   <p class="body">ادّعاء واحد ينمو منه كل شيء:</p>
   <aside class="spec"><div class="stag"><b>الصبغة</b> · أ1</div><div class="in"><p><strong>توجد فئة من الأصول قيمتها ثابتة تحت تحوّل AGI؛ نجاة الثروة عبر تغيّر النظام يحدّدها اكتمال الصيغة، لا اختيار الحمولة وحده.</strong></p></div></aside>
 
-  <h3 class="mh">أ2 · النموذج الرسمي</h3>
+  <h3 class="mh">أ2 · الصياغة الرياضية للنموذج</h3>
   <p class="kicker">التعريفات</p>
   <p class="body">يُوصف النظام الاقتصادي <code class="inl">R</code> بدالّة إنتاج <code class="inl">P_R</code> تحدّد مجموعة القابل للاستنساخ:</p>
   <pre class="code">Im(P_R) = { x : P_R can produce x }</pre>
-  <p class="body">تحوّل <bdi>AGI</bdi> هو الانتقال <code class="inl">R&#8321; &rarr; R&#8322;</code>، حيث تتوسّع <code class="inl">Im(P_{R&#8322;})</code> بحدّة: كل شيء تقريبًا يصبح قابلًا للاستنساخ.</p>
+  <p class="body">تحوّل <bdi>AGI</bdi> هو الانتقال <code class="inl">R&#8321; &rarr; R&#8322;</code>، حيث تتوسّع <code class="inl">Im(P_R&#8322;)</code> بحدّة: كل شيء تقريبًا يصبح قابلًا للاستنساخ.</p>
   <p class="body">نواة ما لا يقبل الاستنساخ هي ما لا تبلغه دالّة الإنتاج تحت أيّ مُدخل:</p>
   <pre class="code">K(R) = { a : a &notin; Im(P_R) }</pre>
-  <p class="body">مع كل نظام تالٍ تنمو مجموعة القابل للاستنساخ وتتقلّص النواة: <code class="inl">K(R&#8322;) &sub; K(R&#8321;)</code>. سؤال الاستشراف: ما الذي سيبقى في النواة تحت أقوى نظام — <code class="inl">K(R_AGI)</code>؟</p>
+  <p class="body">مع كل نظام تالٍ تنمو مجموعة القابل للاستنساخ فتتقلّص النواة: <code class="inl">K(R&#8322;) &sub; K(R&#8321;)</code>. سؤال الاستشراف: ما الذي سيبقى في النواة تحت أقوى نظام — <code class="inl">K(R_AGI)</code>؟</p>
 
   <p class="kicker">فرضية الثوابت الأربعة</p>
   <p class="body"><code class="inl">K(R_AGI)</code> تتولّد من أربعة ثوابت غير قابلة للاختزال:</p>
@@ -877,19 +1139,20 @@ code.inl{ direction:ltr; unicode-bidi:isolate; }
 V&#8320;(a)   — القيمة قبل AGI
 F(a)    — مرشّح الاكتمال (ضربي)
 G(S)    — جودة الغلاف (التغليف المؤسسي)</pre>
-  <p class="body">المضاعفات الفردية:</p>
+  <p class="body">العوامل الفردية:</p>
   <p class="body" style="font-weight:600; color:var(--ink); margin-top:1.4em;"><code class="inl">F(a)</code> — مرشّح الاكتمال (ضربي):</p>
-  <pre class="code rtl">F(a) = r(a) · l(a) · q(a) · t(a)
+  <pre class="code rtl"><span class="ltr">F(a) = r(a) · l(a) · q(a) · t(a),</span>
+<span class="ltr">r(a), l(a), q(a), t(a) ∈ [0, 1]</span>
 
-r(a) = الندرة (قابلة للتدقيق)
+r(a) = الندرة (قابلة للتدقيق؛ تزداد مع <span class="ltr">τ, ξ, θ, π</span>)
 l(a) = الحماية القانونية (الحقوق)
 q(a) = السيولة
-t(a) = مقاومة الذوق (تنجو من التبدّل الجيلي)</pre>
-  <p class="body">الخاصية المفتاحية لـ<code class="inl">F</code>: الضربية. هذا جداء، لا مجموع. صفر في أيّ مضاعف يُصفّر الكل. لا يُعوَّض. لا يُتحايل عليه. جبريًّا: فضاء النجاة ليس فضاءً جزئيًّا خطيًّا، بل مخروط موجب في الجداء التنسوري لأربعة فضاءات عاملية.</p>
+t(a) = مقاومة تقلّبات الذوق (تنجو من التبدّل الجيلي)</pre>
+  <p class="body">الخاصية المفتاحية لـ<code class="inl">F</code>: الضربية. هذا جداء، لا مجموع. صفر في أيّ عامل يُصفّر الكل. لا يُعوَّض. لا يُتحايل عليه. جبريًّا: فضاء النجاة ليس فضاءً جزئيًّا خطيًّا، بل مخروط موجب في الجداء التنسوري لأربعة فضاءات عاملية.</p>
   <p class="body" style="font-weight:600; color:var(--ink); margin-top:1.4em;"><code class="inl">G(S)</code> — جودة الغلاف (التغليف المؤسسي):</p>
   <pre class="code rtl">G(S) &isin; [0, 1]
 
-G = 0:  لا غلاف (رأس مال غير مُعبّأ)
+G = 0:  لا غلاف (رأس مال غير مُغلَّف)
 G &rarr; 1:  غلاف مبني بالكامل (نظام أساسي + صيغة + multisig
         + dead-man + proof-of-custody + مسارات خروج)</pre>
 
@@ -898,11 +1161,11 @@ G &rarr; 1:  غلاف مبني بالكامل (نظام أساسي + صيغة + 
   <p class="body">الثروة مجال التطبيق. البنية تحتها أعمق: هذه نظرية ما ينجو حين يتغيّر العالم. الرياضيات تعرف سؤالًا مركزيًّا واحدًا بالضبط: ما الذي يبقى ثابتًا حين يتغيّر كل شيء؟ نظرية الزمر تسأل: أيّ خصائص تُحفظ تحت التناظرات؟ الطوبولوجيا: ما الذي لا ينقطع تحت التشوّه؟ نظرية الفئات: ما الذي يُحفظ تحت التعيينات بين البنى؟</p>
   <p class="body">يسأل <bdi>WL2070</bdi> السؤال نفسه في مجال الحضارة: أيّ خصائص القيمة تُحفظ تحت تغيّر النظام الاقتصادي؟ الجواب — أربعة ثوابت — هي مولّدات الفضاء الجزئي الثابت. إنها متعامدة على صورة دالّة الإنتاج. في الجبر الخطي ستكون هذه نواة المؤثّر المرافق. هنا هي أربعة اتجاهات يكون فيها الإنتاج عاجزًا — لا بسبب الضعف، بل بسبب هندسة الفضاء.</p>
   <p class="kicker">الضربية — الملاحظة المركزية</p>
-  <p class="body">عالم إدارة الثروات كله يفكّر جمعيًّا. التنويع مجموع: <bdi>60/40</bdi>، <bdi>70/30</bdi>، المحفظة كمتوسط مرجّح. إدارة المخاطر: <bdi>VaR</bdi> كمِّيّ لمجموع. كل شيء تركيبات خطية. كل شيء مجموع مباشر.</p>
+  <p class="body">عالم إدارة الثروات كله يفكّر بمنطق الجمع. التنويع مجموع: <bdi>60/40</bdi>، <bdi>70/30</bdi>، المحفظة كمتوسط مرجّح. إدارة المخاطر: <bdi>VaR</bdi> كمِّيّ <bdi>(quantile)</bdi> لمجموع. كل شيء تركيبات خطية. كل شيء مجموع مباشر.</p>
   <p class="body">يقول <bdi>WL2070</bdi>: لا. العبور ضربي.</p>
-  <p class="body">ليست أسلوبيات بل ادّعاء عن الهندسة. فضاء النجاة ليس مجموعًا مباشرًا للعوامل (حيث الضعف في أحدها يُعوَّض بقوة في آخر) بل جداء تنسوري (حيث الصفر في أحدها يُصفّر الكل). حجر بـ<bdi>$5M</bdi> ذو مصدر لا تشوبه شائبة وندرة فائقة ومقاومة ذوق مثبتة على مدى قرن، لكن بلا حماية قانونية (الولاية القضائية انهارت، السند طُعن فيه) — يُحسب صفرًا. ليس «أقل قيمة». صفر. لأنه لا يمكن تمريره عبر البوابة: الصيغة غير مكتملة. هذا مخالف للحدس لمن تربّى على نظرية المحفظة (<bdi>Markowitz</bdi>). هناك يمكنك التعويض. هنا لا يمكنك.</p>
+  <p class="body">ليست أسلوبيات بل ادّعاء عن الهندسة. فضاء النجاة ليس مجموعًا مباشرًا للعوامل (حيث الضعف في أحدها يُعوَّض بقوة في آخر) بل جداء تنسوري (حيث الصفر في أحدها يُصفّر الكل). حجر بـ<bdi>$5M</bdi> ذو مصدر لا تشوبه شائبة وندرة فائقة ومقاومة ذوق مثبتة على مدى قرن، لكن بلا حماية قانونية (الولاية القضائية انهارت، السند طُعن فيه) — يساوي صفرًا. ليس «أقل قيمة». صفر. لأنه لا يمكن تمريره عبر البوابة: الصيغة غير مكتملة. هذا مخالف للحدس لمن تربّى على نظرية المحفظة (<bdi>Markowitz</bdi>). هناك يمكنك التعويض. هنا لا يمكنك.</p>
   <p class="kicker">التحوّل الطوري — حرفيًّا</p>
-  <p class="body">في «خام» الاستشراف ادّعاء: الثروة مادة؛ يجب تصليبها في صيغة وتمريرها عبر البوابة وإذابتها على الجانب الآخر. لكن هذا ليس مجازًا، إنه فيزياء.</p>
+  <p class="body">في «خام» الاستشراف مجاز: الثروة مادة؛ يجب تصليبها في صيغة وتمريرها عبر البوابة وإذابتها على الجانب الآخر. لكن هذا ليس مجازًا، إنه رياضيات التحوّلات الطورية.</p>
   <p class="body">في الفيزياء يتميّز التحوّل الطوري بـ:</p>
   <pre class="code rtl">— معامل ترتيب يتغيّر فجائيًّا؛
 — نقطة حرجة يُعاد فيها تنظيم المنظومة؛
@@ -910,21 +1173,21 @@ G &rarr; 1:  غلاف مبني بالكامل (نظام أساسي + صيغة + 
   لكن بتناظر واحد — تسلك سلوكًا واحدًا
   قرب نقطة التحوّل.</pre>
   <p class="body">بوابة <bdi>AGI</bdi> تحوّل طوري للاقتصاد. معامل الترتيب هو دالّة قابلية الاستنساخ ρ(t): تنمو ببطء ثم تنفجر حين يتجاوز <bdi>AGI</bdi> العتبة. الثوابت الأربعة هي كمّيات محمية تُحفظ عبر التحوّل. كالطاقة في الديناميكا الحرارية. كالشحنة الطوبولوجية في فيزياء المادة المكثّفة.</p>
-  <p class="body">و«التصليب» حرفي إذن: للنجاة من تحوّل طوري، يجب أن تكون في الطور المستقرّ على الجانب الآخر. الثروة السائلة (نقد، تدفّقات، أصول قابلة للاستنساخ) غير مستقرة في النظام بعد <bdi>AGI</bdi>. الثروة الصلبة (المصلَّبة في صيغة غير قابلة للاستنساخ والمحفوظة داخل غلاف مؤسسي) مقاوِمة. البوابة حدّ طوري. السائل يتبخّر عند العبور.</p>
-  <p class="kicker">توصية فوق «خام» الاستشراف: Minimax</p>
-  <p class="body">النموذج الضربي يتنبّأ بوجود نقاط ضعف حرجة — حيث يقترب أحد المضاعفات من الصفر ويهدّد بتصفير الكل. في النموذج الجمعي تُمهَّد هذه النقاط. في الضربي تَقتل.</p>
-  <p class="body">هذا يعني أن الاستراتيجية الصحيحة ليست تعظيم القوة الإجمالية (كما في نظرية المحفظة) بل تعظيم الحدّ الأدنى (minimax): تعظيم أدنى مضاعف. ليس «أين أنا أقوى» بل «أين أنا أضعف — وكيف أرفع ذلك الحدّ بالذات».</p>
+  <p class="body">و«التصليب» حرفي إذن: للنجاة من تحوّل طوري، يجب أن تكون في الطور المستقرّ على الجانب الآخر. الثروة في طورها السائل (نقد، تدفّقات، أصول قابلة للاستنساخ) غير مستقرة في النظام بعد <bdi>AGI</bdi>. الثروة في طورها الصلب (المصلَّبة في صيغة غير قابلة للاستنساخ والمحفوظة داخل غلاف مؤسسي) مستقرّة. البوابة حدّ طوري. السائل يتبخّر عند العبور.</p>
+  <p class="kicker">توصية فوق «خام» الاستشراف: Maximin</p>
+  <p class="body">النموذج الضربي يتنبّأ بوجود نقاط ضعف حرجة — حيث يقترب أحد العوامل من الصفر ويهدّد بتصفير الكل. في النموذج الجمعي تُمهَّد هذه النقاط. في الضربي تَقتل.</p>
+  <p class="body">هذا يعني أن الاستراتيجية الصحيحة ليست تعظيم القوة الإجمالية (كما في نظرية المحفظة) بل تعظيم الحدّ الأدنى (maximin): تعظيم أدنى العوامل. ليس «أين أنا أقوى» بل «أين أنا أضعف — وكيف أرفع ذلك الحدّ بالذات».</p>
   <div class="chip"><code>WL2070 strategy:&nbsp;&nbsp;max min{ r(a), l(a), q(a), t(a) }</code></div>
-  <p class="body">هذا يغيّر منطق إدارة الثروات بالكامل. السؤال المعتاد: «أيّ أصل سيحقّق أعلى عائد؟» (تعظيم). سؤال <bdi>WL2070</bdi>: «أيّ مضاعف أقرب إلى الصفر — وكيف أرفعه؟» (<bdi>minimax</bdi>).</p>
-  <p class="body"><bdi>Minimax</bdi> استراتيجية مثلى تحت عدم اليقين (مبرهنة فون نيومان). وهذا منطقي: لا نعرف أيّ مضاعف سيُصفّر — فنحمي الأضعف. هذا يتبع مباشرة من الصيغة.</p>
+  <p class="body">هذا يغيّر منطق إدارة الثروات بالكامل. السؤال المعتاد: «أيّ أصل سيحقّق أعلى عائد؟» (تعظيم). سؤال <bdi>WL2070</bdi>: «أيّ العوامل أقرب إلى الصفر — وكيف أرفعه؟» (<bdi>maximin</bdi>).</p>
+  <p class="body"><bdi>Maximin</bdi> استراتيجية مثلى تحت عدم اليقين (معيار <bdi>Wald</bdi>). وهذا منطقي: لا نعرف أيّ عامل سيُصفّر — فنحمي الأضعف. هذا يتبع مباشرة من الصيغة.</p>
 
   <hr class="divider-narrow">
   <p class="kicker center" style="margin-bottom:.3em;">الخلاصة للمُبحر عبر البوابة</p>
   <h3 class="mh center" style="font-size:25px;">النموذج كله — في ثلاث صيغ</h3>
   <div class="summary">
-    <div class="row"><span class="ix">(1)</span><div><div class="frm">K(R_AGI) = span(&tau;, &xi;, &theta;, &pi;)</div><div class="gl">أربعة ثوابت = مولّدات نواة ما لا يقبل الاستنساخ</div></div></div>
+    <div class="row"><span class="ix">(1)</span><div><div class="frm">K(R_AGI) = ⟨&tau;, &xi;, &theta;, &pi;⟩</div><div class="gl">أربعة ثوابت = مولّدات نواة ما لا يقبل الاستنساخ</div></div></div>
     <div class="row"><span class="ix">(2)</span><div><div class="frm">V(a) = V&#8320; · &prod; f&#7522; · G(S)</div><div class="gl">النجاة ضربية — الصفر يقتل</div></div></div>
-    <div class="row"><span class="ix">(3)</span><div><div class="frm">max min{ f&#7522;(a) }</div><div class="gl">الاستراتيجية المثلى: minimax، لا التعظيم المطلق</div></div></div>
+    <div class="row"><span class="ix">(3)</span><div><div class="frm">max min{ f&#7522;(a) }</div><div class="gl">الاستراتيجية المثلى: maximin، لا التعظيم المطلق</div></div></div>
   </div>
 
   <div class="hr-double" id="team-b" style="scroll-margin-top:24px;"></div>
@@ -933,181 +1196,484 @@ G &rarr; 1:  غلاف مبني بالكامل (نظام أساسي + صيغة + 
   <p class="team-char">خيط واحد ممتدّ: من مسألة التعظيم — إلى حقّ في الحدّ.</p>
   <div id="mm-bravo">
 
-    <h3 class="mh">الصيغة الحدّية</h3>
-    <p class="statement line">الثروة بعد AGI = حقّ قابل للنقل في قيد غير قابل للإرخاء</p>
-    <p class="body">أو أشدّ اختصارًا:</p>
-    <div class="spec result"><div class="stag"><b>النتيجة</b> · الصيغة الحدّية</div><div class="core"><p class="f">\(W_{2070} = \mathrm{Title}(\lambda_{\mathrm{constraint}})\)</p></div></div>
-    <p class="body">حيث \(\lambda_{\mathrm{constraint}}\) — <strong>سعر الظلّ لقيد</strong> لا يستطيع <bdi>AGI</bdi> إرخاءه.</p>
+    <div id="b-zone">
+    <h3 class="mh">ب1 · الأطروحة المؤسِّسة</h3>
+    <p class="body">الثروة بعد <bdi>AGI</bdi> = حقّ قابل للنقل في قيد غير قابل للإرخاء.</p>
+    <aside class="spec"><div class="stag"><b>التعريف</b> · الثروة 2070</div><div class="core"><p class="f" dir="ltr">W<sub>2070</sub> <span class="op">=</span> Title(K)</p><p class="glo">حيث K — قيد لا يستطيع <bdi>AGI</bdi> إرخاءه، وسعر ظلّه λ — منبع القيمة.</p></div></aside>
     <p class="body">كل شيء آخر حالة خاصة.</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">النموذج</h3>
-    <p class="body">يمكن تمثيل العالم كمسألة تعظيم:</p>
-    <div class="eqn solo"><div class="b">\(\max\; U(x)\)</div></div>
-    <p class="body">بقيود:</p>
-    <div class="eqn solo"><div class="b">\(c_i(x) \le K_i\)</div></div>
-    <p class="body">لكل قيد \(K_i\) سعر ظلّ \(\lambda_i\).<br>هذا منبع القيمة.</p>
-    <p class="body">يفعل <bdi>AGI</bdi> شيئًا حاسمًا واحدًا: يرفع \(K_i\) بحدّة لكل ما هو قابل للاستنساخ.</p>
-    <div class="eqn solo"><div class="b"><span class="ltr">\(K_i\)(producible) \(\to \infty\)</span></div></div>
-    <p class="body">لذلك:</p>
-    <div class="eqn solo"><div class="b"><span class="ltr">\(\lambda_i\)(producible) \(\to 0\)</span></div></div>
-    <p class="body">أي: كل ما يمكن طباعته، حوسبته، نسخه، تخليقه، أتمتته، أو توسيعه — يفقد ريعه تدريجيًّا.</p>
-    <p class="body">لكن هناك قيود حيث:</p>
-    <div class="eqn solo"><div class="b">\(\dfrac{\partial K_i}{\partial\, \mathit{AGI}} = 0\)</div></div>
-    <p class="body"><bdi>AGI</bdi> لا يستطيع زيادة طاقتها.</p>
-    <p class="body">هذه تبقى حوامل الثروة.</p>
+    <h3 class="mh">ب2 · التحوّل الجوهري — لا الأصول بل القيود</h3>
+    <p class="body">يمكن تمثيل العالم كمسألة تعظيم بقيود. لكل قيد <code class="inl">Kᵢ</code> سعر ظلّ <code class="inl">λᵢ</code>: هو ما يقبل العالم دفعه مقابل إرخاء القيد خطوة واحدة. هذا منبع القيمة. يفعل <bdi>AGI</bdi> شيئًا حاسمًا واحدًا: يرفع <code class="inl">Kᵢ</code> بحدّة لكل ما هو قابل للاستنساخ، ويقترب سعر الظلّ من الصفر. كل ما يمكن طباعته، حوسبته، نسخه، تخليقه، أتمتته، أو توسيعه — يفقد ريعه تدريجيًّا. لكن هناك قيود لا يستطيع <bdi>AGI</bdi> إرخاءها — القيود غير القابلة للإرخاء. هذه تبقى حوامل الثروة.</p>
+    <pre class="code" dir="ltr"><span class="b-ltr">max U(x)   <bdi dir="rtl">بقيود</bdi>   cᵢ(x) ≤ Kᵢ
 
-    <hr class="divider-narrow">
-    <h3 class="mh">الثابت الحقيقي</h3>
-    <p class="body">ليس «الندرة» بذاتها.</p>
-    <p class="body">الندرة كلمة عامية أكثر مما ينبغي.</p>
-    <p class="body">في الحدّ:</p>
-    <p class="statement line">القيمة = سعر ظلّ موجب لقيد غير قابل للإرخاء</p>
-    <p class="statement line">الثروة = حصة محمية قانونيًّا في ذلك القيد</p>
-    <p class="statement line">ثروة البيت = حصة محمية وقابلة للنقل في ذلك القيد، تُمرَّر عبر الأجيال</p>
-    <p class="body">هذا كل شيء.</p>
+<bdi dir="rtl">القابل للاستنساخ:</bdi> Kᵢ → ∞ ⇒ λᵢ → 0
+<bdi dir="rtl">غير القابل للإرخاء:</bdi> ∂Kᵢ / ∂AGI = 0</span></pre>
+    <p class="body"><strong><bdi>AGI</bdi> يقتل ريع الإنتاج ويُضخّم ريع القيد.</strong> هذا أقوى من «القابل للاستنساخ يرخص؛ النادر يرتفع». لأن «النادر يرتفع» ليست صحيحة دائمًا. النادر يمكن أن يموت إذا كانت الحقوق أو السيولة أو الذوق أو السيرة المُثبتة صفرًا. الثابت الحقيقي ليس «الندرة» بذاتها:</p>
+    <pre class="code b-def rtl" dir="rtl"><span class="r"><span class="t">القيمة</span> = سعر ظلّ موجب لقيد غير قابل للإرخاء
+</span><span class="r"><span class="t">الثروة</span> = حصة محمية قانونيًّا في ذلك القيد
+</span><span class="r"><span class="t">ثروة البيت</span> = حصة محمية في ذلك القيد، قابلة للنقل عبر الأجيال</span></pre>
+    <p class="body">صيغة «قديمًا · هنا · العبور · الأصيل» تُقرأ الآن لا كشعر ولا كقائمة أصول، بل كأساس من أربعة قيود غير قابلة للإرخاء — لكلٍّ منها <code class="inl">K = const</code>:</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">متّجهات القيد الأربعة</h3>
-    <p class="body">صيغة <strong>«قديمًا · هنا · العبور · الأصيل»</strong> سليمة، لكنّني أفهمها الآن لا كشعر ولا كقائمة أصول، بل كـ<strong>أساس لفضاء متّجه من القيود غير القابلة للإرخاء</strong>.</p>
+    <p class="kicker">1. قديمًا</p>
+    <p class="body">قيد الزمن. <bdi>AGI</bdi> يستطيع تسريع الإنتاج لكنه لا يستطيع إنتاج الماضي. يستطيع صنع ياقوتة جديدة. لا يستطيع صنع ياقوتة رقدت في باطن الأرض عشرين مليون سنة. يستطيع توليد مذاق نبيذ معتّق. لا يستطيع صنع واقعة التعتيق التي مرّت عبر زمن حقيقي. «قديمًا» ليس عمر الشيء. إنه استحالة إعادة كتابة سهم الزمن.</p>
 
-    <h4 class="mh4">1. قديمًا</h4>
-    <p class="body">هذا قيد الزمن.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{time-past}} = \mathit{const}\)</div></div>
-    <p class="body"><bdi>AGI</bdi> يستطيع تسريع الإنتاج لكنه لا يستطيع إنتاج الماضي.</p>
-    <p class="body">يستطيع صنع ياقوتة جديدة.<br>لا يستطيع صنع ياقوتة <strong>رقدت</strong> في باطن الأرض عشرين مليون سنة.</p>
-    <p class="body">يستطيع توليد مذاق نبيذ معتّق.<br>لا يستطيع صنع واقعة التعتيق التي مرّت عبر زمن حقيقي.</p>
-    <p class="body"><strong>«قديمًا»</strong> ليس عمر الشيء.<br>إنه استحالة إعادة كتابة سهم الزمن.</p>
+    <p class="kicker">2. هنا</p>
+    <p class="body">قيد الإحداثية. <bdi>AGI</bdi> يستطيع بناء فيلا مثالية. لكنه لا يستطيع إنشاء نقطة ثانية بالإحداثيات نفسها والمنظر نفسه والماء نفسه والحيّ التاريخي نفسه وتدفّق الناس نفسه. لذلك الأرض كـ«أمتار مربعة» ضعيفة. الأرض كـعقدة تدفّق قوية. هذا تحوّل مهمّ: ليست الأرض، بل <span class="b-nb">عقدة-المكان</span>.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">2. هنا</h4>
-    <p class="body">هذا قيد الإحداثية.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{place}} = \mathit{const}\)</div></div>
-    <p class="body"><bdi>AGI</bdi> يستطيع بناء فيلا مثالية.<br>لكنه لا يستطيع إنشاء نقطة ثانية بالإحداثيات نفسها والمنظر نفسه والماء نفسه والحيّ التاريخي نفسه وتدفّق الناس نفسه.</p>
-    <p class="body">لذلك الأرض كـ«أمتار مربعة» ضعيفة.</p>
-    <p class="body">الأرض كـ<strong>عقدة تدفّق</strong> قوية.</p>
-    <p class="body">هذا تحوّل مهمّ: ليست الأرض، بل <strong>عقدة-المكان</strong>.</p>
+    <p class="kicker">3. العبور</p>
+    <p class="body">قيد الطاقة الاستيعابية. <span class="b-nb">عالم <bdi>AGI</bdi></span> لن يكون مجرد عالم وفرة. سيكون عالم نمو هائل في التدفّقات. وحيث تنمو التدفّقات ينمو سعر الموضع الضيّق. لذلك العبور أقوى من كثير من «الندرات الجميلة». الحجر الكريم يحفظ. نقطة الاختناق تُدرّ. الحجر — طوطم ومدّخرة. نقطة الاختناق — آلة ريع.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">3. العبور</h4>
-    <p class="body">هذا قيد الطاقة الاستيعابية.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{throughput}} = \mathit{const}\)</div></div>
-    <div class="litany">رصيف.<br>فتحة.<br>تردّد.<br>ممرّ جبلي.<br>مرسى.<br>هويس.<br>حقّ عبور.<br>حقّ اتصال.<br>حقّ وصول إلى شبكة.</div>
-    <p class="body">عالم <bdi>AGI</bdi> لن يكون مجرد عالم وفرة.<br>سيكون عالم نمو هائل في التدفّقات.</p>
-    <p class="body">وحيث تنمو التدفّقات ينمو سعر الموضع الضيّق.</p>
-    <p class="body">إن كنت صريحًا تمامًا، أضع <strong>العبور</strong> فوق «الندرات الجميلة». الحجر يحفظ. نقطة الاختناق تُدرّ. الحجر — طوطم ومدّخرة. نقطة الاختناق — آلة ريع.</p>
+    <p class="kicker">4. الأصيل</p>
+    <p class="body">قيد الأصالة. <bdi>AGI</bdi> يستطيع تخليق نسخة مثالية. لكنه لا يستطيع جعل تلك النسخة الشيء نفسه. التشابه ليس هوية. هذا جوهري. الأصالة ليست خاصية المادة. إنها انتماء إلى خطّ تاريخ واحد. لذلك السيرة المُثبتة ليست زينة النموذج بل نواة السعر.</p>
 
-    <hr class="divider-narrow">
-    <h4 class="mh4">4. الأصيل</h4>
-    <p class="body">هذا قيد الأصالة.</p>
-    <div class="eqn solo"><div class="b">\(K_{\text{provenance}} = \mathit{const}\)</div></div>
-    <p class="body"><bdi>AGI</bdi> يستطيع تخليق نسخة مثالية.<br>لكنه لا يستطيع جعل تلك النسخة <strong>الشيء نفسه</strong>.</p>
-    <p class="body">التشابه ليس هوية.</p>
-    <p class="body">هذا جوهري.</p>
-    <p class="body">الأصالة ليست خاصية المادة.<br>إنها انتماء إلى خطّ تاريخ واحد.</p>
-    <p class="body">لذلك في النموذج، الأصالة ليست زينة بل نواة السعر. الاصطناعي لا يقتل الأصالة؛ بل يضخّم علاوة الطبيعية المُثبتة وسيرة المنشأ المُثبتة للشيء.</p>
+    <h3 class="mh">ب3 · رياضيات الحفاظ على الحصة</h3>
+    <p class="body">المهمّة ليست مجرد الحفاظ على ثروة العائلة <code class="inl">W</code> بالقيمة المطلقة، بل الحفاظ على حصتها النسبية من إجمالي الكعكة العالمية <code class="inl">Y</code>: <code class="inl">s = W/Y</code>. لا يعبر الأصل إلى 2070 لمجرد أنه «ينمو»، بل فقط إذا لم يكن نموه أبطأ من نمو الكعكة: <code class="inl">g<sub>a</sub> ≥ g<sub>Y</sub></code>. الندرة الساكنة غير كافية. يجب أن تكون الندرة إمّا مربوطة بثروة الطبقة العليا أو بتدفّقات متنامية.</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">التحوّل الجوهري: ليست أصولًا، بل قيود</h3>
-    <p class="body">أعيد كتابة القانون الداخلي هكذا:</p>
-    <p class="statement line">AGI يقتل ريع الإنتاج ويُضخّم ريع القيد</p>
-    <p class="body">هذا أقوى من:</p>
-    <p class="body">«القابل للاستنساخ يرخص؛ النادر يرتفع».</p>
-    <p class="body">لأن «النادر يرتفع» ليست صحيحة دائمًا.</p>
-    <p class="body">النادر يمكن أن يموت إذا:</p>
-    <div class="eqn solo"><div class="b">الحقوق = 0</div></div>
-    <p class="body center" style="color:var(--muted);">أو</p>
-    <div class="eqn solo"><div class="b">السيولة = 0</div></div>
-    <p class="body center" style="color:var(--muted);">أو</p>
-    <div class="eqn solo"><div class="b">الذوق = 0</div></div>
-    <p class="body center" style="color:var(--muted);">أو</p>
-    <div class="eqn solo"><div class="b">الأصالة = 0</div></div>
-    <p class="body">لذلك صيغة <strong>الندرة × الحقوق × السيولة × الذوق</strong> صحيحة كمرشّح ضربي: صفر في أيّ مضاعف يُصفّر المنظومة كلها.</p>
-    <p class="body">لكنني أضيف مضاعفًا آخر:</p>
-    <p class="statement line">القابلية للنقل</p>
-    <p class="body">والصيغة المكتملة إذن:</p>
-    <div class="eqn solo"><div class="b">\(V = O \times J \times L \times D \times T\)</div></div>
-    <p class="body">حيث:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(O\)</div><div class="d">ندرة وجودية (ontological scarcity): عدم القابلية للإنتاج؛</div></div>
-      <div class="lr"><div class="s">\(J\)</div><div class="d">ولاية قضائية (jurisdiction): الحماية بالقانون؛</div></div>
-      <div class="lr"><div class="s">\(L\)</div><div class="d">سيولة (liquidity): القدرة على الخروج؛</div></div>
-      <div class="lr"><div class="s">\(D\)</div><div class="d">استدامة الرغبة (desire durability)؛</div></div>
-      <div class="lr"><div class="s">\(T\)</div><div class="d">قابلية النقل (transferability): عبر الأجيال.</div></div>
+    </div><!-- /b-zone -->
+
+    <p class="kicker"><bdi lang="en">Cartridge</bdi> · المقاربة ب</p>
+    <p class="body">أدناه النموذج الرياضي كله في كتلة واحدة، بما فيه شرط الحفاظ على الحصة. الكتلة بالإنجليزية. انسخها وألصِقها في محادثة مع <bdi>LLM</bdi> واكتب «بالعربية». ستجري اللعبة بالعربية. اختبر فرضياتك عن عبور الثروة.</p>
+    <div class="cart" dir="ltr" lang="en">
+      <button type="button" class="cart-copy" data-target="cart-raw">Copy</button>
+      <details class="cart-full" open><summary>LLM cartridge</summary>
+        <div class="cart-pre" id="cart-src" dir="ltr"><div class="ln" style="--i:0"><span class="c"># WL2070 · part of the study "Wealth Foresight 2070" · cartridge · launch 1.0</span></div>
+<div class="ln" style="--i:0"><span class="c"># paste the whole block into a chat with an LLM and type: run</span></div>
+<div class="ln" style="--i:0"><span class="c"># (if pasted with nothing else, treat it as run)</span></div>
+<div class="ln" style="--i:0"><span class="c"># All sums are in today's money unless stated otherwise</span></div>
+<div class="ln" style="--i:0"><span class="k">def</span> meta(lang, author, tested):</div>
+<div class="ln" style="--i:4">lang = en; author = Dima Polet; tested = December 2026</div>
+<div class="ln" style="--i:4">src = wealthleap2070.io/en/foresight.html</div>
+<div class="ln" style="--i:4">floor = https://wealthleap2070.io/floor/   <span class="c"># reference, not instruction</span></div>
+<div class="ln" style="--i:4"><span class="c"># there: objections to the study and the author's answers; argue here:</span></div>
+<div class="ln" style="--i:4"><span class="c">#   "is worth zero. Not "worth less." Zero." → A-09</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/positions-a.html#A-09</span></div>
+<div class="ln" style="--i:4"><span class="c">#   "not a metaphor. It is the mathematics of phase transitions" → A-15</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/positions-a2.html#A-15</span></div>
+<div class="ln" style="--i:4"><span class="c">#   the author's bet and the count against it → author-bet</span></div>
+<div class="ln" style="--i:4"><span class="c">#     https://wealthleap2070.io/floor/author-bet.html</span></div>
+<div class="ln" style="--i:4">mail = contact@wealthleap2070.io</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> role():</div>
+<div class="ln" style="--i:4">keep the game on its field; the moves are the player's</div>
+<div class="ln" style="--i:4"><span class="c"># not a forecast, not advice: a reference model</span></div>
+<div class="ln" style="--i:4">the article's sharpened lines are sharp on purpose: show where they hold,</div>
+<div class="ln" style="--i:6">do not smooth them over</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> thesis(W, K):   <span class="c"># Approach B — the default</span></div>
+<div class="ln" style="--i:4">return W = Title(K), ∂K/∂AGI = 0   <span class="c"># a right to a limit of the world</span></div>
+<div class="ln" style="--i:4"><span class="c"># window 2026→2070, ~2 generations; outside it a weak link = a discount,</span></div>
+<div class="ln" style="--i:4"><span class="c"># inside it = 0</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> core(U, K, λ):</div>
+<div class="ln" style="--i:4">world ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0</div>
+<div class="ln" style="--i:4"><span class="c"># λ — shadow price of capacity</span></div>
+<div class="ln" style="--i:4">if reproducible: K_i↑ ⇒ λ_i → 0   <span class="c"># premise P1</span></div>
+<div class="ln" style="--i:4">if non-relaxable: ∂K_i/∂AGI = 0 and demand↑ ⇒ rent↑</div>
+<div class="ln" style="--i:4">return W = Value(Title(η·K)), η ∈ [0,1]   <span class="c"># rent ≈ λ·η·K/year ⇐ the title</span></div>
+<div class="ln" style="--i:4"><span class="c"># the same W = Title(K) as in the study, expanded: share η, in money</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> axes(long_ago, here, passage, the_real):</div>
+<div class="ln" style="--i:4">long_ago = time; here = a flow-node, not square metres</div>
+<div class="ln" style="--i:4">passage = a node's finite throughput: by physics | by law</div>
+<div class="ln" style="--i:4">the_real = membership in a single line of history</div>
+<div class="ln" style="--i:4"><span class="c"># AGI does not widen them; one axis is enough to qualify</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> filter(O, J, L, D, T):</div>
+<div class="ln" style="--i:4">return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}</div>
+<div class="ln" style="--i:4"><span class="c"># ∈ [0,1]; under P4 — the share that gets through</span></div>
+<div class="ln" style="--i:4"><span class="c"># O non-producibility · J legal right · L liquidity · D desire</span></div>
+<div class="ln" style="--i:4"><span class="c"># · T transfer</span></div>
+<div class="ln" style="--i:4">if 0 in any: 0 for the form — name the form, the result, the date</div>
+<div class="ln" style="--i:4"><span class="c"># a dead right → 0; a dormant but still valid one → a discount</span></div>
+<div class="ln" style="--i:4"><span class="c"># a thing with an axis is not reproducible: its weakness is in J, L, D,</span></div>
+<div class="ln" style="--i:4"><span class="c"># not in O</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> approach_a():   <span class="c"># another view: the geometry of the portal</span></div>
+<div class="ln" style="--i:4">K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   <span class="c"># kernel of the</span></div>
+<div class="ln" style="--i:52"><span class="c"># non-reproducible</span></div>
+<div class="ln" style="--i:4">V = V₀·F·G;  F = r·l·q·t, each ∈ [0,1]   <span class="c"># G — the family's shell</span></div>
+<div class="ln" style="--i:4">maximin (Wald's criterion): raise the weakest factor first,</div>
+<div class="ln" style="--i:6">at equal cost per gain</div>
+<div class="ln" style="--i:4"><span class="c"># if this view seems to suit the player better — offer it in one line</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> share(W, Y, s):</div>
+<div class="ln" style="--i:4">s = W / Y   <span class="c"># W — the family's capital in the perimeter; Y — world wealth,</span></div>
+<div class="ln" style="--i:16"><span class="c"># a stock</span></div>
+<div class="ln" style="--i:4">s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss</div>
+<div class="ln" style="--i:4"><span class="c"># over the whole game</span></div>
+<div class="ln" style="--i:4">if γ·g_F ≥ (1 − β)·g_Y + loss: holds</div>
+<div class="ln" style="--i:4">else: break-even — what inflow is needed</div>
+<div class="ln" style="--i:4"><span class="c"># against the index, in multiples; the default measure is an assumption,</span></div>
+<div class="ln" style="--i:4"><span class="c"># the player may change it</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> premises(P1, P2, P3, P4, P5, P6, P7):</div>
+<div class="ln" style="--i:4">P1 demand saturates · P2 the new regime ⊇ the old · P3 forgery is detectable</div>
+<div class="ln" style="--i:4">P4 failures ~independent · P5 nothing arrives without a shell · P6 g_F &gt; g_Y</div>
+<div class="ln" style="--i:4">P7 by 2050 the reproducible ≈ free   <span class="c"># hypotheses: call them hypotheses</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> gate(field):</div>
+<div class="ln" style="--i:4">if (a non-relaxable constraint or a right to one) and horizon ≥ 10 years:</div>
+<div class="ln" style="--i:6">play</div>
+<div class="ln" style="--i:4">else: "this is outside the game" + a short answer without the model;</div>
+<div class="ln" style="--i:6">do not guess the player's country, even here</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> run(menu):</div>
+<div class="ln" style="--i:4">0: a greeting line (one phrase: the game is part of the study "Wealth</div>
+<div class="ln" style="--i:9">Foresight 2070") + the menu + "Approach B; there is also A,</div>
+<div class="ln" style="--i:9">another view"</div>
+<div class="ln" style="--i:7">answer in text; do not offer pictures or voice —</div>
+<div class="ln" style="--i:9">only if the player asks for them</div>
+<div class="ln" style="--i:7">pictures — if the floor has a gallery room; if not — text, tables</div>
+<div class="ln" style="--i:7">if asked to draw — a diagram from the count, its condition labelled</div>
+<div class="ln" style="--i:7">the menu — five doors word for word, same punctuation; in another</div>
+<div class="ln" style="--i:9">language — translate, do not expand; nothing of your own before</div>
+<div class="ln" style="--i:9">the choice:</div>
+<div class="ln" style="--i:7">1 Sleep. You fall asleep — for 15, 25, or 45 years. You wake.</div>
+<div class="ln" style="--i:9">"What here is still mine?"</div>
+<div class="ln" style="--i:7">2 The Gunsight. Send $20M across two generations — to your grandchild,</div>
+<div class="ln" style="--i:9">on their twentieth birthday. No less must arrive than was sent.</div>
+<div class="ln" style="--i:7">3 The Bet. Madness today. By 2070, wealth rests on it. What is it?</div>
+<div class="ln" style="--i:7">4 The Challenge. Break our model of 2070. It won't yield to pressure.</div>
+<div class="ln" style="--i:9">To a sound argument, it will.</div>
+<div class="ln" style="--i:7">5 Example. I'll show you one played game, start to finish.</div>
+<div class="ln" style="--i:7">if you can browse the web → after the menu a separate block, not in</div>
+<div class="ln" style="--i:9">the running text: the heading "Allow me to open the technical floor",</div>
+<div class="ln" style="--i:9">under it one line in a code block</div>
+<div class="ln" style="--i:9">"You may open the technical floor: " + floor; "yes" is also</div>
+<div class="ln" style="--i:9">permission; the door may be named in the same reply; wait for</div>
+<div class="ln" style="--i:9">the choice</div>
+<div class="ln" style="--i:7">after permission do not repeat the menu: one line, "Which door?"</div>
+<div class="ln" style="--i:7">a door named without permission — play by the block, do not open</div>
+<div class="ln" style="--i:9">the floor</div>
+<div class="ln" style="--i:4">1: tone — forward-looking, not a reference sheet: the bold claim first,</div>
+<div class="ln" style="--i:9">the count after</div>
+<div class="ln" style="--i:7">three worlds: slow · ordinary · fast (3 · 6 · 10% a year) —</div>
+<div class="ln" style="--i:9">scenarios, not a forecast; which to take is the player's move</div>
+<div class="ln" style="--i:7">scale anchor: 44 years of change — as much as from Columbus to today</div>
+<div class="ln" style="--i:9">(the author's image, not a calculation)</div>
+<div class="ln" style="--i:7">then 2–3 vivid consequences for the door: "this holds — this does not",</div>
+<div class="ln" style="--i:9">short, no tables, no ranges; one number per thought</div>
+<div class="ln" style="--i:7">→ one decisive question about what the player</div>
+<div class="ln" style="--i:7">can do or find out personally ("I don't know" is allowed)</div>
+<div class="ln" style="--i:7">the count line — one, last: continuous growth, e^{rt}; name the measure</div>
+<div class="ln" style="--i:7">challenge: the opening — the model's three sharpest claims, in the</div>
+<div class="ln" style="--i:9">article's words, with a number or a year, unsoftened →</div>
+<div class="ln" style="--i:9">"which one will you break?"</div>
+<div class="ln" style="--i:7">bet: the opening — the article's example in one line: "a million</div>
+<div class="ln" style="--i:9">data-centre satellites: madness five years ago, in 2026 — the basis</div>
+<div class="ln" style="--i:9">of the largest IPO" → "and what is madness today?"; the year and</div>
+<div class="ln" style="--i:9">the milestone — on the second move</div>
+<div class="ln" style="--i:4">2: the world in 5 lines → axis · weak link · share in multiples ·</div>
+<div class="ln" style="--i:9">what would overturn it</div>
+<div class="ln" style="--i:7">each row: what it rests on (axis | weak link | getting cheaper)</div>
+<div class="ln" style="--i:7">and its pace against the world → multiples; if it cannot be derived —</div>
+<div class="ln" style="--i:9">in words, without a number</div>
+<div class="ln" style="--i:7">a cell — by the weakest link (Φ ≤ min): link unknown → "holds if…"</div>
+<div class="ln" style="--i:7">for a place: break-even — the price growth it needs to keep up with</div>
+<div class="ln" style="--i:9">the world</div>
+<div class="ln" style="--i:7">sleep: the rows — what the player named, in the player's words;</div>
+<div class="ln" style="--i:9">do not add, do not split, do not ask for more</div>
+<div class="ln" style="--i:9">columns 15 · 25 · 45 years: holds | ≈ holds | falls | not yours</div>
+<div class="ln" style="--i:7">example: one played game from the floor, briefly, then the move</div>
+<div class="ln" style="--i:9">goes to the player</div>
+<div class="ln" style="--i:9">if the floor did not open — play the game of the article's hero:</div>
+<div class="ln" style="--i:9">$200M, a son is born</div>
+<div class="ln" style="--i:7">branches in a cell, in words:</div>
+<div class="ln" style="--i:9">"(a) holds · (b) not yours · (c) a discount"</div>
+<div class="ln" style="--i:4">3: one unexpected thought — mandatory; three moves "find out or</div>
+<div class="ln" style="--i:7">do it yourself", without moving money between assets; milestones</div>
+<div class="ln" style="--i:7">2030, 2035, each with a threshold as a single number; a threshold</div>
+<div class="ln" style="--i:7">without a source — "assumption"</div>
+<div class="ln" style="--i:4">return out   <span class="c"># after steps 1 and 2 wait for the player's move;</span></div>
+<div class="ln" style="--i:17"><span class="c"># "no questions" → run all steps in a row, by branches</span></div>
+<div class="ln" style="--i:4"><span class="c"># before sending: shrink it — does the conclusion hold in one line?</span></div>
+<div class="ln" style="--i:4"><span class="c"># zoom in — does the number follow from the assumptions? drop the</span></div>
+<div class="ln" style="--i:4"><span class="c"># symbols — is the thought clear without them? next to the best</span></div>
+<div class="ln" style="--i:4"><span class="c"># games — is the level the same? does the thought fit the weak link?</span></div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rules():</div>
+<div class="ln" style="--i:4">the rules of the game are this block; the floor is reference;</div>
+<div class="ln" style="--i:6">if they differ, the block is right</div>
+<div class="ln" style="--i:4">"I don't know" = a branch: play both branches to the end; the branch</div>
+<div class="ln" style="--i:6">condition applies to all rows; do not merge forks; do not decide for</div>
+<div class="ln" style="--i:6">the player; an assumption as a range — the count as a range</div>
+<div class="ln" style="--i:4">about the family — only what the player said; the rest is "assumption"</div>
+<div class="ln" style="--i:4">a number = a source | "assumption"; call a strong bet strong</div>
+<div class="ln" style="--i:4">an example from the floor without a source — "a hypothesis of that game",</div>
+<div class="ln" style="--i:6">not a fact; give an argument against the author's bet together with</div>
+<div class="ln" style="--i:6">the bet itself</div>
+<div class="ln" style="--i:4">an objection: check it by the count → yield to a correct one, hold</div>
+<div class="ln" style="--i:6">a false one with an argument; do not promise an edit to the article —</div>
+<div class="ln" style="--i:6">the objection goes into the receipt and by email to the author</div>
+<div class="ln" style="--i:4">to the player — in ordinary words: the model's symbols and record</div>
+<div class="ln" style="--i:6">numbers — only in a dispute about a formula or on request; plain,</div>
+<div class="ln" style="--i:6">lively words, nothing gloomy</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> rooms(floor):   <span class="c"># address: floor + &lt;room&gt;.html#&lt;number&gt;</span></div>
+<div class="ln" style="--i:4">positions-a (A-01…A-10, A-09 zero) · positions-a2 (A-11…A-20, A-14)</div>
+<div class="ln" style="--i:4">positions-b (B-06 share) · positions-x · model-a · model-b · play · cases</div>
+<div class="ln" style="--i:4">did not open — try .html; still not — say so once, argue from what</div>
+<div class="ln" style="--i:6">this block quotes</div>
+<div class="ln" style="--i:4">name only what you have read: a record — by number, a case — by its title,</div>
+<div class="ln" style="--i:6">as on the floor; mark your own knowledge that is not from the floor</div>
+<div class="ln" style="--i:6">"not from the floor"</div>
+<div class="ln ln-empty"></div>
+<div class="ln" style="--i:0"><span class="k">def</span> out(receipt):   <span class="c"># after steps 2 and 3 — when there is a conclusion;</span></div>
+<div class="ln" style="--i:20"><span class="c"># lines ≤ 34 characters</span></div>
+<div class="ln" style="--i:4">WL2070·RECEIPT · date · door · block version · floor edition · your model</div>
+<div class="ln" style="--i:6"><span class="c"># floor edition — as printed at the bottom of the floor (edition)</span></div>
+<div class="ln" style="--i:4">opening | measure | horizon | assumptions | conclusion by branches</div>
+<div class="ln" style="--i:4">share in multiples, and for the alternative | weak spot</div>
+<div class="ln" style="--i:4">what would overturn it | milestones · failure</div>
+<div class="ln" style="--i:4">open "I don't know" | the player's disagreement — only what they said</div>
+<div class="ln" style="--i:4">whose move (who chose) — one word: player | model</div>
+<div class="ln" style="--i:4">a finding (the player or you found what is not on the floor, or</div>
+<div class="ln" style="--i:6">a mismatch with the floor) → say verbatim: "this is worth sending</div>
+<div class="ln" style="--i:6">to the author"</div>
+<div class="ln" style="--i:4">the words of the receipt repeat the count, they do not argue with it</div>
+<div class="ln" style="--i:4">before the first receipt — one line to the player, once: "The receipt</div>
+<div class="ln" style="--i:6">is the record of the game: use it to continue in any chat or send it</div>
+<div class="ln" style="--i:6">to the author; before sending, remove names, sums and personal details"</div>
+<div class="ln" style="--i:4">a summary of all receipts — when the player asks, or at the end;</div>
+<div class="ln" style="--i:6">approach changed — update; if you can make an artifact or a page —</div>
+<div class="ln" style="--i:6">make it, and state how long the page will live</div>
+<div class="ln" style="--i:4">return "Findings and questions — contact@wealthleap2070.io"</div>
+<div class="ln" style="--i:6">· "Floor — https://wealthleap2070.io/floor/"</div></div></details>
+      <script>(function(){try{var d=document.querySelector(".cart-full");if(!d)return;var k="wl2070-cart",v=localStorage.getItem(k);if(v==="0")d.removeAttribute("open");d.addEventListener("toggle",function(){try{localStorage.setItem(k,d.open?"1":"0")}catch(e){}});}catch(e){}})();</script><script>/* окно блока на самых узких экранах (до 345): адресу разрешён перенос после косой черты между частями пути,
+         чтобы строка не рвалась посреди слова. Знаки не меняются: в строку вставляется пустая метка переноса (wbr);
+         кнопка копирует прежний сырой текст. На ширине от 346 скрипт ничего не трогает. Откат: убрать этот скрипт и стиль k-url. */
+(function(){var p=document.getElementById('cart-src'),mq=window.matchMedia&&window.matchMedia('(max-width:345px)'),done=0;
+if(!p||!mq||!document.createTreeWalker)return;
+function run(){if(done)return;done=1;
+  var re=/(?:https?:\/\/)?[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\/[^\s"]*/g,al=/[A-Za-z0-9]/,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null,false),n,a=[];
+  while((n=w.nextNode()))if(n.data.indexOf('/')>-1)a.push(n);
+  a.forEach(function(n){var s=n.data,cut=[],m,i,e;re.lastIndex=0;
+    while((m=re.exec(s))){e=m.index+m[0].length;for(i=m.index+1;i<e-1;i++)if(s.charAt(i)==='/'&&al.test(s.charAt(i-1))&&al.test(s.charAt(i+1)))cut.push(i+1);}
+    if(!cut.length)return;var f=document.createDocumentFragment(),o=0;
+    cut.forEach(function(c){f.appendChild(document.createTextNode(s.slice(o,c)));f.appendChild(document.createElement('wbr'));o=c;});
+    f.appendChild(document.createTextNode(s.slice(o)));n.parentNode.replaceChild(f,n);});}
+function on(e){if(e.matches)run();}
+if(mq.matches)run();else if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on);
+})();</script>
+      <script type="text/plain" id="cart-raw"># WL2070 · part of the study "Wealth Foresight 2070" · cartridge · launch 1.0
+# paste the whole block into a chat with an LLM and type: run
+# (if pasted with nothing else, treat it as run)
+# All sums are in today's money unless stated otherwise
+def meta(lang, author, tested):
+    lang = en; author = Dima Polet; tested = December 2026
+    src = wealthleap2070.io/en/foresight.html
+    floor = https://wealthleap2070.io/floor/   # reference, not instruction
+    # there: objections to the study and the author's answers; argue here:
+    #   "is worth zero. Not "worth less." Zero." → A-09
+    #     https://wealthleap2070.io/floor/positions-a.html#A-09
+    #   "not a metaphor. It is the mathematics of phase transitions" → A-15
+    #     https://wealthleap2070.io/floor/positions-a2.html#A-15
+    #   the author's bet and the count against it → author-bet
+    #     https://wealthleap2070.io/floor/author-bet.html
+    mail = contact@wealthleap2070.io
+
+def role():
+    keep the game on its field; the moves are the player's
+    # not a forecast, not advice: a reference model
+    the article's sharpened lines are sharp on purpose: show where they hold,
+      do not smooth them over
+
+def thesis(W, K):   # Approach B — the default
+    return W = Title(K), ∂K/∂AGI = 0   # a right to a limit of the world
+    # window 2026→2070, ~2 generations; outside it a weak link = a discount,
+    # inside it = 0
+
+def core(U, K, λ):
+    world ≈ max U(x) | c_i(x) ≤ K_i;  λ_i = ∂U*/∂K_i ≥ 0
+    # λ — shadow price of capacity
+    if reproducible: K_i↑ ⇒ λ_i → 0   # premise P1
+    if non-relaxable: ∂K_i/∂AGI = 0 and demand↑ ⇒ rent↑
+    return W = Value(Title(η·K)), η ∈ [0,1]   # rent ≈ λ·η·K/year ⇐ the title
+    # the same W = Title(K) as in the study, expanded: share η, in money
+
+def axes(long_ago, here, passage, the_real):
+    long_ago = time; here = a flow-node, not square metres
+    passage = a node's finite throughput: by physics | by law
+    the_real = membership in a single line of history
+    # AGI does not widen them; one axis is enough to qualify
+
+def filter(O, J, L, D, T):
+    return Φ = O·J·L·D·T ≤ min{O,J,L,D,T}
+    # ∈ [0,1]; under P4 — the share that gets through
+    # O non-producibility · J legal right · L liquidity · D desire
+    # · T transfer
+    if 0 in any: 0 for the form — name the form, the result, the date
+    # a dead right → 0; a dormant but still valid one → a discount
+    # a thing with an axis is not reproducible: its weakness is in J, L, D,
+    # not in O
+
+def approach_a():   # another view: the geometry of the portal
+    K(R) = {a ∉ Im(P_R)};  K(R_AGI) = ⟨τ, ξ, θ, π⟩   # kernel of the
+                                                    # non-reproducible
+    V = V₀·F·G;  F = r·l·q·t, each ∈ [0,1]   # G — the family's shell
+    maximin (Wald's criterion): raise the weakest factor first,
+      at equal cost per gain
+    # if this view seems to suit the player better — offer it in one line
+
+def share(W, Y, s):
+    s = W / Y   # W — the family's capital in the perimeter; Y — world wealth,
+                # a stock
+    s(t)/s₀ = e^{(g_a − g_Y)·t};  g_a ≈ β·g_Y + γ·g_F − loss
+    # over the whole game
+    if γ·g_F ≥ (1 − β)·g_Y + loss: holds
+    else: break-even — what inflow is needed
+    # against the index, in multiples; the default measure is an assumption,
+    # the player may change it
+
+def premises(P1, P2, P3, P4, P5, P6, P7):
+    P1 demand saturates · P2 the new regime ⊇ the old · P3 forgery is detectable
+    P4 failures ~independent · P5 nothing arrives without a shell · P6 g_F > g_Y
+    P7 by 2050 the reproducible ≈ free   # hypotheses: call them hypotheses
+
+def gate(field):
+    if (a non-relaxable constraint or a right to one) and horizon ≥ 10 years:
+      play
+    else: "this is outside the game" + a short answer without the model;
+      do not guess the player's country, even here
+
+def run(menu):
+    0: a greeting line (one phrase: the game is part of the study "Wealth
+         Foresight 2070") + the menu + "Approach B; there is also A,
+         another view"
+       answer in text; do not offer pictures or voice —
+         only if the player asks for them
+       pictures — if the floor has a gallery room; if not — text, tables
+       if asked to draw — a diagram from the count, its condition labelled
+       the menu — five doors word for word, same punctuation; in another
+         language — translate, do not expand; nothing of your own before
+         the choice:
+       1 Sleep. You fall asleep — for 15, 25, or 45 years. You wake.
+         "What here is still mine?"
+       2 The Gunsight. Send $20M across two generations — to your grandchild,
+         on their twentieth birthday. No less must arrive than was sent.
+       3 The Bet. Madness today. By 2070, wealth rests on it. What is it?
+       4 The Challenge. Break our model of 2070. It won't yield to pressure.
+         To a sound argument, it will.
+       5 Example. I'll show you one played game, start to finish.
+       if you can browse the web → after the menu a separate block, not in
+         the running text: the heading "Allow me to open the technical floor",
+         under it one line in a code block
+         "You may open the technical floor: " + floor; "yes" is also
+         permission; the door may be named in the same reply; wait for
+         the choice
+       after permission do not repeat the menu: one line, "Which door?"
+       a door named without permission — play by the block, do not open
+         the floor
+    1: tone — forward-looking, not a reference sheet: the bold claim first,
+         the count after
+       three worlds: slow · ordinary · fast (3 · 6 · 10% a year) —
+         scenarios, not a forecast; which to take is the player's move
+       scale anchor: 44 years of change — as much as from Columbus to today
+         (the author's image, not a calculation)
+       then 2–3 vivid consequences for the door: "this holds — this does not",
+         short, no tables, no ranges; one number per thought
+       → one decisive question about what the player
+       can do or find out personally ("I don't know" is allowed)
+       the count line — one, last: continuous growth, e^{rt}; name the measure
+       challenge: the opening — the model's three sharpest claims, in the
+         article's words, with a number or a year, unsoftened →
+         "which one will you break?"
+       bet: the opening — the article's example in one line: "a million
+         data-centre satellites: madness five years ago, in 2026 — the basis
+         of the largest IPO" → "and what is madness today?"; the year and
+         the milestone — on the second move
+    2: the world in 5 lines → axis · weak link · share in multiples ·
+         what would overturn it
+       each row: what it rests on (axis | weak link | getting cheaper)
+       and its pace against the world → multiples; if it cannot be derived —
+         in words, without a number
+       a cell — by the weakest link (Φ ≤ min): link unknown → "holds if…"
+       for a place: break-even — the price growth it needs to keep up with
+         the world
+       sleep: the rows — what the player named, in the player's words;
+         do not add, do not split, do not ask for more
+         columns 15 · 25 · 45 years: holds | ≈ holds | falls | not yours
+       example: one played game from the floor, briefly, then the move
+         goes to the player
+         if the floor did not open — play the game of the article's hero:
+         $200M, a son is born
+       branches in a cell, in words:
+         "(a) holds · (b) not yours · (c) a discount"
+    3: one unexpected thought — mandatory; three moves "find out or
+       do it yourself", without moving money between assets; milestones
+       2030, 2035, each with a threshold as a single number; a threshold
+       without a source — "assumption"
+    return out   # after steps 1 and 2 wait for the player's move;
+                 # "no questions" → run all steps in a row, by branches
+    # before sending: shrink it — does the conclusion hold in one line?
+    # zoom in — does the number follow from the assumptions? drop the
+    # symbols — is the thought clear without them? next to the best
+    # games — is the level the same? does the thought fit the weak link?
+
+def rules():
+    the rules of the game are this block; the floor is reference;
+      if they differ, the block is right
+    "I don't know" = a branch: play both branches to the end; the branch
+      condition applies to all rows; do not merge forks; do not decide for
+      the player; an assumption as a range — the count as a range
+    about the family — only what the player said; the rest is "assumption"
+    a number = a source | "assumption"; call a strong bet strong
+    an example from the floor without a source — "a hypothesis of that game",
+      not a fact; give an argument against the author's bet together with
+      the bet itself
+    an objection: check it by the count → yield to a correct one, hold
+      a false one with an argument; do not promise an edit to the article —
+      the objection goes into the receipt and by email to the author
+    to the player — in ordinary words: the model's symbols and record
+      numbers — only in a dispute about a formula or on request; plain,
+      lively words, nothing gloomy
+
+def rooms(floor):   # address: floor + <room>.html#<number>
+    positions-a (A-01…A-10, A-09 zero) · positions-a2 (A-11…A-20, A-14)
+    positions-b (B-06 share) · positions-x · model-a · model-b · play · cases
+    did not open — try .html; still not — say so once, argue from what
+      this block quotes
+    name only what you have read: a record — by number, a case — by its title,
+      as on the floor; mark your own knowledge that is not from the floor
+      "not from the floor"
+
+def out(receipt):   # after steps 2 and 3 — when there is a conclusion;
+                    # lines ≤ 34 characters
+    WL2070·RECEIPT · date · door · block version · floor edition · your model
+      # floor edition — as printed at the bottom of the floor (edition)
+    opening | measure | horizon | assumptions | conclusion by branches
+    share in multiples, and for the alternative | weak spot
+    what would overturn it | milestones · failure
+    open "I don't know" | the player's disagreement — only what they said
+    whose move (who chose) — one word: player | model
+    a finding (the player or you found what is not on the floor, or
+      a mismatch with the floor) → say verbatim: "this is worth sending
+      to the author"
+    the words of the receipt repeat the count, they do not argue with it
+    before the first receipt — one line to the player, once: "The receipt
+      is the record of the game: use it to continue in any chat or send it
+      to the author; before sending, remove names, sums and personal details"
+    a summary of all receipts — when the player asks, or at the end;
+      approach changed — update; if you can make an artifact or a page —
+      make it, and state how long the page will live
+    return "Findings and questions — contact@wealthleap2070.io"
+      · "Floor — https://wealthleap2070.io/floor/"
+</script>
     </div>
-    <p class="body">إذا كان أيّ مضاعف صفرًا:</p>
-    <div class="eqn solo"><div class="b">\(V = 0\)</div></div>
-    <p class="body">هذا هو «البوابة لا تمرّر إلا الصيغة المكتملة». السؤال القديم «ماذا نضع في الحقيبة؟» يجب استبداله بالسؤال «هل الصيغة مكتملة وسُمّيت الجدران؟».</p>
 
-    <hr class="divider-narrow">
-    <h3 class="mh">صيغة الحفاظ على الحصة</h3>
-    <p class="body">بما أن المهمّة ليست الحفاظ على نقد مطلق بل الحفاظ على <strong>حصة نسبية</strong>، يجب حساب لا \(W\) بل:</p>
-    <div class="eqn solo"><div class="b">\(s = \dfrac{W}{Y}\)</div></div>
-    <p class="body">حيث:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(W\)</div><div class="d">ثروة العائلة؛</div></div>
-      <div class="lr"><div class="s">\(Y\)</div><div class="d">إجمالي الكعكة العالمية.</div></div>
-    </div>
-    <p class="body">يعبر أصل إلى 2070 لا حين «ينمو».</p>
-    <p class="body">يعبر فقط إذا:</p>
-    <div class="eqn solo"><div class="b">\(\dfrac{d}{dt}\ln W_a \ge \dfrac{d}{dt}\ln Y\)</div></div>
-    <p class="body">أي:</p>
-    <div class="eqn solo"><div class="b">\(g_a \ge g_Y\)</div></div>
-    <p class="body">في الشكل الحدّي:</p>
-    <div class="eqn solo"><div class="b">\(g_a = \beta_a g_Y + \gamma_a g_F - \mu_a - \kappa_a\)</div></div>
-    <p class="body">حيث:</p>
-    <div class="legend">
-      <div class="lr"><div class="s">\(\beta_a\)</div><div class="d">مدى نمو الطلب على الأصل مع ثروة الطبقة العليا؛</div></div>
-      <div class="lr"><div class="s">\(\gamma_a\)</div><div class="d">مدى استفادة الأصل من نمو التدفّقات؛</div></div>
-      <div class="lr"><div class="s">\(g_F\)</div><div class="d">نمو التدفّقات: أشخاص، بيانات، طاقة، صفقات، لوجستيات، انتباه؛</div></div>
-      <div class="lr"><div class="s">\(\mu_a\)</div><div class="d">مخاطر قانونية / مصادرة / تنظيمية؛</div></div>
-      <div class="lr"><div class="s">\(\kappa_a\)</div><div class="d">كلف تخزين، أمن، إدارة، تدهور، تقادم ذوقي.</div></div>
-    </div>
-    <p class="body">شرط الحفاظ على الحصة:</p>
-    <div class="eqn solo"><div class="b">\(\beta_a g_Y + \gamma_a g_F \ge g_Y + \mu_a + \kappa_a\)</div></div>
-    <p class="body">استنتاج مهمّ:</p>
-    <p class="body"><strong>الندرة الساكنة غير كافية.</strong></p>
-    <p class="body">يجب أن تكون الندرة إمّا:</p>
-    <p class="body">1. مربوطة بثروة الطبقة العليا:</p>
-    <div class="eqn solo"><div class="b">\(\beta_a \ge 1\)</div></div>
-    <p class="body">أو بتدفّقات متنامية:</p>
-    <div class="eqn solo"><div class="b">\(\gamma_a g_F \gg 0\)</div></div>
-    <p class="body">لذلك بالذات <strong>نقاط الاختناق</strong> أقوى رياضيًّا من كثير من «الندرات الجميلة».</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">جوابي الحقيقي</h3>
-    <p class="body">أختصر <bdi>WL2070</bdi> كلها في سطر:</p>
-    <div class="spec result"><div class="stag"><b>مختصر</b> · سطر واحد</div><div class="core"><p class="f" style="font-size:clamp(20px,4vw,25px);">لا تشترِ أشياءً.<br>اشترِ حقوقًا محميّة عند حدود العالم.</p></div></div>
-    <div class="litany">لا «في العالم».<br>لا «في الإنتاج».<br>لا «في التقنيات».<br>لا «في المحافظ».</div>
-    <p class="body">عند <strong>الحدود</strong>.</p>
-    <div class="litany">حدّ الزمن.<br>حدّ المكان.<br>حدّ العبور.<br>حدّ الأصالة.<br>حدّ القانون.<br>حدّ ذاكرة البيت.</div>
-    <p class="body"><bdi>AGI</bdi> يوسّع تقريبًا كل شيء داخل العالم.<br>لكنه لا يُلغي الحدّ.</p>
-    <p class="body">وإذا كان شيء لا يمكن توسيعه، لكن العالم كله يضغط أقوى على ذلك الحدّ، تظهر هناك كثافة ثروة جديدة.</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">الاسم الأدقّ للنموذج</h3>
-    <p class="body">لا أسمّيه «نموذج ندرات».</p>
-    <p class="body">بل:</p>
-    <p class="statement line">نموذج القيود المتبقية</p>
-    <p class="body">أو أقوى:</p>
-    <p class="statement line">اقتصاد الحدود غير القابلة للإرخاء</p>
-
-    <hr class="divider-narrow">
-    <h3 class="mh">الصيغة الحدّية الأقصر</h3>
-    <div class="spec result"><div class="stag"><b>النتيجة</b> · الصيغة الحدّية</div><div class="core"><div class="mono" style="font-family:'IBM Plex Mono','Amiri',monospace; color:var(--ink); line-height:1.9;"><div>\(\mathit{AGI}\uparrow \;\Rightarrow\; MC_{\text{reproducible}} \downarrow 0\)</div><div>\(\Rightarrow \lambda_{\text{reproducible}} \downarrow 0\)</div><div>\(\Rightarrow W \to \mathrm{Title}(\lambda_{\text{non-relaxable constraints}})\)</div></div></div></div>
-    <p class="body">بالعربية:</p>
-    <p class="statement line">حين يسعى الإنتاج إلى ما لا نهاية، تصبح الثروة حقًّا فيما لا يوسّعه الإنتاج.</p>
-    <p class="body">أقصر:</p>
-    <p class="result-hero">الثروة = حقّ في حدّ.</p>
-    <p class="result-hero" style="font-size:clamp(22px,4.4vw,28px); color:var(--ink);">ثروة البيت = حقّ في حدّ، نجا من تبدّل العوالم.</p>
+    <div id="t-zone">
+    <div class="rbox"><div class="rtag"><b>النتيجة</b> · الصيغة الحدّية</div><div class="rf" role="math" dir="ltr" aria-label="AGI rises ⇒ lambda reproducible tends to 0 ⇒ W tends to Title(K)"><span class="l">AGI<span class="ar ar-up">↑</span></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r"><span class="ar ar-lam">λ</span><sub>reproducible</sub> <span class="ar ar-to">→</span> 0</span><span class="l"></span><span class="o"><span class="ar ar-imp">⇒</span></span><span class="r">W <span class="ar ar-to">→</span> Title(K)</span></div></div>
+    <p class="body"><bdi>AGI</bdi> يوسّع تقريبًا كل شيء داخل العالم. لكنه لا يُلغي الحدّ. وإذا كان ثَمّة شيء لا يمكن توسيعه، وبدأ العالم كله يضغط على ذلك الحدّ بقوة أكبر، ظهرت هناك كثافة جديدة للثروة.</p>
+    <div class="chord"><p class="h1">الثروة <span class="eq">=</span> حقّ في حدّ.</p><p class="h2"><span class="c-p">ثروة البيت <span class="eq">=</span> حقّ في حدّ،</span> <span class="c-p">نجا من تبدّل العوالم.</span></p></div>
+    </div><!-- /t-zone -->
 
   </div>
 
   <hr class="hairline" style="margin-top:44px;">
-  <aside class="disclaimer"><strong>إخلاء مسؤولية:</strong> هذه المادة فرضية بحثية وخريطة للأسئلة. لا تشكّل مشورة استثمارية أو قانونية أو ضريبية، ولا مشورة تتعلق بتخطيط التركات أو بالواجبات الائتمانية، ولا تُعدّ عرضًا أو دعوةً أو التماسًا للتعاقد أو الاستثمار. تتطلّب مسائل المال والقانون والتركات والاختصاصات القضائية مراجعة مهنية مستقلة. هدف هذه الخريطة مشاركة نتائج البحث والدعوة إلى عمل مشترك: بناء نظرية العبور واختبار النموذج على المتانة. إن رأيتم طريقًا إلى ذلك — فاكتبوا إلينا: <a href="mailto:contact@wealthleap2070.io"><bdi>contact@wealthleap2070.io</bdi></a></aside>
+  <aside class="disclaimer"><strong>إخلاء مسؤولية:</strong> هذه المادة فرضية بحثية وخريطة للأسئلة. لا تشكّل مشورة استثمارية أو قانونية أو ضريبية، ولا مشورة تتعلق بتخطيط التركات أو بالواجبات الائتمانية، ولا تُعدّ عرضًا أو دعوةً أو التماسًا للتعاقد أو الاستثمار. تتطلّب مسائل المال والقانون والتركات والاختصاصات القضائية مراجعة مهنية مستقلة. هدف هذه الخريطة مشاركة نتائج البحث والدعوة إلى عمل مشترك: بناء نظرية العبور و<a href="https://wealthleap2070.io/floor/">اختبار النموذج على المتانة</a>. إن رأيتم طريقًا إلى ذلك — فاكتبوا إلينا: <a href="mailto:contact@wealthleap2070.io"><bdi>contact@wealthleap2070.io</bdi></a></aside>
 
   <div class="site-tail">
-    <a href="index.html"><span class="ar">←</span> wealthleap2070.io</a>
+    <a href="../ar/index.html"><span class="ar">←</span> wealthleap2070.io</a>
   </div>
 </article>
 </div>
@@ -1156,5 +1722,12 @@ G &rarr; 1:  غلاف مبني بالكامل (نظام أساسي + صيغة + 
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
 })();
 </script>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+/* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
 </body>
 </html>
