@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полигон · hx1 · переключатель темы — механические · WL2070</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+/* курсив подзаголовка — тот же файл, что на странице статьи */
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url(../dk1/fonts/Spectral-400-italic-800e7c44.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url(../dk1/fonts/Spectral-400-italic-db397149.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+/* ===== палитры: светлая — со страницы статьи, тёмная — из пробы dk1, без изменений ===== */
+:root, .pn[data-theme="light"]{
+  --bg:#faf8f3; --panel:#f4efe5; --panel-2:#ede6d8;
+  --ink:#19130d; --ink-soft:#332e26; --muted:#73695a;
+  --accent:#8f3221; --accent-dim:#b65038; --seam:#d2c6b0;
+  --rule:#e4dccb; --hair:#ece4d5;
+  color-scheme:light;
+}
+.pn[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --panel-2:#20242a;
+  --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --accent-dim:#a8863c; --seam:#3a4a4d;
+  --rule:#2b2f33; --hair:#23272b;
+  color-scheme:dark;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:12px; }
+body{ background:var(--panel); color:var(--ink); font-family:'Spectral',Georgia,serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; padding-bottom:120px; }
+
+/* ===== обвязка полигона ===== */
+.lab-bar{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); background:var(--panel); border-bottom:1px solid var(--hair); padding:7px 22px; text-align:center; }
+.lab-bar b{ color:var(--accent); }
+.idx{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 22px; max-width:1100px; margin:0 auto; padding:18px 22px 0;
+  font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; }
+.idx a{ color:var(--muted); text-decoration:none; padding:4px 0; border-bottom:1px solid transparent; white-space:nowrap; }
+.idx a b{ color:var(--accent); font-weight:600; margin-inline-end:.35em; }
+.idx a:hover{ color:var(--ink); border-bottom-color:var(--seam); }
+.note{ max-width:760px; margin:12px auto 0; padding:0 22px; text-align:center; font-size:15px; line-height:1.45; color:var(--muted); font-style:italic; }
+.blk{ margin:44px 0 0; }
+.cap{ margin:0; padding:0 22px 10px; max-width:852px; margin-inline:auto; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
+.cap b{ color:var(--accent); font-weight:600; margin-inline-end:.6em; }
+.pn{ background:var(--bg); color:var(--ink); container:pn / inline-size; overflow:hidden; transition:background-color .14s linear,color .14s linear; }
+.pn.wide{ border-block:1px solid var(--seam); }
+.pn.wide + .pn.wide{ border-block-start:none; }
+.phones{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px 26px; padding:22px 0 0; }
+.phones figure{ margin:0; width:390px; max-width:100%; }
+.phones figcaption{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); text-align:center; padding-top:8px; }
+.pn.ph{ height:204px; border-radius:16px 16px 0 0; box-shadow:0 0 0 1px var(--seam); }
+
+/* ===== страница статьи: шапка .top и начало листа — правила со страницы; в полигоне ширина берётся у панели, а не у окна ===== */
+.top{ display:flex; align-items:center; justify-content:space-between; gap:16px;
+  max-width:852px; margin:0 auto; padding:16px 22px 14px; border-block-end:1px solid var(--hair);
+  position:relative; z-index:1;
+  background:color-mix(in srgb,var(--bg) 92%,transparent); }
+.top a{ text-decoration:none; }
+.top .brand{ border:none; }
+.top .brand .mark{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
+.top .brand .mark .dot{ color:var(--accent); }
+.top .rt{ display:inline-flex; align-items:center; flex:none; }
+.top .lang{ display:inline-flex; gap:14px; align-items:center; flex:none;
+  font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+.top .lang a{ color:var(--muted); border:none; padding-block-end:2px; border-block-end:1.5px solid transparent; transition:color .15s,border-color .15s; }
+.top .lang a:hover{ color:var(--ink); }
+.top .lang a.on{ color:var(--accent); font-weight:600; border-block-end-color:var(--accent); }
+.page{ padding:34px 22px 26px; }
+.sheet{ max-width:852px; margin:0 auto; position:relative; padding-left:88px; }
+.sheet::before{ content:""; position:absolute; left:22px; top:6px; bottom:-26px; width:1px; background:linear-gradient(var(--hair), var(--seam) 30%, var(--seam)); }
+.eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); margin:0 0 18px; }
+.hero .h1{ font-family:'Cormorant',serif; font-weight:600; font-size:clamp(39px,6.5cqw,55px); line-height:1.0; letter-spacing:-.01em; margin:0 0 16px; color:var(--ink); }
+.hero .sub{ font-family:'Spectral',serif; font-style:italic; font-size:clamp(19px,3.4cqw,22px); line-height:1.4; color:var(--muted); margin:0; }
+@container pn (max-width:760px){
+  .page{ padding:24px 18px 26px; }
+  .sheet{ padding-left:0; }
+  .sheet::before{ display:none; }
+}
+
+/* ════════ ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ · общая часть ════════
+   кнопка role="switch": aria-checked="true" — тёмная тема. Рисунок шириной --w и высотой 14 пикселей;
+   поле нажатия не меньше 40×40 за счёт невидимых полей, шапку оно не раздвигает (поля сняты отрицательными отступами).
+   --sw-gap — просвет между рисунком и языками. */
+.top{ --sw-gap:34px; }
+.tsw{ --px:max(0px, (40px - var(--tw, var(--w))) / 2);
+  position:relative; top:-1px; flex:none; display:inline-flex; align-items:center; gap:5px; box-sizing:content-box;
+  height:14px; padding:13px var(--px); margin:-13px calc(var(--px) * -1); margin-inline-end:calc(var(--sw-gap) - var(--px));
+  background:transparent; border:0; border-radius:0; color:var(--muted); cursor:pointer;
+  font:inherit; -webkit-tap-highlight-color:transparent; -webkit-appearance:none; appearance:none; touch-action:manipulation; }
+.tsw svg{ display:block; flex:none; width:var(--w); height:14px; overflow:visible; }
+.tsw:hover{ color:var(--ink-soft); }
+.tsw:focus{ outline:none; }
+.tsw:focus-visible svg{ outline:1.5px solid var(--accent); outline-offset:4px; border-radius:1px; }
+.tsw .l{ fill:none; stroke:currentColor; stroke-width:1; }              /* волосная линия корпуса */
+.tsw .f{ fill:currentColor; }                                          /* сплошная деталь корпуса */
+.tsw .k{ fill:var(--ink); }                                            /* подвижная деталь */
+.tsw .ks{ fill:none; stroke:var(--ink); stroke-width:1.5; stroke-linecap:round; }
+.tsw .g{ fill:none; stroke:var(--bg); stroke-width:1; }                /* насечка на подвижной детали */
+.tsw .mv{ transition:transform .13s cubic-bezier(.35,0,.25,1); }       /* ход: 130 мс, без отскока */
+.tsw .l, .tsw .f, .tsw .k, .tsw .ks, .tsw .g{ transition:stroke .13s linear, fill .13s linear; }
+@media (prefers-reduced-motion:reduce){ .tsw .mv{ transition:none; } }
+@media print{ .tsw{ display:none; } }
+
+/* ход подвижной детали: --t0 светлая, --t1 тёмная; --p0/--p1 — нажатие до щелчка (деталь страгивается с места, отпускание доводит её до упора) */
+.tsw .mv{ transform:var(--t0); }
+.tsw[aria-checked="true"] .mv{ transform:var(--t1); }
+.tsw:active .mv{ transform:var(--p0); transition-duration:.06s; }
+.tsw[aria-checked="true"]:active .mv{ transform:var(--p1); }
+
+/* 01 · ползунок в рамке */
+.tsw-slide{ --t0:translateX(0px); --t1:translateX(11px); --p0:translateX(1.5px); --p1:translateX(9.5px); }
+/* 02 · движок со шкалой: деление над текущим положением — акцентом */
+.tsw-fader{ --t0:translateX(0px); --t1:translateX(12px); --p0:translateX(1.5px); --p1:translateX(10.5px); }
+.tsw-fader .mn{ opacity:.55; }
+.tsw-fader[aria-checked="false"] .t0, .tsw-fader[aria-checked="true"] .t1{ stroke:var(--accent); }
+/* 03 · две клавиши: нажатая утоплена, в ней загорается окошко; вторая при этом отщёлкивается вверх */
+.tsw-keys .fc{ fill:var(--bg); stroke:currentColor; stroke-width:1; transition:fill .13s linear, stroke .13s linear; }
+.tsw-keys .br{ opacity:0; transition:opacity .09s linear, fill .13s linear; }
+.tsw-keys .k0{ --t0:translateY(3px); --t1:translateY(0px); --p0:translateY(3px); --p1:translateY(1px); }
+.tsw-keys .k1{ --t0:translateY(0px); --t1:translateY(3px); --p0:translateY(1px); --p1:translateY(3px); }
+.tsw-keys[aria-checked="false"] .k0 .br, .tsw-keys[aria-checked="true"] .k1 .br{ opacity:1; }
+/* 04 · тумблер: рычажок качается вокруг оси во втулке */
+.tsw-lever{ --t0:rotate(-27deg); --t1:rotate(27deg); --p0:rotate(-21deg); --p1:rotate(21deg); }
+.tsw-lever .mv{ transform-origin:10px 10.5px; }
+/* 05 · поворотная ручка: риска на юбке смотрит влево-вверх или вправо-вверх */
+.tsw-rotary{ --t0:rotate(-45deg); --t1:rotate(45deg); --p0:rotate(-36deg); --p1:rotate(36deg); }
+.tsw-rotary .mv{ transform-origin:7px 7px; }
+.tsw-rotary .in{ opacity:.6; }
+/* 06 · стрелочный индикатор: стрелка ложится на левую или правую сторону шкалы; правая зона — акцентом */
+.tsw-needle{ --t0:rotate(-24deg); --t1:rotate(24deg); --p0:rotate(-19deg); --p1:rotate(19deg); }
+.tsw-needle .mv{ transform-origin:13px 16px; }
+.tsw-needle .n{ stroke-width:1; stroke-linecap:butt; }
+.tsw-needle .ac{ fill:none; stroke:var(--accent); stroke-width:1.5; }
+/* 07 · ползунок с подписью положений I · II */
+.tsw-legend{ --tw:calc(var(--w) + 30px); --t0:translateX(0px); --t1:translateX(9px); --p0:translateX(1.5px); --p1:translateX(7.5px); }
+.tsw .lg{ font-family:'IBM Plex Mono',monospace; font-style:normal; font-weight:600; font-size:9px; line-height:14px; letter-spacing:.06em; color:var(--muted); transition:color .13s linear; }
+.tsw-legend[aria-checked="false"] .l0, .tsw-legend[aria-checked="true"] .l1{ color:var(--ink); }
+
+/* узкая панель: шапка в одну строку */
+@container pn (max-width:480px){ .top{ --sw-gap:28px; } }
+@container pn (max-width:345px){
+  .top{ gap:8px; padding-inline:18px; --sw-gap:14px; }
+  .top .lang{ gap:10px; }
+  .tsw .lg{ display:none; }
+  .tsw-legend{ --tw:var(--w); }
+}
+</style>
+</head>
+<body>
+<div class="lab-bar">полигон · <b>hx1</b> · переключатель темы — механические</div>
+<nav class="idx" aria-label="варианты"><a href="#v1"><b>01</b> ползунок в рамке</a><a href="#v2"><b>02</b> движок со шкалой</a><a href="#v3"><b>03</b> две клавиши деки</a><a href="#v4"><b>04</b> тумблер, вид сбоку</a><a href="#v5"><b>05</b> поворотная ручка с риской</a><a href="#v6"><b>06</b> стрелочный индикатор</a><a href="#v7"><b>07</b> ползунок с подписью I · II</a></nav>
+<p class="note">В каждом блоке — настоящая шапка на светлой и на тёмной странице, ниже она же в ширине телефона. Переключатель живой: нажатие меняет местами светлую и тёмную страницу блока.</p>
+
+<section class="blk" id="v1" data-v="slide">
+  <h2 class="cap"><b>01</b> ползунок в рамке</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-slide" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="25" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="11" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3M9.5 5.5v3"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-slide" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="25" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="11" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3M9.5 5.5v3"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-slide" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="25" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="11" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3M9.5 5.5v3"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-slide" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="25" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="11" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3M9.5 5.5v3"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v2" data-v="fader">
+  <h2 class="cap"><b>02</b> движок со шкалой</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-fader" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l tk t0" d="M7.5 0v3"/><path class="l tk t1" d="M19.5 0v3"/><path class="l mn" d="M10.5 1.5v1.5M13.5 1.5v1.5M16.5 1.5v1.5"/><path class="l" d="M1.5 9.5h24M1.5 7.5v4M25.5 7.5v4"/><g class="mv"><rect class="k" x="4" y="5" width="7" height="9" rx=".5"/><path class="g" d="M7.5 7v5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-fader" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l tk t0" d="M7.5 0v3"/><path class="l tk t1" d="M19.5 0v3"/><path class="l mn" d="M10.5 1.5v1.5M13.5 1.5v1.5M16.5 1.5v1.5"/><path class="l" d="M1.5 9.5h24M1.5 7.5v4M25.5 7.5v4"/><g class="mv"><rect class="k" x="4" y="5" width="7" height="9" rx=".5"/><path class="g" d="M7.5 7v5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-fader" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l tk t0" d="M7.5 0v3"/><path class="l tk t1" d="M19.5 0v3"/><path class="l mn" d="M10.5 1.5v1.5M13.5 1.5v1.5M16.5 1.5v1.5"/><path class="l" d="M1.5 9.5h24M1.5 7.5v4M25.5 7.5v4"/><g class="mv"><rect class="k" x="4" y="5" width="7" height="9" rx=".5"/><path class="g" d="M7.5 7v5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-fader" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l tk t0" d="M7.5 0v3"/><path class="l tk t1" d="M19.5 0v3"/><path class="l mn" d="M10.5 1.5v1.5M13.5 1.5v1.5M16.5 1.5v1.5"/><path class="l" d="M1.5 9.5h24M1.5 7.5v4M25.5 7.5v4"/><g class="mv"><rect class="k" x="4" y="5" width="7" height="9" rx=".5"/><path class="g" d="M7.5 7v5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v3" data-v="keys">
+  <h2 class="cap"><b>03</b> две клавиши деки</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-keys" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l" d="M0 13.5h27M.5 8.5v3h12v-3M14.5 8.5v3h12v-3"/><g class="mv key k0"><rect class="fc" x=".5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="3" y="4.5" width="7" height="2"/></g><g class="mv key k1"><rect class="fc" x="14.5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="17" y="4.5" width="7" height="2"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-keys" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l" d="M0 13.5h27M.5 8.5v3h12v-3M14.5 8.5v3h12v-3"/><g class="mv key k0"><rect class="fc" x=".5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="3" y="4.5" width="7" height="2"/></g><g class="mv key k1"><rect class="fc" x="14.5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="17" y="4.5" width="7" height="2"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-keys" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l" d="M0 13.5h27M.5 8.5v3h12v-3M14.5 8.5v3h12v-3"/><g class="mv key k0"><rect class="fc" x=".5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="3" y="4.5" width="7" height="2"/></g><g class="mv key k1"><rect class="fc" x="14.5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="17" y="4.5" width="7" height="2"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-keys" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:27px"><svg viewBox="0 0 27 14" width="27" height="14" aria-hidden="true" focusable="false"><path class="l" d="M0 13.5h27M.5 8.5v3h12v-3M14.5 8.5v3h12v-3"/><g class="mv key k0"><rect class="fc" x=".5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="3" y="4.5" width="7" height="2"/></g><g class="mv key k1"><rect class="fc" x="14.5" y="2.5" width="12" height="6" rx=".5"/><rect class="k br" x="17" y="4.5" width="7" height="2"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v4" data-v="lever">
+  <h2 class="cap"><b>04</b> тумблер, вид сбоку</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-lever" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:20px"><svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-lever" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:20px"><svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-lever" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:20px"><svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-lever" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:20px"><svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v5" data-v="rotary">
+  <h2 class="cap"><b>05</b> поворотная ручка с риской</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-rotary" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:14px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle class="l" cx="7" cy="7" r="5.5"/><circle class="l in" cx="7" cy="7" r="2.5"/><g class="mv"><path class="ks" d="M7 4.3V1.8"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-rotary" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:14px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle class="l" cx="7" cy="7" r="5.5"/><circle class="l in" cx="7" cy="7" r="2.5"/><g class="mv"><path class="ks" d="M7 4.3V1.8"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-rotary" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:14px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle class="l" cx="7" cy="7" r="5.5"/><circle class="l in" cx="7" cy="7" r="2.5"/><g class="mv"><path class="ks" d="M7 4.3V1.8"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-rotary" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:14px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle class="l" cx="7" cy="7" r="5.5"/><circle class="l in" cx="7" cy="7" r="2.5"/><g class="mv"><path class="ks" d="M7 4.3V1.8"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v6" data-v="needle">
+  <h2 class="cap"><b>06</b> стрелочный индикатор</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-needle" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="1.5" width="25" height="11" rx="1"/><path class="l" d="M6.3 6.1A12 12 0 0 1 15.5 4.3"/><path class="ac" d="M17 4.7a12 12 0 0 1 2.7 1.4"/><g class="mv"><path class="ks n" d="M13 12V5.5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-needle" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="1.5" width="25" height="11" rx="1"/><path class="l" d="M6.3 6.1A12 12 0 0 1 15.5 4.3"/><path class="ac" d="M17 4.7a12 12 0 0 1 2.7 1.4"/><g class="mv"><path class="ks n" d="M13 12V5.5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-needle" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="1.5" width="25" height="11" rx="1"/><path class="l" d="M6.3 6.1A12 12 0 0 1 15.5 4.3"/><path class="ac" d="M17 4.7a12 12 0 0 1 2.7 1.4"/><g class="mv"><path class="ks n" d="M13 12V5.5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-needle" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:26px"><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="1.5" width="25" height="11" rx="1"/><path class="l" d="M6.3 6.1A12 12 0 0 1 15.5 4.3"/><path class="ac" d="M17 4.7a12 12 0 0 1 2.7 1.4"/><g class="mv"><path class="ks n" d="M13 12V5.5"/></g></svg></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk" id="v7" data-v="legend">
+  <h2 class="cap"><b>07</b> ползунок с подписью I · II</h2>
+  <div class="pn wide" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-legend" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:22px"><i class="lg l0" aria-hidden="true">I</i><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="21" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="9" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3"/></g></svg><i class="lg l1" aria-hidden="true">II</i></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="pn wide" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-legend" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:22px"><i class="lg l0" aria-hidden="true">I</i><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="21" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="9" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3"/></g></svg><i class="lg l1" aria-hidden="true">II</i></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div>
+  <div class="phones">
+    <figure><div class="pn ph" data-theme="light">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-legend" role="switch" aria-checked="false" aria-label="Тёмная тема" style="--w:22px"><i class="lg l0" aria-hidden="true">I</i><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="21" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="9" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3"/></g></svg><i class="lg l1" aria-hidden="true">II</i></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+    <figure><div class="pn ph" data-theme="dark">
+    <header class="top">
+      <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
+      <div class="rt">
+        <button type="button" class="tsw tsw-legend" role="switch" aria-checked="true" aria-label="Тёмная тема" style="--w:22px"><i class="lg l0" aria-hidden="true">I</i><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><rect class="l" x=".5" y="2.5" width="21" height="9" rx="1"/><g class="mv"><rect class="k" x="2" y="4" width="9" height="6" rx=".5"/><path class="g" d="M5.5 5.5v3M7.5 5.5v3"/></g></svg><i class="lg l1" aria-hidden="true">II</i></button>
+        <nav class="lang" aria-label="язык"><a href="../../en/foresight.html">EN</a><a href="../../ru/foresight.html" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a></nav>
+      </div>
+    </header>
+    <div class="page"><div class="sheet"><div class="hero">
+      <p class="eyebrow">wealthleap2070.io</p>
+      <p class="h1">Форсайт богатства до 2070</p>
+      <p class="sub">Карта транзита богатства через сингулярный портал</p>
+    </div></div></div>
+  </div><figcaption>телефон · 390</figcaption></figure>
+  </div>
+</section>
+
+<script>
+/* полигон: нажатие на переключатель меняет тему всех панелей своего блока; ничего не запоминается */
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target:e.target.parentNode;
+    var b=t.closest('.tsw');
+    if(b){
+      b.closest('.blk').querySelectorAll('.pn').forEach(function(p){
+        var dark=p.getAttribute('data-theme')!=='dark';
+        p.setAttribute('data-theme',dark?'dark':'light');
+        p.querySelector('.tsw').setAttribute('aria-checked',dark?'true':'false');
+      });
+      return;
+    }
+    /* ссылки шапки в полигоне никуда не ведут: это образец */
+    if(t.closest('.pn a')) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
