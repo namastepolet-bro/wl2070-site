@@ -534,7 +534,7 @@ document.addEventListener('click',function(e){
 /* на самом узком телефоне три пункта стоят в одну строку: промежутки чуть меньше */
 @media(max-width:345px){ .tags{ gap:12px; } }
 </style>
-<script>(function(){var m=/[?&]k=([123])/.exec(location.search);if(m)document.documentElement.setAttribute('data-k',m[1]);})();</script>
+<script>(function(){var m=/[?&]k=([1234])/.exec(location.search);if(m)document.documentElement.setAttribute('data-k',m[1]);})();</script>
 </head>
 <body>
 <style id="s-design">
@@ -582,28 +582,50 @@ document.addEventListener('click',function(e){
 @media print{ .top .th{ display:none; } }
 </style>
 <style id="sw-design">
-/* один ползунок: деталь, которая ездит влево-вправо. Влево — светлая, вправо — тёмная */
+/* переключатель темы: овал, в нём одна деталь бегает влево-вправо. Влево — светлая, вправо — тёмная */
 .top .rt{ display:inline-flex; align-items:center; flex:none; }
 .top .sw{ position:relative; flex:none; display:inline-flex; align-items:center; padding:0; margin:0; margin-inline-end:34px; background:transparent; border:none; cursor:pointer; color:var(--muted); -webkit-tap-highlight-color:transparent; }
 .top .sw::after{ content:""; position:absolute; inset:-16px -10px; }
 .top .sw:focus{ outline:none; }
 .top .sw:focus-visible .tr{ outline:1px dotted var(--muted); outline-offset:4px; }
-.top .sw .tr{ position:relative; display:block; top:-1px; }
-.top .sw .kn{ position:absolute; display:block; transition:transform .13s cubic-bezier(.3,0,.2,1); }
-/* 1 · ползунок в прорези */
-html:not([data-k]) .sw .tr, html[data-k="1"] .sw .tr{ width:26px; height:10px; border:1px solid var(--muted); border-radius:2px; }
-html:not([data-k]) .sw .kn, html[data-k="1"] .sw .kn{ left:1px; top:1px; width:11px; height:6px; border-radius:1px; background:var(--ink-soft); background-image:linear-gradient(90deg,transparent 3px,var(--bg) 3px,var(--bg) 4px,transparent 4px,transparent 5px,var(--bg) 5px,var(--bg) 6px,transparent 6px,transparent 7px,var(--bg) 7px,var(--bg) 8px,transparent 8px); background-color:var(--ink-soft); }
-html:not([data-k])[data-theme="dark"] .sw .kn, html[data-k="1"][data-theme="dark"] .sw .kn{ transform:translateX(11px); }
-/* 2 · движок на рейке */
-html[data-k="2"] .sw .tr{ width:28px; height:12px; }
-html[data-k="2"] .sw .tr::before{ content:""; position:absolute; left:0; right:0; top:5.5px; height:1px; background:var(--muted); }
-html[data-k="2"] .sw .tr::after{ content:""; position:absolute; left:0; right:0; top:2px; bottom:2px; border-inline:1px solid var(--muted); }
-html[data-k="2"] .sw .kn{ left:3px; top:0; width:6px; height:12px; border-radius:1px; background:var(--ink-soft); }
-html[data-k="2"][data-theme="dark"] .sw .kn{ transform:translateX(16px); }
-/* 3 · утопленная прорезь, светлая шляпка */
-html[data-k="3"] .sw .tr{ width:28px; height:10px; border-radius:2px; background:var(--seam); }
-html[data-k="3"] .sw .kn{ left:1px; top:1px; width:13px; height:8px; border-radius:1px; background:var(--bg); box-shadow:0 0 0 1px var(--muted) inset; }
-html[data-k="3"][data-theme="dark"] .sw .kn{ transform:translateX(13px); }
+.top .sw .tr{ position:relative; display:block; top:-1px; box-sizing:border-box; }
+.top .sw .kn{ position:absolute; display:block; box-sizing:border-box; transition:transform .13s cubic-bezier(.3,0,.2,1); }
+.top .sw:active .kn{ transition-duration:.06s; }
+/* 1 · волосной овал, круглая ручка */
+html[data-k="1"] .sw .tr{ width:26px; height:12px; border:1px solid var(--muted); border-radius:6px; }
+html[data-k="1"] .sw .kn{ left:2px; top:2px; width:6px; height:6px; border-radius:50%; background:var(--ink-soft); }
+html[data-k="1"][data-theme="dark"] .sw .kn{ transform:translateX(14px); }
+html[data-k="1"] .sw:active .kn{ transform:translateX(2px); }
+html[data-k="1"][data-theme="dark"] .sw:active .kn{ transform:translateX(12px); }
+/* 2 · волосной овал, ручка-ползунок с насечкой */
+html[data-k="2"] .sw .tr{ width:28px; height:12px; border:1px solid var(--muted); border-radius:6px; }
+html[data-k="2"] .sw .kn{ left:2px; top:2px; width:11px; height:6px; border-radius:3px; background:var(--ink-soft); background-image:linear-gradient(90deg,transparent 5px,var(--bg) 5px,var(--bg) 6px,transparent 6px); }
+html[data-k="2"][data-theme="dark"] .sw .kn{ transform:translateX(11px); }
+html[data-k="2"] .sw:active .kn{ transform:translateX(1.5px); }
+html[data-k="2"][data-theme="dark"] .sw:active .kn{ transform:translateX(9.5px); }
+/* 3 · утопленный овал без контура, светлая ручка */
+html[data-k="3"] .sw .tr{ width:26px; height:12px; border-radius:6px; background:var(--seam); }
+html[data-k="3"] .sw .kn{ left:2px; top:2px; width:8px; height:8px; border-radius:50%; background:var(--bg); box-shadow:0 0 0 1px var(--muted) inset; }
+html[data-k="3"][data-theme="dark"] .sw .kn{ transform:translateX(14px); }
+html[data-k="3"] .sw:active .kn{ transform:translateX(2px); }
+html[data-k="3"][data-theme="dark"] .sw:active .kn{ transform:translateX(12px); }
+/* 4 · узкая прорезь-овал, ручка выступает за край — как движок на панели */
+html[data-k="4"] .sw .tr{ width:26px; height:6px; margin-block:3px; border:1px solid var(--muted); border-radius:3px; }
+html[data-k="4"] .sw .kn{ left:1px; top:-4px; width:8px; height:12px; border-radius:2px; background:var(--ink-soft); }
+html[data-k="4"][data-theme="dark"] .sw .kn{ transform:translateX(14px); }
+html[data-k="4"] .sw:active .kn{ transform:translateX(2px); }
+html[data-k="4"][data-theme="dark"] .sw:active .kn{ transform:translateX(12px); }
+/* рабочий вид по слову автора: тумблер — рычажок перекидывается влево-вправо; овалы — пробы по ?k=1…4 */
+.top .sw .lv{ display:none; overflow:visible; position:relative; top:-1px; }
+.top .sw .lv .l{ fill:none; stroke:currentColor; stroke-width:1; }
+.top .sw .lv .f{ fill:currentColor; }
+.top .sw .lv .k{ fill:var(--ink); }
+.top .sw .lv .mv{ transform-origin:10px 10.5px; transform:rotate(-27deg); transition:transform .13s cubic-bezier(.35,0,.25,1); }
+html[data-theme="dark"] .top .sw .lv .mv{ transform:rotate(27deg); }
+.top .sw:active .lv .mv{ transform:rotate(-21deg); transition-duration:.06s; }
+html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
+html:not([data-k]) .sw .lv{ display:block; }
+html:not([data-k]) .sw .tr{ display:none; }
 @media(max-width:479px){ .top .sw{ margin-inline-end:24px; } }
 @media(max-width:345px){ .top{ gap:8px; } .top .lang{ gap:10px; } .top .sw{ margin-inline-end:12px; } }
 @media print{ .top .sw{ display:none; } }
@@ -611,10 +633,10 @@ html[data-k="3"][data-theme="dark"] .sw .kn{ transform:translateX(13px); }
 .lab-bar a{ color:inherit; text-decoration:none; border-bottom:1px solid currentColor; }
 .lab-bar a.on{ color:var(--accent); border-bottom-color:transparent; }
 </style>
-<div class="lab-bar">полигон · sw1 · ползунок темы левее языков · вид: <a href="?k=1" data-k="1">1</a> · <a href="?k=2" data-k="2">2</a> · <a href="?k=3" data-k="3">3</a></div>
+<div class="lab-bar">полигон · sw1 · переключатель темы левее языков · рабочий: <a href="./" data-k="0">тумблер</a> · пробы-овалы: <a href="?k=1" data-k="1">1</a> · <a href="?k=2" data-k="2">2</a> · <a href="?k=3" data-k="3">3</a> · <a href="?k=4" data-k="4">4</a></div>
   <header class="top">
     <a class="brand" href="../../ru/index.html"><span class="mark">WealthLeap<span class="dot">2070</span>.io</span></a>
-    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема" title="Светлая / тёмная"><span class="tr"><span class="kn"></span></span></button><nav class="lang" aria-label="язык">
+    <span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема" title="Светлая / тёмная"><span class="tr"><span class="kn"></span></span><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><nav class="lang" aria-label="язык">
       <a href="../../en/foresight.html">EN</a><a href="./" class="on" aria-current="true">RU</a><a href="../../ar/foresight.html">AR</a>
     </nav></span>
   </header>
@@ -1450,7 +1472,7 @@ def out(квиток):   # после шагов 2 и 3 — когда есть 
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
 })();
 </script>
-<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();var k=d.getAttribute('data-k')||'1';[].forEach.call(document.querySelectorAll('.lab-bar a[data-k]'),function(a){if(a.getAttribute('data-k')===k)a.className='on';});
+<script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();var k=d.getAttribute('data-k')||'0';[].forEach.call(document.querySelectorAll('.lab-bar a[data-k]'),function(a){if(a.getAttribute('data-k')===k)a.className='on';});
 function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}}
 if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
 /* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
