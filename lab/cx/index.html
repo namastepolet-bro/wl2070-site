@@ -56,6 +56,7 @@
 <div class="ln" style="--i:4">if воспроизводимое: K_i↑ ⇒ λ_i → 0   # посылка P1</div>
 <div class="ln" style="--i:4">if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑</div>
 <div class="ln" style="--i:4">return W = Value(Title(η·K)), η ∈ [0,1]   # рента ≈ λ·η·K/год ⇐ документ</div>
+<div class="ln" style="--i:4"><span class="c"># это та же W = Title(K) статьи, развёрнуто: доля η права, в деньгах</span></div>
 <div class="ln ln-empty"></div>
 <div class="ln" style="--i:0">def axes(давно, здесь, через, настоящее):</div>
 <div class="ln" style="--i:4">давно = время; здесь = узел потока, не м²</div>
@@ -209,6 +210,7 @@ def core(U, K, λ):
     if воспроизводимое: K_i↑ ⇒ λ_i → 0   # посылка P1
     if предел: ∂K_i/∂AGI = 0 and спрос↑ ⇒ рента↑
     return W = Value(Title(η·K)), η ∈ [0,1]   # рента ≈ λ·η·K/год ⇐ документ
+    # это та же W = Title(K) статьи, развёрнуто: доля η права, в деньгах
 
 def axes(давно, здесь, через, настоящее):
     давно = время; здесь = узел потока, не м²
