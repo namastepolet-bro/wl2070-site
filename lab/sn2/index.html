@@ -579,8 +579,8 @@ pre.code sup.fl2{ font-size:.72em; }
 sup.fl2{ scroll-margin-top:96px; }
 
 /* sn2: акцент только под указателем, при фокусе с клавиатуры и пока карточка открыта (как в b23); после перехода по списку цвет не стоит */
-sup.fl2 a:focus-visible{ color:var(--accent); }
-sup.fl2 a[aria-expanded="true"]{ color:var(--accent); }
+
+
 /* карточка записи этажа на месте, вид b23: под абзацем (под рамкой у формул), читатель остаётся в статье */
 .fl-card{ margin:-.35em 0 1.25em; padding:11px 16px 12px; border-left:2px solid var(--rule); background:var(--panel); border-radius:0 3px 3px 0; }
 .fl-card p{ margin:0; }
@@ -608,6 +608,13 @@ pre.code + .fl-card{ margin-top:-.2em; }
 .sn-list li a.rec:hover{ color:var(--accent); }
 .sn-list li .nw{ color:var(--accent); white-space:nowrap; }
 .sn-list .sn-note{ max-width:760px; margin:6px auto 0; }
+</style>
+<style id="sn-fix">/* по слову автора: сноска акцентом только при наведении — ни открытая, ни после нажатия */
+sup.fl2 a, sup.fl2 a:visited, sup.fl2 a:focus, sup.fl2 a[aria-expanded="true"]{ color:var(--muted) !important; }
+sup.fl2 a:hover{ color:var(--accent) !important; }
+sup.fl2 a:focus{ outline:none; }
+sup.fl2 a:focus-visible{ outline:1px dotted var(--muted); outline-offset:2px; border-radius:2px; }
+@media (hover:none){ sup.fl2 a:hover{ color:var(--muted) !important; } }
 </style>
 </head>
 <body>
