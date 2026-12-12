@@ -520,6 +520,12 @@ html.ar-upright .rfoot{ font-style:normal; }
 <script>/* ?slant=1 — показать наклонное арабское письмо, как на живой странице */
 if(/[?&]slant=1(&|$)/.test(location.search)){ document.documentElement.classList.remove('ar-upright'); }
 </script>
+<style id="ar-fix">/* проба: заголовок, подзаголовок и подпись каталога берут арабский шрифт сайта (Amiri), а не системный шрифт устройства. ?sys=1 — показать как сейчас на живой */
+html:not(.ar-sys) .hero h1{ font-family:'Cormorant',var(--ar-serif),serif; }
+html:not(.ar-sys) .hero .sub{ font-family:'Spectral',var(--ar-serif),Georgia,serif; }
+html:not(.ar-sys) .catalog .rlab{ font-family:'IBM Plex Mono',var(--ar-serif),monospace; }
+</style>
+<script>if(/[?&]sys=1/.test(location.search))document.documentElement.classList.add('ar-sys');</script>
 </head>
 <body>
 <div class="lab-bar">polygon · <b>AR</b> · font probe</div>
