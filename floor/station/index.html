@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../">
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <title>Station · a design · WL2070 technical floor</title>
 <meta name="description" content="Technical floor of Wealth Foresight 2070: the model, positions on common doubts, rules of play, worked cases.">
 <link rel="canonical" href="https://wealthleap2070.io/floor/station.html">
@@ -35,49 +36,58 @@ pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:
 .tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
 th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-details{border-top:1px solid var(--rule);margin:0}details:last-of-type{border-bottom:1px solid var(--rule)}
-summary{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;padding:.55em 0 .5em;cursor:pointer}
-summary::marker{color:var(--accent)}details[open]>summary{margin-bottom:.2em}details>p:last-child{margin-bottom:1.2em}
 footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+<style id="st-design">
+a{border-bottom-color:var(--link-line,rgba(143,50,33,.35))}
+.lead{color:var(--ink-soft)}
+.loop{margin:1.5em 0 1.6em;padding:14px 18px 15px;background:var(--panel);border-left:2px solid var(--accent)}
+.loop .lb{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35em}
+.loop .ch{font-style:italic;color:var(--ink-soft);line-height:1.55}
+.loop .ar{font-style:normal;color:var(--accent);padding:0 .15em}
+h2 .no{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--accent);margin-right:.7em;position:relative;top:-.25em}
+h2{border-top:1px solid var(--hair);padding-top:1.1em;margin-top:1.7em}
+</style>
+<style id="d-design">
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --link-line:rgba(201,162,75,.35); color-scheme:dark;
+}}
+</style>
 </head>
 <body>
 <nav><a href="index.html">WL2070 · Technical floor</a> / station</nav>
 <main>
 <h1>Station · a design</h1>
-<p>The station is a design, not a running service. Nothing on this page is a promise or a date.</p>
-<p>The design: what is said and found today is recorded with its date, kept, and reread across decades.</p>
-<p>Models change underneath; the record does not start again from zero.</p>
-<p>Its loop: a game → its dated record → work on ideas and research of its own → once a year, a cartridge of the best → the next game.</p>
+<p class="lead">The station is a design, not a running service. Nothing on this page is a promise or a date.</p>
+<p>The design: what is said and found today is recorded with its date, kept, and reread across decades. Models change underneath; the record does not start again from zero.</p>
+<div class="loop"><span class="lb">Its loop:</span><span class="ch">a game <span class="ar">→</span> its dated record <span class="ar">→</span> work on ideas and research of its own <span class="ar">→</span> once a year, a cartridge of the best <span class="ar">→</span> the next game.</span></div>
 <p>The article, the cartridge and this floor work without the station. With it, the loop would keep turning, like a dynamo.</p>
 <p>The game is about wealth, not money. A station can carry out this design; something else could.</p>
-<details><summary>1. A game → its record</summary>
+<h2><span class="no">1</span>A game → its record</h2>
 <p>What does not burn here is the date. A dated history cannot be made afterwards.</p>
 <p>The raw record is only added to; interpretation is redone with each version (<a href="play.html"><code>play</code></a>, §11). A rule has no retroactive force (<a href="cases.html#case-14"><code>cases</code></a>, case 14).</p>
 <p>The design starts from its own material: the author's games, bets and research. A player's record stays with the player unless the player sends it.</p>
-</details>
-<details><summary>2. The record → long memory</summary>
+<h2><span class="no">2</span>The record → long memory</h2>
 <p>In the design the record is kept for the long reading: a bet placed today, read fifteen years later.</p>
 <p>Models are logs on the fire: they will be replaced, many times. The body of observations and bets stays and grows. A new model is a new reader, not a new beginning.</p>
 <p>What can pass on is what cannot be reproduced: dated authorship, the history of corrections, the records of games played, the rechecks of bets (<a href="positions-x.html#X-12"><code>positions-x</code></a>, X-12).</p>
-</details>
-<details><summary>3. Inside: work on ideas, research of its own</summary>
+<h2><span class="no">3</span>Inside: work on ideas, research of its own</h2>
 <p>The design is work, not storage. In it, ideas are worked on continuously, without the author's hand on each step: developed, condensed and set out.</p>
 <p>It has material of its own. The working corpus behind the article is ore to be milled for what is valuable in it: nuances, accents, small finds. The open contradictions of this work, mapped as a tree, are carried forward with it. Two samples of such work already stand on this floor: the search along thirteen lines in ten languages (<a href="context.html"><code>context</code></a>) and the doubts and positions in <a href="positions-a.html"><code>positions-a</code></a>.</p>
 <p>An interesting find matters more than a bet that came good.</p>
 <p>The accuracy of one bet is a lottery; the value is in the map of many. In the design the station holds several positions at once and plays each one forward, with its own position in the open. A bet is rechecked at the crossings, not at the dates (<a href="timeline.html"><code>timeline</code></a>): one event in the world brings up every bet tied to it. The author's bet is open to challenge on the same map (<a href="author-bet.html"><code>author-bet</code></a>).</p>
-</details>
-<details><summary>4. Out again: once a year</summary>
+<h2><span class="no">4</span>Out again: once a year</h2>
 <p>In the design, once a year the strongest of what has accumulated is condensed into one cartridge: where wealth goes over the next 5, 15 and 45 years, written as a tincture in the model's formulas — and ideas on what to invest in and what to bet on. It is a shared game and a foresight, not an investment offer and not advice.</p>
 <p>One cartridge works alone. Two from different years, loaded together, show more than either.</p>
 <p>Two layers. Inside: the full working material. Outside: an extract, about as open as this floor.</p>
 <p>One dated record already stands on the floor: the author's bet on tempo, 16 November 2026 (<a href="timeline.html"><code>timeline</code></a>).</p>
 <p>The date 2070 does not move. We do.</p>
-</details>
-<details><summary>5. What is not shown</summary>
+<h2><span class="no">5</span>What is not shown</h2>
 <p>This page shows the contour, not the last detail.</p>
 <p>Only what is listed above is fixed. Hosts, channels and tools are replaceable and not part of it.</p>
 <p>The author is the steward of the design, not its operator. The design does not need him to service it day by day.</p>
-</details>
 <footer>WL2070 technical floor · edition 2026.1 · contact@wealthleap2070.io · <a href="../index.html">wealthleap2070.io</a></footer>
 </main>
 </body>
