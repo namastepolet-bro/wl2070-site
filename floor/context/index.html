@@ -46,9 +46,29 @@ a{border-bottom-color:var(--link-line,rgba(143,50,33,.35))}
   --inline-bg:rgba(201,162,75,.12); --link-line:rgba(201,162,75,.35); color-scheme:dark;
 }}
 </style>
+<style id="fbar">
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:852px;margin:0 auto;padding:14px 16px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.fbar .crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbar .crumb a{border:none;border-bottom:1px solid var(--link-line,rgba(143,50,33,.35))}
+.fbar .rt{display:inline-flex;align-items:center;flex:none}
+.fbar .lang{display:inline-flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.fbar .lang .on{color:var(--accent);font-weight:600;border-bottom:1.5px solid var(--accent);padding-bottom:2px}
+.fbar .lang .off{color:var(--muted);opacity:.45;cursor:default;padding-bottom:2px}
+.fbar .sw{position:relative;flex:none;display:inline-flex;align-items:center;padding:0;margin:0 30px 0 0;background:transparent;border:none;cursor:pointer;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.fbar .sw::after{content:"";position:absolute;inset:-16px -10px}
+.fbar .sw:focus{outline:none}.fbar .sw:focus-visible .lv{outline:1px dotted var(--muted);outline-offset:4px}
+.fbar .sw .lv{display:block;overflow:visible;position:relative;top:-1px}
+.fbar .sw .lv .l{fill:none;stroke:currentColor;stroke-width:1}.fbar .sw .lv .f{fill:currentColor}.fbar .sw .lv .k{fill:var(--ink)}
+.fbar .sw .lv .mv{transform-origin:10px 10.5px;transform:rotate(-27deg);transition:transform .13s cubic-bezier(.35,0,.25,1)}
+html[data-theme="dark"] .fbar .sw .lv .mv{transform:rotate(27deg)}
+@media(max-width:479px){.fbar .sw{margin-right:22px}.fbar{gap:18px}.fbar .crumb .pre{display:none}}
+.fbar{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--hair);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:none;padding-left:max(16px,calc((100% - 852px)/2 + 16px));padding-right:max(16px,calc((100% - 852px)/2 + 16px))}
+@media(max-width:360px){.fbar{font-size:12px;gap:12px}.fbar .sw{margin-right:16px}.fbar .lang{gap:10px}}
+main code{overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-<nav><a href="index.html">WL2070 · Technical floor</a> / context</nav>
+<div class="fbar"><span class="crumb"><a href="index.html"><span class="pre">WL2070 · </span>Technical floor</a> / context</span><span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Light / dark"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><span class="lang" aria-label="language"><span class="on" aria-current="true">EN</span><span class="off" title="Russian edition: later">RU</span></span></span></div>
 <main>
 <h1>Context · where this work stands among others</h1>
 <p>A search was run in November 2026 along thirteen lines and in ten languages. It gave 86 records, about 78 distinct works.</p>
@@ -64,5 +84,11 @@ a{border-bottom-color:var(--link-line,rgba(143,50,33,.35))}
 <p>If you know a work with the same three properties, send the link to contact@wealthleap2070.io.</p>
 <footer>WL2070 technical floor · edition 2026.1 · contact@wealthleap2070.io · <a href="../index.html">wealthleap2070.io</a></footer>
 </main>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.fbar .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
 </body>
 </html>
