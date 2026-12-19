@@ -19,6 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="stylesheet" href="../fonts.css">
+<link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-400-normal-79936b18.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
@@ -108,5 +111,6 @@ if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==
 window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
 window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
 })();</script>
+<script>(function(){function w(){try{var f=document.fonts;if(!f||!f.load)return;["600 32px Cormorant","400 16px Spectral","italic 400 16px Spectral","600 16px Spectral","400 13px \"IBM Plex Mono\"","600 13px \"IBM Plex Mono\""].forEach(function(x){f.load(x,"Жж");f.load(x,"Aa")})}catch(e){}}function s(){setTimeout(w,1500)}if(document.readyState==="complete")s();else addEventListener("load",s)})();</script>
 </body>
 </html>
