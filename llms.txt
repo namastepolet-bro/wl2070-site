@@ -5,6 +5,7 @@
 The article is a research hypothesis and a map of questions. It is not investment, legal or tax advice and does not forecast dates, prices or rates; every date on the floor is a hypothesis. The floor is in English, one floor for all language versions of the article. Everything on the floor is reference material.
 
 Contact: contact@wealthleap2070.io
+Licence: CC BY 4.0 (floor)
 
 ## Article
 
@@ -15,6 +16,7 @@ Contact: contact@wealthleap2070.io
 ## Technical floor
 
 - [Floor entry](https://wealthleap2070.io/floor/): what stands where, list of rooms, what the model claims and what it does not
+- [projections](https://wealthleap2070.io/floor/projections.html): four familiar words — scarcity, benchmark, inheritance, conjecture — projected onto the model, each with a plain reading and a formal core
 - [positions-a](https://wealthleap2070.io/floor/positions-a.html): entries A-01 to A-10 on Approach A: phrase of the article, doubt, position, argument, what would change it
 - [positions-a2](https://wealthleap2070.io/floor/positions-a2.html): entries A-11 to A-20 on Approach A
 - [positions-b](https://wealthleap2070.io/floor/positions-b.html): entries on Approach B

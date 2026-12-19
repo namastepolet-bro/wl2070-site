@@ -66,10 +66,14 @@ html[data-theme="dark"] .fbar .sw .lv .mv{transform:rotate(27deg)}
 main code{overflow-wrap:anywhere}
 .fstrip{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:6px 16px;background:var(--panel);color:var(--muted)}
 .fstrip a{color:var(--accent);border-bottom:1px solid var(--link-line,rgba(143,50,33,.35))}
+.fstrip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.fstrip .w,.fstrip .e{display:none}}
+.fbar .lang a{color:var(--muted);border:none;padding-bottom:2px;border-bottom:1.5px solid transparent}
+.fbar .lang a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="fstrip">WL2070 technical floor · edition 2026.1 · <a href="index.html">index</a></div>
+<div class="fstrip"><span class="w">WL2070 </span>technical floor · <span class="e">edition </span>2026.1 · <a href="index.html">index</a></div>
 <div class="fbar"><span class="crumb"><a href="index.html"><span class="pre">WL2070 · </span>Technical floor</a> / positions-a2</span><span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Light / dark"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><span class="lang" aria-label="language"><span class="on" aria-current="true">EN</span><span class="off" title="Russian edition: later">RU</span></span></span></div>
 <main>
 <h1>Positions · Approach A "Portal Geometry" · part 2</h1>
@@ -148,7 +152,7 @@ main code{overflow-wrap:anywhere}
 <p><strong>Why.</strong> The statement is about the limit of a node, not about the number of passages in the world. A second strait cannot be dug in the same place, a second berth cannot be set in the same bay, a second frequency cannot be issued in the same band. Capacity below the limit does get built out. So in the game one takes a node whose limit cannot be moved within the window: it is set by physics, such as a strait or a mountain pass, or by law, such as a slot, a quota or a permit.</p>
 <p><strong>Holds when.</strong> Law changes; its reliability is counted by a separate factor.</p>
 <p><strong>Would change the position.</strong> A node whose limit was lifted without the previous right-holder losing the rent.</p>
-<footer>WL2070 technical floor · edition 2026.1 · contact@wealthleap2070.io · <a href="../index.html">wealthleap2070.io</a></footer>
+<footer>WL2070 technical floor · edition 2026.1 · contact@wealthleap2070.io · <a href="../index.html">wealthleap2070.io</a><br>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Dima Polet · wealthleap2070.io</footer>
 </main>
 <script>(function(){var d=document.documentElement,b=document.querySelector('.fbar .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
 function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
