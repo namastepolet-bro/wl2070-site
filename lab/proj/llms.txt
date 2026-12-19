@@ -1,0 +1,38 @@
+# WealthLeap2070
+
+> WealthLeap2070 — maps of wealth transit through the AGI portal. The main article is "Wealth Foresight 2070: Mapping transit through the singularity portal". Under it stands a technical floor, written for a reader who checks the argument and for an LLM that has been given the article and asked whether it holds.
+
+The article is a research hypothesis and a map of questions. It is not investment, legal or tax advice and does not forecast dates, prices or rates; every date on the floor is a hypothesis. The floor is in English, one floor for all language versions of the article. Everything on the floor is reference material.
+
+Contact: contact@wealthleap2070.io
+Licence: CC BY 4.0 (floor)
+
+## Article
+
+- [Wealth Foresight 2070 (English)](https://wealthleap2070.io/en/foresight.html): the article; body in five sections and the mathematical model
+- [Форсайт богатства до 2070 (Russian)](https://wealthleap2070.io/ru/foresight.html): the same article in Russian
+- [استشراف الثروة 2070 (Arabic)](https://wealthleap2070.io/ar/foresight.html): the same article in Arabic
+
+## Technical floor
+
+- [Floor entry](https://wealthleap2070.io/floor/): what stands where, list of rooms, what the model claims and what it does not
+- [projections](https://wealthleap2070.io/floor/projections.html): four familiar words — scarcity, benchmark, inheritance, conjecture — projected onto the model, each with a plain reading and a formal core
+- [positions-a](https://wealthleap2070.io/floor/positions-a.html): entries A-01 to A-10 on Approach A: phrase of the article, doubt, position, argument, what would change it
+- [positions-a2](https://wealthleap2070.io/floor/positions-a2.html): entries A-11 to A-20 on Approach A
+- [positions-b](https://wealthleap2070.io/floor/positions-b.html): entries on Approach B
+- [positions-x](https://wealthleap2070.io/floor/positions-x.html): entries on the article as a whole
+- [model-a](https://wealthleap2070.io/floor/model-a.html): Approach A "Portal Geometry" in strict form
+- [model-b](https://wealthleap2070.io/floor/model-b.html): Approach B "Shadow-Price Economics" in strict form, with derivations
+- [play](https://wealthleap2070.io/floor/play.html): the full rules of a game
+- [premises](https://wealthleap2070.io/floor/premises.html): premises and frame conditions, each with what would show it does not hold
+- [timeline](https://wealthleap2070.io/floor/timeline.html): milestones as hypotheses
+- [cases](https://wealthleap2070.io/floor/cases.html): worked cases and common errors
+
+## Optional
+
+- [author-bet](https://wealthleap2070.io/floor/author-bet.html): the author's own bet and the score kept against it
+- [money-map](https://wealthleap2070.io/floor/money-map.html): "Golden Dollar 2045" in the language of the model
+- [context](https://wealthleap2070.io/floor/context.html): where this work stands among others
+- [station](https://wealthleap2070.io/floor/station.html): what the station is meant to be
+- [Golden Dollar 2045](https://wealthleap2070.io/en/golden_dollar.html): a contour map of the future of money
+- [Wealthy Arab Families](https://wealthleap2070.io/en/arab_wealth.html): an analytical document
