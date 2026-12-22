@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='auto'){try{localStorage.removeItem('wl2070-theme');}catch(e){}}else if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
@@ -100,7 +100,8 @@ main code{overflow-wrap:anywhere}
 <footer>WL2070 technical floor · edition 2026.1 · contact@wealthleap2070.io · <a href="../">wealthleap2070.io</a><br>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Dima Polet · wealthleap2070.io<br>Dima Polet: the thinking and the decisions are mine; I polished the wording together with AI models; the translations were made with their help.</footer>
 </main>
 <script>(function(){var d=document.documentElement,b=document.querySelector('.fbar .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
-function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.setAttribute('data-theme','dark');else if(d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);}catch(e){}
 if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
 window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
 window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});

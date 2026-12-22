@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../">
-<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='auto'){try{localStorage.removeItem('wl2070-theme');}catch(e){}}else if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <title>Проекции · четыре знакомых слова · технический этаж WL2070</title>
 <meta name="description" content="Четыре знакомых слова, спроецированные на модель WL2070: scarcity, benchmark, inheritance, conjecture — общим наречием и формальным ядром.">
 <link rel="canonical" href="https://wealthleap2070.io/floor/ru/projections.html">
@@ -171,7 +171,8 @@ Pᵢ слабеет, если когорта ставок, опирающихс�
 <footer>Технический этаж WL2070 · выпуск 2026.1 · contact@wealthleap2070.io · <a href="../">wealthleap2070.io</a><br>Текст и формулы: <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a> · Дима Полёт · wealthleap2070.io<br>Дима Полёт: мысль и решения мои; формулировки шлифовал вместе с моделями; переводы — с их помощью.</footer>
 </main>
 <script>(function(){var d=document.documentElement,b=document.querySelector('.fbar .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
-function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.setAttribute('data-theme','dark');else if(d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);}catch(e){}
 if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
 window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
 window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='auto'){try{localStorage.removeItem('wl2070-theme');}catch(e){}}else if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
 <link rel="preload" href="../fonts/Cormorant-600-normal-5ef53543.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Spectral-400-normal-a88b7a0c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
@@ -176,7 +176,8 @@ html[data-theme="dark"] .top .sw:active .lv .mv{ transform:rotate(21deg); }
 
 </div>
 <script>(function(){var d=document.documentElement,b=document.querySelector('.top .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
-function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t==='dark')d.setAttribute('data-theme','dark');else if(t==='light'&&d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.setAttribute('data-theme','dark');else if(d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);}catch(e){}
 if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
 /* выбор, сделанный на другой странице или вкладке, подхватывается и здесь: при возврате кнопкой «назад» и при открытых рядом вкладках */
 window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
