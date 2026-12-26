@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');if(q==='auto'){try{localStorage.removeItem('wl2070-theme');}catch(e){}}else if(q==='dark'||q==='light'){t=q;try{localStorage.setItem('wl2070-theme',q);}catch(e){}}else{t=localStorage.getItem('wl2070-theme');}}catch(e){}if(t!=='dark'&&t!=='light'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){}}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+<title>Позиции · подход А «Геометрия портала» · часть 2 · технический этаж WL2070</title>
+<meta name="description" content="Технический этаж форсайта «Богатство до 2070»: модель, позиции по частым сомнениям, правила игры, разобранные случаи.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WealthLeap2070">
+<meta property="og:title" content="Позиции · подход А «Геометрия портала» · часть 2 · технический этаж WL2070">
+<meta property="og:description" content="Технический этаж форсайта «Богатство до 2070»: модель, позиции по частым сомнениям, правила игры, разобранные случаи.">
+<meta property="og:image" content="https://wealthleap2070.io/img/og/floor.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/fonts/Cormorant-600-normal-5ef53543.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Spectral-400-normal-a88b7a0c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexMono-400-normal-2f3900b1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Cormorant-600-normal-ae20c533.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Spectral-400-normal-6ec19007.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexMono-400-normal-79936b18.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--bg:#faf8f3;--panel:#f4efe5;--ink:#19130d;--ink-soft:#332e26;--muted:#73695a;--accent:#8f3221;--rule:#e4dccb;--hair:#ece4d5;--code-ink:#3a352d;--inline-bg:rgba(143,50,33,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.note{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--hair);padding:10px 16px;text-align:center}
+nav{font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:852px;margin:18px auto 0;padding:0 16px;color:var(--muted)}
+main{max-width:852px;margin:0 auto;padding:8px 16px 64px}
+h1{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:.6em 0 .5em}
+h2{font-family:'Cormorant',serif;font-weight:600;font-size:clamp(22px,3.6vw,27px);line-height:1.2;margin:1.8em 0 .5em;scroll-margin-top:16px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .5em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,50,33,.35)}
+code{font-family:'IBM Plex Mono',monospace;font-size:.82em;background:var(--inline-bg);color:var(--code-ink);padding:.05em .3em;border-radius:3px}
+a code{background:none;padding:0;color:inherit}
+pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.55;color:var(--code-ink);background:var(--panel);border-left:2px solid var(--accent);padding:14px 16px;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+footer{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);margin-top:2.5em;padding-top:1em}</style>
+<style id="d-design">
+a{border-bottom-color:var(--link-line,rgba(143,50,33,.35))}
+@media screen{
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1b1e22; --ink:#e7e1d4; --ink-soft:#cbc5b6; --muted:#8c8678;
+  --accent:#c9a24b; --rule:#2b2f33; --hair:#23272b; --code-ink:#d6d0c2;
+  --inline-bg:rgba(201,162,75,.12); --link-line:rgba(201,162,75,.35); color-scheme:dark;
+}}
+</style>
+<style id="fbar">
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:852px;margin:0 auto;padding:14px 16px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.fbar .crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbar .crumb a{border:none;border-bottom:1px solid var(--link-line,rgba(143,50,33,.35))}
+.fbar .rt{display:inline-flex;align-items:center;flex:none}
+.fbar .lang{display:inline-flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.fbar .lang .on{color:var(--accent);font-weight:600;border-bottom:1.5px solid var(--accent);padding-bottom:2px}
+.fbar .lang .off{color:var(--muted);opacity:.45;cursor:default;padding-bottom:2px}
+.fbar .sw{position:relative;flex:none;display:inline-flex;align-items:center;padding:0;margin:0 30px 0 0;background:transparent;border:none;cursor:pointer;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.fbar .sw::after{content:"";position:absolute;inset:-16px -10px}
+.fbar .sw:focus{outline:none}.fbar .sw:focus-visible .lv{outline:1px dotted var(--muted);outline-offset:4px}
+.fbar .sw .lv{display:block;overflow:visible;position:relative;top:-1px}
+.fbar .sw .lv .l{fill:none;stroke:currentColor;stroke-width:1}.fbar .sw .lv .f{fill:currentColor}.fbar .sw .lv .k{fill:var(--ink)}
+.fbar .sw .lv .mv{transform-origin:10px 10.5px;transform:rotate(-27deg);transition:transform .13s cubic-bezier(.35,0,.25,1)}
+html[data-theme="dark"] .fbar .sw .lv .mv{transform:rotate(27deg)}
+@media(max-width:479px){.fbar .sw{margin-right:22px}.fbar{gap:18px}.fbar .crumb .pre{display:none}}
+.fbar{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--hair);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:none;padding-left:max(16px,calc((100% - 852px)/2 + 16px));padding-right:max(16px,calc((100% - 852px)/2 + 16px))}
+@media(max-width:360px){.fbar{font-size:12px;gap:12px}.fbar .sw{margin-right:16px}.fbar .lang{gap:10px}}
+main code{overflow-wrap:anywhere}
+.fstrip{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:6px 16px;background:var(--panel);color:var(--muted)}
+.fstrip a{color:var(--accent);border-bottom:1px solid var(--link-line,rgba(143,50,33,.35))}
+.fstrip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.fstrip .w,.fstrip .e{display:none}}
+.fbar .lang a{color:var(--muted);border:none;padding-bottom:2px;border-bottom:1.5px solid transparent}
+.fbar .lang a:hover{color:var(--ink)}
+</style>
+<style id="fend">footer p{margin:0}.rooms table{font-size:15.5px;line-height:1.36;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.rooms thead{display:none}.rooms td{border:0;padding:4px 0}.rooms td:first-child{width:1%;padding-right:18px;white-space:nowrap}.rooms td a{border:0}.rooms tr:first-child td{padding-top:12px}.rooms tr:last-child td{padding-bottom:12px}main .rooms code{overflow-wrap:normal;white-space:nowrap}</style>
+<style id="floor-read">
+h2{scroll-margin-top:64px;font-variant-numeric:lining-nums}h1,h2{text-wrap:balance}h2 .mt{font-family:'Times New Roman',serif;font-weight:400}
+.nw,main a code{white-space:nowrap;overflow-wrap:normal}sup,sub{font-size:.72em;line-height:0}sup{white-space:nowrap}
+pre,code{font-family:'IBM Plex Mono',Menlo,monospace}
+@media(min-width:641px){.yr{white-space:nowrap}}
+.nn{word-spacing:.4em}.nn a{position:relative}.nn a::after{content:"";position:absolute;inset:-4px -.42em}
+.ln{display:block}@media(max-width:840px){pre{padding:12px 10px 12px 12px}.ln{white-space:normal;overflow-wrap:anywhere;min-height:.8em;padding-left:calc(var(--i)*.7ch + 1.4ch);text-indent:-1.4ch}.gap{display:inline-block;width:2ch;height:1em;text-indent:0;overflow:hidden;vertical-align:bottom}.gap.br{display:block;width:auto;height:0}}
+.sh{display:none}@media(max-width:479px){.sh{display:inline}}
+@media(min-width:760px){.stk th,.stk td{padding-left:7px;padding-right:7px}.stk th:nth-child(2){width:26%}}
+@media(max-width:759px){.stk thead{display:none}.stk tr{display:block;padding:.9em 0;border-bottom:1px solid var(--rule)}.stk td{display:block;border:0;padding:.1em 0 .1em 1.6em;position:relative}.stk td::before{content:attr(data-l);position:absolute;left:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--accent);top:.32em}.stk td:first-child,.stk td:nth-child(2){padding-left:0}.stk td:first-child{font-weight:600;font-size:18px}.stk td:nth-child(2){color:var(--ink-soft);font-style:italic;padding-bottom:.35em}.stk td:nth-child(-n+2)::before{content:none}}
+.rooms.toc{margin:1.2em 0 0}.rooms.toc td:first-child{padding-right:14px}.rooms.toc td+td a{color:var(--ink)}.rooms.toc a:hover{color:var(--accent)}
+@media(max-width:640px){.rooms.toc td,.rooms.toc tr:first-child td,.rooms.toc tr:last-child td{padding:0}.rooms.toc td:first-child{padding-right:14px}.rooms.toc td a{display:block;padding:8px 0}}
+.fs{list-style:none;padding:0}.f{margin:0 0 .7em}
+.f>strong:first-child{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.01em}
+.f.dt{border-left:2px solid var(--accent);padding-left:14px;margin:1em 0}.f.dt>strong:first-child{color:var(--accent);font-weight:600}
+.f.dq{border-left:2px solid var(--accent);padding-left:14px;margin:1em 0 .5em}.f.dq>strong:first-child{color:var(--accent)}
+.f.ps{font-weight:600}
+.f.ar{color:var(--ink-soft)}
+@media(min-width:760px){.f{position:relative;padding-left:156px}.f>strong:first-child{position:absolute;left:0;top:.38em;width:140px;line-height:1.4}.f .pd{display:none}
+.f.dt,.f.dq{border-left:0;padding-left:156px}.f.dt::before,.f.dq::before{content:"";position:absolute;left:140px;top:.3em;bottom:.3em;border-left:2px solid var(--accent)}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="fstrip"><span class="w">WL2070 · </span>технический этаж · <span class="e">выпуск </span>2026.1 · <a href="./">вход</a></div>
+<div class="fbar"><span class="crumb"><a href="./"><span class="pre">WL2070 · Технический этаж</span><span class="sh">Этаж</span></a> / позиции А, 11⁠–⁠20</span><span class="rt"><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема" title="Светлая / тёмная"><svg class="lv" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><g class="mv"><path class="k" d="M9.3 10.5 8.5 2.7a1.5 1.5 0 0 1 3 0l-.8 7.8z"/></g><rect class="f" x="7" y="9" width="6" height="3.5" rx=".5"/><path class="l" d="M1 13h18"/></svg></button><span class="lang" aria-label="язык"><a href="../positions-a2.html" hreflang="en" lang="en">EN</a><span class="on" aria-current="true">RU</span></span></span></div>
+<main>
+<h1>Позиции · подход А «Геометрия портала» · часть 2</h1>
+<p>Записи <span class="nw">A-11…A-20</span> из двадцати; <span class="nw">A-01…A-10</span> — в <a href="positions-a.html"><code>positions-a</code></a>. Каждая запись начинается с фразы статьи и отвечает на сомнение, которое скорее всего поднимет въедливый читатель или LLM. Номера записей постоянные: по ним на запись ссылаются статья и картридж.</p>
+<p>Цитаты — по редакции статьи декабря 2026 года.</p>
+<div class="tw rooms toc" data-x><table><tbody><tr><td><a href="#A-11"><code>A-11</code></a></td><td><a href="#A-11">Подлинность и право бывают в противофазе</a></td></tr><tr><td><a href="#A-12"><code>A-12</code></a></td><td><a href="#A-12">«Положительный конус в тензорном произведении»</a></td></tr><tr><td><a href="#A-13"><code>A-13</code></a></td><td><a href="#A-13">G = 0: неупакованный капитал</a></td></tr><tr><td><a href="#A-14"><code>A-14</code></a></td><td><a href="#A-14">Максимин (критерий Вальда)</a></td></tr><tr><td><a href="#A-15"><code>A-15</code></a></td><td><a href="#A-15">Не метафора, а математика фазовых переходов</a></td></tr><tr><td><a href="#A-16"><code>A-16</code></a></td><td><a href="#A-16">«Ядро сопряжённого оператора»</a></td></tr><tr><td><a href="#A-17"><code>A-17</code></a></td><td><a href="#A-17">«Как энергия в термодинамике»</a></td></tr><tr><td><a href="#A-18"><code>A-18</code></a></td><td><a href="#A-18">«Математика знает ровно один главный вопрос»</a></td></tr><tr><td><a href="#A-19"><code>A-19</code></a></td><td><a href="#A-19">Против Марковица</a></td></tr><tr><td><a href="#A-20"><code>A-20</code></a></td><td><a href="#A-20">«Конечность проходов задана физикой или правом»</a></td></tr></tbody></table></div>
+<h2 id="A-11"><span class="nw">A-11</span> · Подлинность и право бывают в противофазе</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> Множители r (редкость) и l (правовая защита) стоят в F как независимые.</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Они не независимы. Происхождение камня из страны под санкциями подтверждает подлинность и роняет право».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Принято как уточнение к посылке о независимости.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Возражение верно: чем честнее привязка к лучшему руднику, тем выше может быть правовой риск. Поэтому независимость каналов — посылка, а не закон. Главный вывод от неё не зависит: итог не выше слабейшего множителя при любой связи между ними.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> При связанных каналах произведение уже не даёт истинной доли прохода. При любой связи эта доля не выше слабейшего множителя. Когда два канала идут в противофазе, как здесь, и другой связи между каналами нет, истинная доля не выше и самого произведения.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Ничего: уточнение уже принято.</p>
+<h2 id="A-12"><span class="nw">A-12</span> · «Положительный конус в тензорном произведении»</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «В терминах алгебры: пространство выживания — не линейное подпространство, а положительный конус в тензорном произведении четырёх факторных пространств».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Декоративная алгебра. Со шкалой от 0 до 1 это множество — не конус».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено как образ; точная форма дана здесь.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Точное множество выживших: все четыре множителя строго больше нуля, то есть (0, 1]⁴. Тензорное произведение взято ради одного свойства: ноль в одном сомножителе обнуляет всё, 0 ⊗ w = 0, а в прямой сумме ноль одного слагаемого остальных не трогает. Конус выдерживает умножение на любое положительное число. Шкала обрезает его единицей, поэтому «конус» — образ, а не определение.</p>
+<p class="f dq"><strong>Ещё спрашивают<span class="pd">.</span></strong> «Если каждый множитель — одно число, каждое пространство множителя — прямая, а тензорное произведение четырёх прямых — снова прямая».</p>
+<p class="f">Верно, и в этом смысл: единственная координата этой прямой — произведение f₁·f₂·f₃·f₄. Образу нужно только это свойство: множители перемножаются, а не складываются. Четыре пространства множителей богаче прямых, только если условие описано несколькими числами.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Фраза стоит после слов «в терминах алгебры» и вывода не несёт.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Формулировка той же длины, точная и не теряющая мысли «перемножаются, а не складываются».</p>
+<h2 id="A-13"><span class="nw">A-13</span> · G = 0: неупакованный капитал</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «G = 0: нет оболочки (неупакованный капитал)».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Капитал без траста и устава тоже доходит до внуков».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено как посылка.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> На горизонте двух поколений капитал без оболочки до внуков почти не доходит: «от клогов до клогов — три поколения» и её родня в пяти культурах. Статья читает это как конструктивную задачу, а не как судьбу. Оболочка — не только документы: в ней есть люди в ролях и приборы проверки.</p>
+<p class="f dq"><strong>Ещё спрашивают<span class="pd">.</span></strong> «Нет ли двойного счёта? В V₀ уже сидят сегодняшние редкость и правовая защита, а оболочка перекрывается с правовой защитой».</p>
+<p class="f">V₀ — сегодняшний уровень ценности. Множители — доли от него, проходящие переход, а не вторая мера редкости или права (<a class="nw" href="positions-a.html#A-07">A-07</a>). Правовая защита l — про актив: его титул и юрисдикция, которая его защищает. Оболочка G — про держателя: устав, люди в ролях, хранение и маршрут выхода через поколения. Где они перекрываются, как у траста, который сам держит титул, риск считается один раз: в l, если он угрожает титулу, в G, если угрожает способности семьи держать и передать.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Ноль здесь — край шкалы, а не утверждение о каждой семье.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Данные, по которым семьи без какой-либо оболочки сохраняют состояние через два поколения так же часто, как семьи с ней.</p>
+<h2 id="A-14"><span class="nw">A-14</span> · Максимин (критерий Вальда)</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Максимин — стратегия, оптимальная при неопределённости (критерий Вальда). Что логично: мы не знаем, какой именно множитель обнулится, — значит, защищаем самый слабый. Это прямо вытекает из формулы. (3) max min{ f<sub>i</sub>(a) }».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «„Оптимальная“ не доказано. И разве это не теорема фон Неймана?»</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено с одной правкой: ссылка — на критерий Вальда. Прежняя редакция называла теорему фон Неймана; та теорема — о цене игры двух противников, и ссылка стояла не на месте.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> F — произведение множителей от 0 до 1. Равная прибавка даёт больше всего там, где множитель слабейший: прибавка Δ к f<sub>j</sub> поднимает F на Δ·F/f<sub>j</sub>. В наборе (0,2; 0,9; 0,9; 0,9) прибавка 0,1 к слабому даёт +50 %, к сильному — +11 %. Равный удар больнее всего бьёт по слабейшему. «Оптимальная» значит оптимальная по критерию Вальда: выбирай лучшее в худшем случае. Минимакс и максимин — одно правило с двух сторон; Вальд называл свой критерий минимаксом риска.</p>
+<p class="f dq"><strong>Ещё спрашивают<span class="pd">.</span></strong> «Значит, вкладываться всегда выгоднее в слабейший множитель?»</p>
+<p class="f">Только если единица прибавки везде стоит одинаково. Если поднять слабейший множитель дороже, сравнивают прибавку на единицу затрат. Правило худшего случая говорит, где пол; цена говорит, как быстро его выгодно поднимать.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Внутри одной формы. Это не правило выбора между активами: у (0,6; 0,6; 0,6; 0,6) минимум выше, а F = 0,13; у (0,5; 1; 1; 1) F = 0,5. Активы сравнивают по F·G.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Известные вероятности каждого отказа. Тогда худший случай заменяется ожидаемым значением.</p>
+<h2 id="A-15"><span class="nw">A-15</span> · Не метафора, а математика фазовых переходов</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Но это не метафора, а математика фазовых переходов. … AGI-портал — это фазовый переход экономики. Параметр порядка — функция воспроизводимости ρ(t)…»</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Экономика — не физика. Это аналогия, выданная за закон. И признаки в списке относятся к разным родам переходов».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Формулировка исправлена: было «чистая физика», стало «математика фазовых переходов». Само утверждение — гипотеза.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Есть математика систем, которые при плавной смене условий перестраиваются резко. Она описывает воду у точки кипения, экосистемы, климат и рынки (Scheffer и соавторы, Nature, 2009). Статья принимает, что переход к сильному ИИ — из этого семейства, и читает происходящее на этом языке. Замечание о родах верно: скачок параметра порядка — признак перехода первого рода, критическая точка и универсальность — второго. Список описывает семейство целиком.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Модель этого не доказывает. Ни вид ρ(t), ни род перехода не заданы.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Данные о том, что доля воспроизводимого растёт плавно, без порога, на всём окне.</p>
+<h2 id="A-16"><span class="nw">A-16</span> · «Ядро сопряжённого оператора»</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Ответ — четыре инварианта — генераторы инвариантного подпространства. Они ортогональны образу производственной функции. В линейной алгебре это было бы ядро сопряжённого оператора».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Ортогональность и сопряжённый оператор требуют линейного оператора и скалярного произведения. В модели нет ни того, ни другого: ядро определено как множество».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Текст автора оставлен. Это аналогия, и она так и подана: «было бы».</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Фраза стоит в свободном комментарии и говорит о сходстве строения: о направлениях, в которых производство бессильно «не по слабости, а по геометрии пространства». Формальных выводов из неё статья не делает. Попытка переписать абзац строже вышла хуже оригинала: она приравнивала ядро невоспроизводимого к ядру оператора, чего автор не утверждает.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Читать как образ. Формальное определение ядра — в <a class="nw" href="positions-a.html#A-01">A-01</a>.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Любой вывод модели, который держался бы на этой фразе.</p>
+<h2 id="A-17"><span class="nw">A-17</span> · «Как энергия в термодинамике»</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Четыре инварианта — это защищённые величины, сохраняющиеся при переходе. Как энергия в термодинамике».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «При фазовом переходе энергия как раз меняется: есть скрытая теплота».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено; возражение неверно.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Энергия сохраняется при любом фазовом переходе. Скрытая теплота её переносит, но не уничтожает. Аналогия точна: меняется фаза, сохраняющаяся величина остаётся.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Всегда.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Ничего: это вопрос физики, и ответ в ней один.</p>
+<h2 id="A-18"><span class="nw">A-18</span> · «Математика знает ровно один главный вопрос»</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Математика знает ровно один главный вопрос: что остаётся неизменным, когда всё меняется?»</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Как утверждение о математике это неверно».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено как риторика свободного комментария.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Раздел так и назван — «свободный комментарий». Фраза не описывает всю математику. Она называет сквозной вопрос об инвариантах и дальше показывает его на трёх примерах: теория групп, топология, теория категорий. Ни одно формальное утверждение модели на ней не стоит.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Читать как тезис автора, а не как справку.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Перенос фразы в формальную часть. Там она потребовала бы оговорки.</p>
+<h2 id="A-19"><span class="nw">A-19</span> · Против Марковица</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «Это контринтуитивно для всех, кто вырос на портфельной теории Марковица. Там можно компенсировать. Здесь — нельзя».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Портфельная теория работает десятилетиями. Отменять её одной фразой несерьёзно».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено. Статья её не отменяет, а называет её границу.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Портфельная теория — закон спокойной погоды: риски складываются, сильное возмещает слабое. Это верно между активами и в устойчивом режиме. Статья говорит о другом уровне и другом времени: внутри одной формы и при смене режима. Портфель из разных форм по-прежнему складывается. Форма с нулём в одном условии — нет.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Окно перехода. Вне его действует обычная теория.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> См. <a class="nw" href="positions-a.html#A-09">A-09</a>: непрерывность прав и путей выхода через переход.</p>
+<h2 id="A-20"><span class="nw">A-20</span> · «Конечность проходов задана физикой или правом»</h2>
+<p class="f ar"><strong>В статье<span class="pd">.</span></strong> «— конечность проходов задана физикой/правом».</p>
+<p class="f dt"><strong>Сомнение<span class="pd">.</span></strong> «Проходы строят. Панамский канал — проход, сделанный производством, и его расширили в 2016 году».</p>
+<p class="f ps"><strong>Позиция<span class="pd">.</span></strong> Оставлено; уточнение дано здесь и в правилах отбора.</p>
+<p class="f"><strong>Почему<span class="pd">.</span></strong> Речь о пределе узла, а не о числе проходов в мире. Второй пролив в том же месте не прокопать, второй причал в той же бухте не поставить, вторую частоту в том же диапазоне не выдать. Мощность ниже предела действительно достраивают. Поэтому в игре берут узел, чей предел в окне не сдвинуть: он задан физикой — пролив, горный перевал — или правом — слот, квота, разрешение.</p>
+<p class="f"><strong>Условие<span class="pd">.</span></strong> Право меняется; его надёжность считается отдельным множителем.</p>
+<p class="f"><strong>Что изменило бы позицию<span class="pd">.</span></strong> Узел, предел которого сняли так, что прежний держатель права не потерял ренту.</p>
+<footer><p>Следующая комната: <a href="positions-b.html">позиции Б</a></p></footer>
+</main>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.fbar .sw');function aria(){if(b)b.setAttribute('aria-checked',d.getAttribute('data-theme')==='dark'?'true':'false');}aria();
+function sync(){try{var t=localStorage.getItem('wl2070-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.setAttribute('data-theme','dark');else if(d.getAttribute('data-theme')==='dark')d.removeAttribute('data-theme');}catch(e){}aria();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);}catch(e){}
+if(b)b.addEventListener('click',function(){var on=d.getAttribute('data-theme')==='dark';if(on)d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark');try{localStorage.setItem('wl2070-theme',on?'light':'dark');}catch(e){}aria();});
+window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+window.addEventListener('storage',function(e){if(e.key==='wl2070-theme')sync();});
+})();</script>
+<script>(function(){function w(){try{var f=document.fonts;if(!f||!f.load)return;["600 32px Cormorant","400 16px Spectral","italic 400 16px Spectral","600 16px Spectral","400 13px \"IBM Plex Mono\"","600 13px \"IBM Plex Mono\""].forEach(function(x){f.load(x,"Жж");f.load(x,"Aa")})}catch(e){}}function s(){setTimeout(w,0)}addEventListener("pointerover",function(e){var a=e.target.closest&&e.target.closest(".lang a");if(a)w()},{passive:true});if(document.readyState==="complete")s();else addEventListener("load",s)})();</script>
+<script id="floor-place">(function(){
+/* EN / RU: вторая языковая страница открывается на том же абзаце */
+var K='wl2070-floor-place',U='main h1,main h2,main h3,main>p,main>.loop,main li,main tr,main pre,main .strat',aim=null;
+function room(){return location.pathname.replace('/ru/','/').replace(/index\.html$|\.html$/,'').replace(/\/$/,'')}
+function units(){return [].filter.call(document.querySelectorAll(U),function(e){return !e.closest('[data-x]')})}
+function bar(){var b=document.querySelector('.fbar');return b?b.offsetHeight:0}
+function place(){if(scrollY<40)return null;var y=bar()+8,u=units();for(var i=0;i<u.length;i++){var r=u[i].getBoundingClientRect();if(r.bottom>y)return{i:i,f:r.top<y?(y-r.top)/r.height:0,d:r.top<y?0:r.top-y}}return null}
+function go(p){var e=units()[p.i];if(!e)return;var r=e.getBoundingClientRect();scrollTo(0,scrollY+r.top-bar()-8+p.f*r.height-p.d)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var p=place();try{if(p)sessionStorage.setItem(K,JSON.stringify({room:room(),p:p}));else sessionStorage.removeItem(K)}catch(x){}});
+try{var s=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(s&&s.room===room()&&!location.hash){aim=function(){go(s.p)};aim();addEventListener('load',function(){if(aim)aim()});
+if(document.fonts){document.fonts.addEventListener('loadingdone',function(){if(aim)aim()})}
+['wheel','touchmove','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){aim=null},{passive:true,capture:true})})}}catch(x){}
+})();</script>
+</body>
+</html>
